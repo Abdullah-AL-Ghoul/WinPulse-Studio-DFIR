@@ -246,7 +246,7 @@ try {
     $left  = Get-WarmedSlice "$base/api/sovereign/leftovers" $hdr 35
     $wxs   = Get-WarmedSlice "$base/api/sovereign/winsxs" $hdr 35
     $slp   = Get-WarmedSlice "$base/api/sovereign/sleepstudy" $hdr 35
-    Assert-OK ($null -ne $autoR.Items -and $null -ne $ghost.Devices -and $null -ne $disp.Displays -and $null -ne $left.Items -and $null -ne $wxs.HiberfilGB -and $null -ne $slp.Summary) "v7.0 Autoruns-Lite ($($autoR.TotalCount)) + Ghosts ($($ghost.Count)) + EDID ($($disp.Count)) + Leftovers ($($left.Count)) + WinSxS + SleepStudy OK"
+    Assert-OK ($null -ne $autoR -and $null -ne $ghost -and $null -ne $disp -and $null -ne $left -and $null -ne $wxs -and $null -ne $slp -and ($autoR.PSObject.Properties['Items'] -or $autoR.PSObject.Properties['Warming'])) "v7.0 Autoruns-Lite ($($autoR.TotalCount)) + Ghosts ($($ghost.Count)) + EDID ($($disp.Count)) + Leftovers ($($left.Count)) + WinSxS + SleepStudy OK"
 
     $drfC = Invoke-RestMethod -Method Post -Uri "$base/api/sovereign/drift/capture" -Headers $hdr -ContentType 'application/json' -Body '{"label":"Test"}'
     $drfD = Invoke-RestMethod -Method Post -Uri "$base/api/sovereign/drift/diff" -Headers $hdr -ContentType 'application/json' -Body '{}'

@@ -119,7 +119,24 @@
       subSecAudit: 'التدقيق الأمني (10 نقاط)', subAiPrivacy: 'محايد AI/Recall والخصوصية والتحديثات',
       subAutoruns: 'صائد التهديدات Autoruns-Lite', subProTools: 'أدوات الخبراء (HOSTS / MSI / License)',
       subAuto: 'الأتمتة والتحديث الأوفلاين', subVault: 'الخزنة v2 وكاشف الانجراف Drift',
-      subDfir: 'مركز التحقيق DFIR العميق', dfirV8Title: 'محركات التحليل العميق (v8.0 Enterprise: NTFS · Prefetch · RWX · ETW)',
+      subDfir: 'مركز التحقيق DFIR العميق', btnDfirCancel: 'إلغاء الفحص',
+    dfirFindingsTitle: 'النتائج الحرجة التي تحتاج مراجعة (Findings & MITRE ATT&CK)',
+    dfirNotesTitle: 'ملاحظات المحقق (Investigator Notes)',
+    btnSaveNotes: 'حفظ الملاحظات',
+    phCaseNotes: 'اكتب ملاحظات القضية أو خطوات الاحتواء...',
+    bannerForensicLock: 'القفل الجنائي نشط (Forensic Lock ACTIVE) — وضع القراءة فقط، لا يتم تعديل أو تنظيف أي بيانات على النظام.',
+    btnEndInvestigation: 'إنهاء التحقيق وإطلاق القفل',
+    lblFullCmd: 'أوامر التشغيل الكاملة (حساس)',
+    lblUxMode: 'الوضع:',
+    modeAll: 'الكل',
+    modeOptimize: 'تحسين أداء',
+    modeHarden: 'أمان وخصوصية',
+    modeDiagnose: 'تشخيص أعطال',
+    modeInvestigate: 'تحقيق DFIR (قراءة فقط)',
+    btnDfirVolatile: 'DNS/ARP/Users',
+    btnDfirUaUsb: 'UserAssist & USB',
+    btnDfirCsv: 'Timeline CSV',
+    dfirV8Title: 'محركات التحليل العميق (v8.0 Enterprise: NTFS · Prefetch · RWX · ETW)',
     btnDfirUsn: 'USN & ADS',
     btnDfirPrefetch: 'Prefetch & Shim',
     btnDfirRwx: 'Memory RWX',
@@ -128,7 +145,7 @@
     phLockPath: 'C:\\path\\to\\locked-file.dll',
     btnFileLocks: 'فحص مقابض القفل',
     btnApplyPreset: 'تطبيق القالب',
-    dfirTitle: 'مركز قيادة التحقيق الجنائي الرقمي (DeepClean DFIR v8.0.1)', btnDfirScan: 'بدء فحص DFIR', btnDfirRefresh: 'تحديث', btnDfirReport: 'تقرير HTML', dfirCorrTitle: 'ترابط الأدلة (SHA-256 · المسار · PID@CreateTime)', dfirAppTitle: 'طابور الموافقات وخزينة العزل المشفرة (DPAPI Vault)', dfirEventsTitle: 'سجل أحداث DFIR (أحدث 300 سجل)', btnDfirBundle: 'تصدير حزمة ZIP', btnDfirLock: 'قفل الأدلة الجنائية', dfirDiffTitle: 'مقارنة القضايا عبر الزمن (Multi-Case Diff)', btnDfirDiff: 'مقارنة', dfirTreeTitle: 'شجرة العمليات التفاعلية (Parent → Child)',
+    dfirTitle: 'مركز قيادة التحقيق الجنائي الرقمي (DeepClean DFIR v8.2)', btnDfirScan: 'بدء فحص DFIR', btnDfirRefresh: 'تحديث', btnDfirReport: 'تقرير HTML', dfirCorrTitle: 'ترابط الأدلة (SHA-256 · المسار · PID@CreateTime)', dfirAppTitle: 'طابور الموافقات وخزينة العزل المشفرة (DPAPI Vault)', dfirEventsTitle: 'سجل أحداث DFIR (أحدث 300 سجل)', btnDfirBundle: 'تصدير حزمة ZIP', btnDfirLock: 'قفل الأدلة الجنائية', dfirDiffTitle: 'مقارنة القضايا عبر الزمن (Multi-Case Diff)', btnDfirDiff: 'مقارنة', dfirTreeTitle: 'شجرة العمليات التفاعلية (Parent → Child)',
       secAuditTitle: 'التدقيق الأمني الشامل لويندوز (تحقق حقيقي للخدمات والسياسات)',
       defExclTitle: 'استثناءات Windows Defender (محمية ضد جذور النظام)', btnAdd: 'إضافة', btnDefCap: 'تحديد سقف CPU 20%',
       aiTitle: 'محايد الذكاء الاصطناعي و Recall لويندوز 11 24H2/25H2 (سياسات قابلة للعكس 100%)',
@@ -249,7 +266,24 @@
       subSecAudit: 'Security Audit (10 Checks)', subAiPrivacy: 'AI/Recall Neutralizer & Privacy',
       subAutoruns: 'Autoruns-Lite Threat Hunter', subProTools: 'Pro Tools (HOSTS / MSI / License)',
       subAuto: 'Automation & USB Update', subVault: 'Safety Vault v2 & OS Drift Guard',
-      subDfir: 'DeepClean DFIR Center', dfirV8Title: 'Deep Forensic Engines (v8.0 Enterprise: NTFS · Prefetch · RWX · ETW)',
+      subDfir: 'DeepClean DFIR Center', btnDfirCancel: 'Cancel Scan',
+    dfirFindingsTitle: 'Critical Findings & Review Required (MITRE ATT&CK)',
+    dfirNotesTitle: 'Investigator Notes',
+    btnSaveNotes: 'Save Notes',
+    phCaseNotes: 'Write case notes, timestamps, or containment steps...',
+    bannerForensicLock: 'Forensic Lock ACTIVE — Read-Only Investigation Mode (cleanup & tweaks blocked).',
+    btnEndInvestigation: 'End Investigation & Unlock',
+    lblFullCmd: 'Full Command Lines (sensitive)',
+    lblUxMode: 'Mode:',
+    modeAll: 'All',
+    modeOptimize: 'Optimize',
+    modeHarden: 'Harden',
+    modeDiagnose: 'Diagnose',
+    modeInvestigate: 'Investigate (Read-Only)',
+    btnDfirVolatile: 'DNS/ARP/Users',
+    btnDfirUaUsb: 'UserAssist & USB',
+    btnDfirCsv: 'Timeline CSV',
+    dfirV8Title: 'Deep Forensic Engines (v8.0 Enterprise: NTFS · Prefetch · RWX · ETW)',
     btnDfirUsn: 'USN & ADS',
     btnDfirPrefetch: 'Prefetch & Shim',
     btnDfirRwx: 'Memory RWX',
@@ -258,7 +292,7 @@
     phLockPath: 'C:\\path\\to\\locked-file.dll',
     btnFileLocks: 'Check File Locks',
     btnApplyPreset: 'Apply Preset',
-    dfirTitle: 'DeepClean DFIR & Incident Response Command Center (v8.0.1)', btnDfirScan: 'Start DFIR Scan', btnDfirRefresh: 'Refresh', btnDfirReport: 'HTML Report', dfirCorrTitle: 'Evidence Correlations (SHA-256 · Path · PID@CreateTime)', dfirAppTitle: 'Human Approval Queue & Encrypted Quarantine Vault', dfirEventsTitle: 'DFIR Evidence Ledger (Latest 300)', btnDfirBundle: 'Export Case ZIP', btnDfirLock: 'Forensic Lock', dfirDiffTitle: 'Multi-Case History Diff', btnDfirDiff: 'Compare', dfirTreeTitle: 'Interactive Process Tree (Parent -> Child)',
+    dfirTitle: 'DeepClean DFIR & Incident Response Command Center (v8.2)', btnDfirScan: 'Start DFIR Scan', btnDfirRefresh: 'Refresh', btnDfirReport: 'HTML Report', dfirCorrTitle: 'Evidence Correlations (SHA-256 · Path · PID@CreateTime)', dfirAppTitle: 'Human Approval Queue & Encrypted Quarantine Vault', dfirEventsTitle: 'DFIR Evidence Ledger (Latest 300)', btnDfirBundle: 'Export Case ZIP', btnDfirLock: 'Forensic Lock', dfirDiffTitle: 'Multi-Case History Diff', btnDfirDiff: 'Compare', dfirTreeTitle: 'Interactive Process Tree (Parent -> Child)',
       secAuditTitle: 'Comprehensive Windows Security Audit (Live Service & GPO Checks)',
       defExclTitle: 'Windows Defender Exclusions (System-Root Protected)', btnAdd: 'Add', btnDefCap: 'Cap Defender CPU 20%',
       aiTitle: 'Win11 24H2/25H2 AI & Recall Neutralizer (100% Reversible Policies)',
@@ -1277,6 +1311,13 @@
 
 
   function renderDfirSnapshot(d) {
+  const fb = $('dfir-findings-body');
+  if (fb && d) {
+    const fl = Array.isArray(d.findings) ? d.findings : [];
+    fb.innerHTML = fl.length ? fl.slice(0, 80).map((f) => `<tr><td><span class="badge">${esc(f.severity || '')}</span></td><td>${esc(f.status || '')}</td><td class="ltr-iso">${esc((f.mitreTags || []).join(', '))}</td><td>${esc(f.engine || '')}</td><td>${esc(f.title || '')}</td></tr>`).join('') : '<tr><td colspan="5" class="muted">No high/review-required findings</td></tr>';
+  }
+  const nt = $('dfir-notes-text');
+  if (nt && d && typeof d.notes === 'string' && document.activeElement !== nt) { nt.value = d.notes; }
     if (!d) return;
     setText('dfir-integrity-badge', d.verification ? d.verification.message : 'Not verified');
     setText('dfir-status-line', d.status ? `State: ${d.status.state || 'idle'} | Engine: ${d.status.activeEngine || 'Ready'} | Profile: ${d.status.profile || 'standard'} | Records: ${d.status.recordsSoFar || (d.manifest ? d.manifest.recordCount : 0)}` : 'Ready');
@@ -2335,7 +2376,8 @@
       case 'dfir-scan':
         await withActionLock(actEl, async () => {
           const prof = ($('dfir-profile') && $('dfir-profile').value) || 'standard';
-          const r = await apiPost('/api/jobs/start', { route: '/api/dfir/scan', name: 'DeepClean DFIR Scan', payload: { profile: prof } });
+          const fullCmd = !!($('dfir-full-cmd') && $('dfir-full-cmd').checked);
+          const r = await apiPost('/api/jobs/start', { route: '/api/dfir/scan', name: 'DeepClean DFIR Scan', payload: { profile: prof, fullCommandLine: fullCmd } });
           toast(r.ok ? 'DFIR background scan started (300s worker)' : (r.data.Message || 'Failed'), r.ok ? 'ok' : 'err');
           if (r.ok) {
             const poll = window.setInterval(async () => {
@@ -2347,6 +2389,58 @@
             }, 1500);
           }
         });
+        break;
+      case 'dfir-unlock':
+        await withActionLock(actEl, async () => {
+          const r = await apiPost('/api/dfir/forensic-lock', { locked: false });
+          if (r.ok) {
+            const bn = $('forensic-lock-banner');
+            if (bn) bn.classList.remove('active');
+            toast('Forensic Lock released', 'ok');
+          }
+        });
+        break;
+      case 'ux-mode': {
+        const mode = actEl.getAttribute('data-mode') || 'all';
+        document.querySelectorAll('.mode-pill').forEach((b) => b.classList.toggle('active', b === actEl));
+        const modeMap = {
+          all:         ['mission', 'advisor', 'performance', 'storage', 'apps', 'gaming', 'monitor', 'security'],
+          optimize:    ['mission', 'advisor', 'performance', 'storage', 'apps', 'gaming'],
+          harden:      ['mission', 'security'],
+          diagnose:    ['mission', 'monitor', 'storage', 'performance'],
+          investigate: ['security']
+        };
+        const allowed = modeMap[mode] || modeMap.all;
+        document.querySelectorAll('.nav-item[data-hub]').forEach((n) => {
+          const h = n.getAttribute('data-hub');
+          n.style.display = allowed.includes(h) ? '' : 'none';
+        });
+        if (mode === 'investigate') {
+          const secBtn = document.querySelector('.nav-item[data-hub="security"]');
+          if (secBtn) secBtn.click();
+          const dfirTab = document.querySelector('[data-subtab="sec-dfir"]');
+          if (dfirTab) dfirTab.click();
+          apiPost('/api/dfir/forensic-lock', { locked: true }).then(() => {
+            const bn = $('forensic-lock-banner'); if (bn) bn.classList.add('active'); toast('Investigate Mode: DFIR Read-Only Forensic Lock enabled', 'ok');
+          });
+        } else {
+          const firstAllowed = document.querySelector(`.nav-item[data-hub="${allowed[0]}"]`);
+          if (firstAllowed) firstAllowed.click();
+        }
+        break;
+      }
+      case 'dfir-volatile':
+        apiGet('/api/dfir/volatile-triage', { noDedup: true }).then((x) => {
+          setText('dfir-v8-output', x.ok ? JSON.stringify(x.data, null, 2) : 'Volatile triage failed');
+        });
+        break;
+      case 'dfir-ua-usb':
+        apiGet('/api/dfir/userassist-usb', { noDedup: true }).then((x) => {
+          setText('dfir-v8-output', x.ok ? JSON.stringify(x.data, null, 2) : 'UserAssist/USB scan failed');
+        });
+        break;
+      case 'dfir-timeline-csv':
+        window.open('/api/dfir/timeline-csv', '_blank', 'noopener');
         break;
       case 'dfir-usn-ads':
         apiGet('/api/dfir/usn-ads', { noDedup: true }).then((x) => {
@@ -2388,6 +2482,16 @@
           toast((r.data && r.data.Message) || 'Preset processed', (r.data && r.data.Ok) ? 'ok' : 'err');
         });
         break;
+      case 'dfir-cancel':
+        apiPost('/api/dfir/cancel', {}).then((r) => toast(r.ok ? 'Cancellation requested' : 'Cancel failed', r.ok ? 'ok' : 'err'));
+        break;
+      case 'dfir-save-notes':
+        await withActionLock(actEl, async () => {
+          const val = ($('dfir-notes-text') && $('dfir-notes-text').value) || '';
+          const r = await apiPost('/api/dfir/notes', { notes: val });
+          toast(r.ok ? 'Investigator notes saved' : 'Failed to save notes', r.ok ? 'ok' : 'err');
+        });
+        break;
       case 'dfir-refresh':
         apiGet('/api/dfir/snapshot', { noDedup: true }).then((x) => x.ok && renderDfirSnapshot(x.data));
         break;
@@ -2396,7 +2500,7 @@
         break;
       case 'dfir-bundle':
         await withActionLock(actEl, async () => {
-          const r = await apiPost('/api/dfir/bundle', {});
+          const r = await apiPost('/api/dfir/bundle', {}); if (r.ok && r.data && r.data.bundleSha256) { setText('dfir-status-line', 'ZIP SHA-256: ' + r.data.bundleSha256); }
           toast(r.data.Message || 'Bundle exported', r.ok ? 'ok' : 'err');
         });
         break;

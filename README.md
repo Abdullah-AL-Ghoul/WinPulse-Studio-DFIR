@@ -1,4 +1,4 @@
-# WinPulse Studio v8.0.1 — Windows Optimization & Endpoint Forensic Triage Platform
+# WinPulse Studio v8.2.0 — Windows Optimization & Endpoint Forensic Triage Platform
 
 WinPulse Studio is a dual-purpose **Windows System Optimization & Endpoint Forensic Triage** platform powered by an embedded `.NET Framework` C# native core (`WinPulseCore.cs`), a `PowerShell 5.1` worker pool, and a hardened local web command center (Zero `.NET 8 SDK` required).
 
@@ -24,3 +24,10 @@ WinPulse Studio is a dual-purpose **Windows System Optimization & Endpoint Foren
    # Or build standalone WinPulseStudio.exe:
    .\Build-WinPulseExe.ps1
    ```
+
+## What Gets Collected in Each DFIR Profile
+| Profile | Volatile (Processes, DNS, ARP, Listeners) | Persistence (Run, Tasks, WMI, COM, LNK) | Deep C# Engines (USN, ADS, Prefetch, Memory RWX) |
+| :--- | :--- | :--- | :--- |
+| **Quick** | Yes (Processes + Signatures + Wildcard Ports) | Run Keys + Services | No |
+| **Standard** | Full RFC 3227 Volatile + Hashes | Full Persistence Matrix | On-demand / Bundle Export |
+| **Deep** | Full RFC 3227 + Optional Full Command Lines | Full Persistence + Event Correlation | Full Case Bundle + Per-Artifact & ZIP SHA-256 |

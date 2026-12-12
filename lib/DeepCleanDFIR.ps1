@@ -144,19 +144,36 @@ function Add-DFIRPendingApproval {
 }
 
 function Invoke-WPDFIRScan {
-    param([ValidateSet('quick','standard','deep')][string]$Profile = 'standard', [switch]$DryRun)
+    param([ValidateSet('quick','standard','deep')][string]$Profile = 'standard', [switch]$DryRun, [switch]$IncludeFullCommandLine)
     $root = Get-WPDFIRRoot
-    $eventsFile   = Join-Path $root 'events.jsonl'
+    $caseId = (Get-Date -Format 'yyyyMMdd_HHmmss') + '_' + [guid]::NewGuid().ToString('N').Substring(0, 6)
+    $caseDir = Join-Path (Join-Path $root 'Cases') $caseId
+    if (-not (Test-Path -LiteralPath $caseDir)) { New-Item -ItemType Directory -Path $caseDir -Force | Out-Null }
+    $eventsFile   = Join-Path $caseDir 'events.jsonl'
+    $activeEvents = Join-Path $root 'events.jsonl'
     $manifestFile = Join-Path $root 'evidence-manifest.json'
     $approvalFile = Join-Path $root 'approval-queue.json'
     $statusFile   = Join-Path $root 'status.json'
-    $caseId = (Get-Date -Format 'yyyyMMdd_HHmmss') + '_' + [guid]::NewGuid().ToString('N').Substring(0, 6)
     $start  = [DateTime]::UtcNow
     $count  = 0
 
-    if (Test-Path -LiteralPath $eventsFile) { Remove-Item -LiteralPath $eventsFile -Force }
+    $cancelFlag = Join-Path $root 'cancel.flag'; if (Test-Path -LiteralPath $cancelFlag) { Remove-Item -LiteralPath $cancelFlag -Force -ErrorAction SilentlyContinue }
+    $skippedList = New-Object System.Collections.Generic.List[string]
     [System.IO.File]::WriteAllText($eventsFile, '', $script:DFIRUtf8NoBom)
-    Set-DFIRStatusAtomic $statusFile 'running' $Profile $caseId 'Host & Kernel' 0
+    Set-DFIRStatusAtomic $statusFile 'running' $Profile $caseId 'RFC3227 Volatile & Host' 0
+    if ($IncludeFullCommandLine) {
+        Write-DFIREventLine $eventsFile ([ordered]@{ timestampUtc=[DateTime]::UtcNow.ToString('o'); engine='Policy'; severity='info'; title='Full CommandLine Capture Enabled (Sensitive)'; details='User explicitly enabled unredacted command lines for DFIR triage.' })
+        $count++
+    }
+    # 0. RFC 3227 Volatile Network & Users (Captured First)
+    try {
+        $vol = Get-DFIRVolatileNetworkAndUsers
+        [System.IO.File]::WriteAllText((Join-Path $caseDir 'volatile_rfc3227.json'), ($vol | ConvertTo-Json -Depth 6), $script:DFIRUtf8NoBom)
+        foreach ($wl in @($vol.WildcardListeners)) {
+            Write-DFIREventLine $eventsFile ([ordered]@{ timestampUtc=[DateTime]::UtcNow.ToString('o'); engine='VolatileNetwork'; severity='medium'; title="Wildcard Listener $($wl.LocalAddress):$($wl.LocalPort) ($($wl.ProcessName))"; path=$wl.Path; sha256=$wl.Sha256; pid=$wl.Pid })
+            $count++
+        }
+    } catch {}
 
     # 1. Host & Kernel
     try {
@@ -354,9 +371,10 @@ function Invoke-WPDFIRScan {
     # Archive case into Vault\DFIR\Cases\<caseId>\
     $caseDir = Join-Path (Join-Path $root 'Cases') $caseId
     New-Item -ItemType Directory -Path $caseDir -Force | Out-Null
-    Copy-Item -LiteralPath $eventsFile -Destination (Join-Path $caseDir 'events.jsonl') -Force
+    Copy-Item -LiteralPath $eventsFile -Destination $activeEvents -Force
     Copy-Item -LiteralPath $manifestFile -Destination (Join-Path $caseDir 'evidence-manifest.json') -Force
 
+    $null = Build-WPDFIRFindingsAndCase -EventsPath $eventsFile -CaseDir $caseDir -CaseId $caseId -Profile $Profile -Skipped $skippedList
     Set-DFIRStatusAtomic $statusFile 'completed' $Profile $caseId 'Completed' $count
     return [pscustomobject]@{ OK=$true; Message="DFIR $Profile scan completed ($count records)."; caseId=$caseId; recordCount=$count; sha256=$sha }
 }
@@ -465,9 +483,12 @@ function Get-WPDFIRSnapshot {
         try { $quarantine += (Get-Content -LiteralPath $mf.FullName -Raw -Encoding UTF8 | ConvertFrom-Json) } catch {}
     }
 
+    $fFile = Join-Path $root 'findings.json'
+    $fList = if (Test-Path -LiteralPath $fFile) { try { @(Get-Content -LiteralPath $fFile -Raw -Encoding UTF8 | ConvertFrom-Json) } catch { @() } } else { @() }
+    $nObj = Get-WPDFIRCaseNotes
     return [pscustomobject]@{
         OK=$true; forensicLock=(Test-WPDFIRForensicLock); status=$status; manifest=$manifest
-        verification=[pscustomobject]@{ valid=$verified; message=$verifyMsg }
+        verification=[pscustomobject]@{ valid=$verified; message=$verifyMsg ; findings = $fList; notes = $nObj.Notes }
         events=@($events | Select-Object -Last 300); processTree=(Build-DFIRProcessTree $events)
         correlations=$corrs; approvals=$approvals; quarantine=$quarantine; cases=(Get-WPDFIRCases).cases
     }
@@ -595,6 +616,8 @@ function Save-WPDFIRDeepArtifactsBundle {
         memoryRwx   = (Get-DFIRMemoryAnomalies)
         eventGaps   = (Get-DFIREventGapsAndCorrelation)
         etwSessions = (Get-DFIREtwSessions)
+        volatileRfc3227 = (Get-DFIRVolatileNetworkAndUsers)
+        userAssistUsb   = (Get-DFIRUserAssistAndUsb)
     }
     $deepPath = Join-Path $root 'v8_deep_artifacts.json'
     [System.IO.File]::WriteAllText($deepPath, ($deepObj | ConvertTo-Json -Depth 7), $script:DFIRUtf8NoBom)
@@ -604,6 +627,7 @@ function Save-WPDFIRDeepArtifactsBundle {
 function Export-WPDFIRBundleZip {
     $root = Get-WPDFIRRoot
     $null = Save-WPDFIRDeepArtifactsBundle
+    $null = Export-WPDFIRTimelineCsv
     $rep = Export-WPDFIRReport
     $repFile = Join-Path $root 'DFIR_Report.html'
     [System.IO.File]::WriteAllText($repFile, $rep.Html, $script:DFIRUtf8NoBom)
@@ -612,7 +636,7 @@ function Export-WPDFIRBundleZip {
     if (Test-Path -LiteralPath $stage) { Remove-Item -LiteralPath $stage -Recurse -Force }
     New-Item -ItemType Directory -Path $stage -Force | Out-Null
     $hashes = @()
-    foreach ($fn in @('events.jsonl','evidence-manifest.json','approval-queue.json','DFIR_Report.html','v8_deep_artifacts.json','forensic_lock.json')) {
+    foreach ($fn in @('events.jsonl','evidence-manifest.json','approval-queue.json','DFIR_Report.html','v8_deep_artifacts.json','forensic_lock.json','DFIR_Timeline.csv','findings.json','iocs.json','investigator-notes.md')) {
         $p = Join-Path $root $fn
         if (Test-Path -LiteralPath $p) {
             Copy-Item -LiteralPath $p -Destination $stage -Force
@@ -636,7 +660,9 @@ function Export-WPDFIRBundleZip {
     if (Test-Path -LiteralPath $bundlePath) { Remove-Item -LiteralPath $bundlePath -Force }
     [System.IO.Compression.ZipFile]::CreateFromDirectory($stage, $bundlePath)
     Remove-Item -LiteralPath $stage -Recurse -Force -ErrorAction SilentlyContinue
-    return [pscustomobject]@{ OK=$true; path=$bundlePath; artifactCount=$hashes.Count; Message="Exported complete DFIR Case Bundle ($($hashes.Count) hashed artifacts) to $bundlePath" }
+    $zipHash = (Get-FileHash -LiteralPath $bundlePath -Algorithm SHA256).Hash
+    [System.IO.File]::WriteAllText(($bundlePath + '.sha256'), "$zipHash  $(Split-Path -Leaf $bundlePath)", $script:DFIRUtf8NoBom)
+    return [pscustomobject]@{ OK=$true; path=$bundlePath; bundleSha256=$zipHash; artifactCount=$hashes.Count; Message="Exported DFIR Case Bundle ($($hashes.Count) artifacts, ZIP SHA-256: $zipHash)" }
 }
 
 
@@ -776,4 +802,261 @@ function Get-DFIREtwSessions {
         }
     } catch {}
     return [pscustomobject]@{ ActiveTraceSessions = 0; QueryStatus = -1; TimestampUtc = [DateTime]::UtcNow.ToString('o') }
+}
+
+
+# === v8.1 RFC 3227 VOLATILE TRIAGE, USERASSIST/USBSTOR & TIMELINE CSV ===
+function ConvertFrom-ROT13 {
+    param([string]$Text)
+    if ([string]::IsNullOrEmpty($Text)) { return '' }
+    $sb = New-Object System.Text.StringBuilder($Text.Length)
+    foreach ($ch in $Text.ToCharArray()) {
+        $c = [int]$ch
+        if ($c -ge 65 -and $c -le 90) { $c = (($c - 65 + 13) % 26) + 65 }
+        elseif ($c -ge 97 -and $c -le 122) { $c = (($c - 97 + 13) % 26) + 97 }
+        [void]$sb.Append([char]$c)
+    }
+    return $sb.ToString()
+}
+
+function Get-DFIRVolatileNetworkAndUsers {
+    $dns = @()
+    $arp = @()
+    $users = @()
+    $wildListen = @()
+    try {
+        if (Get-Command Get-DnsClientCache -ErrorAction SilentlyContinue) {
+            $dns = @(Get-DnsClientCache -ErrorAction SilentlyContinue | Select-Object -First 80 Entry, Name, Data, Type, TimeToLive)
+        }
+    } catch {}
+    try {
+        if (Get-Command Get-NetNeighbor -ErrorAction SilentlyContinue) {
+            $arp = @(Get-NetNeighbor -AddressFamily IPv4 -ErrorAction SilentlyContinue | Where-Object { $_.State -ne 'Unreachable' } | Select-Object -First 60 IPAddress, LinkLayerAddress, State, InterfaceAlias)
+        }
+    } catch {}
+    try {
+        $qu = & quser 2>$null
+        if ($qu) { $users = @($qu | Select-Object -Skip 1) }
+    } catch {}
+    if ($users.Count -eq 0) { $users = @("$env:USERDOMAIN\$env:USERNAME (Current)") }
+    try {
+        if (Get-Command Get-NetTCPConnection -ErrorAction SilentlyContinue) {
+            $listeners = @(Get-NetTCPConnection -State Listen -ErrorAction SilentlyContinue | Where-Object { $_.LocalAddress -in @('0.0.0.0', '::') })
+            foreach ($l in $listeners) {
+                $pPath = ''; $pName = ''; $pHash = ''
+                try {
+                    $proc = Get-Process -Id $l.OwningProcess -ErrorAction SilentlyContinue
+                    if ($proc) {
+                        $pName = $proc.ProcessName
+                        $pPath = $proc.Path
+                        if ($pPath -and (Test-Path -LiteralPath $pPath)) {
+                            $pHash = (Get-FileHash -LiteralPath $pPath -Algorithm SHA256 -ErrorAction SilentlyContinue).Hash
+                        }
+                    }
+                } catch {}
+                $wildListen += [pscustomobject]@{
+                    LocalAddress = $l.LocalAddress
+                    LocalPort    = $l.LocalPort
+                    Pid          = $l.OwningProcess
+                    ProcessName  = $pName
+                    Path         = $pPath
+                    Sha256       = $pHash
+                    WildcardFlag = $true
+                }
+            }
+        }
+    } catch {}
+    return [pscustomobject]@{
+        CapturedUtc      = [DateTime]::UtcNow.ToString('o')
+        DnsCache         = $dns
+        ArpNeighbors     = $arp
+        LoggedOnUsers    = $users
+        WildcardListeners = $wildListen
+    }
+}
+
+function Get-DFIRUserAssistAndUsb {
+    $uaItems = @()
+    $usbItems = @()
+    try {
+        $uaBase = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\UserAssist'
+        if (Test-Path $uaBase) {
+            foreach ($guidKey in (Get-ChildItem -Path $uaBase -ErrorAction SilentlyContinue)) {
+                $cntKey = Join-Path $guidKey.PSPath 'Count'
+                if (Test-Path $cntKey) {
+                    $props = (Get-ItemProperty -Path $cntKey -ErrorAction SilentlyContinue).PSObject.Properties | Where-Object { $_.Name -notmatch '^PS' }
+                    foreach ($p in $props) {
+                        $decoded = ConvertFrom-ROT13 -Text $p.Name
+                        if ($decoded -match '\.(exe|lnk|msi|bat|ps1)' -or $decoded -match '\\') {
+                            $runCnt = 0
+                            if ($p.Value -is [byte[]] -and $p.Value.Length -ge 8) {
+                                $runCnt = [BitConverter]::ToInt32($p.Value, 4)
+                            }
+                            $uaItems += [pscustomobject]@{ Program = $decoded; RunCount = $runCnt }
+                            if ($uaItems.Count -ge 80) { break }
+                        }
+                    }
+                }
+                if ($uaItems.Count -ge 80) { break }
+            }
+        }
+    } catch {}
+    try {
+        $usbBase = 'HKLM:\SYSTEM\CurrentControlSet\Enum\USBSTOR'
+        if (Test-Path $usbBase) {
+            foreach ($dev in (Get-ChildItem -Path $usbBase -ErrorAction SilentlyContinue)) {
+                foreach ($inst in (Get-ChildItem -Path $dev.PSPath -ErrorAction SilentlyContinue)) {
+                    $p = Get-ItemProperty -Path $inst.PSPath -ErrorAction SilentlyContinue
+                    $usbItems += [pscustomobject]@{
+                        DeviceClass  = $dev.PSChildName
+                        Serial       = $inst.PSChildName
+                        FriendlyName = [string]$p.FriendlyName
+                        Mfg          = [string]$p.Mfg
+                    }
+                }
+            }
+        }
+    } catch {}
+    return [pscustomobject]@{
+        UserAssist = $uaItems
+        UsbHistory = $usbItems
+    }
+}
+
+function Export-WPDFIRTimelineCsv {
+    $root = Get-WPDFIRRoot
+    $eventsFile = Join-Path $root 'events.jsonl'
+    $rows = New-Object System.Collections.Generic.List[string]
+    $rows.Add('TimeGenerated,Source,EventId,Computer,User,Severity,Payload,Sha256,Path')
+    if (Test-Path -LiteralPath $eventsFile) {
+        foreach ($ln in (Get-Content -LiteralPath $eventsFile -Encoding UTF8 | Where-Object { $_ })) {
+            try {
+                $o = $ln | ConvertFrom-Json
+                $ts = ([string]$o.timestampUtc) -replace ',', ' '
+                $eng = ([string]$o.engine) -replace ',', ' '
+                $tit = ([string]$o.title) -replace '[,"\r\n]', ' '
+                $sev = ([string]$o.severity) -replace ',', ' '
+                $det = ([string]$o.details) -replace '[,"\r\n]', ' '
+                $sha = ([string]$o.sha256) -replace ',', ' '
+                $pth = ([string]$o.path) -replace '[,"\r\n]', ' '
+                $rows.Add("$ts,$eng,$tit,$env:COMPUTERNAME,$env:USERNAME,$sev,$det,$sha,$pth")
+            } catch {}
+        }
+    }
+    $csvText = ($rows -join "`r`n")
+    $csvPath = Join-Path $root 'DFIR_Timeline.csv'
+    [System.IO.File]::WriteAllText($csvPath, $csvText, $script:DFIRUtf8NoBom)
+    return [pscustomobject]@{ OK = $true; Path = $csvPath; Csv = $csvText; RowCount = ($rows.Count - 1) }
+}
+
+
+# === v8.2 FINDINGS, MITRE ATT&CK, CANCEL, IOC MATCHER & CASE NOTES ===
+function Get-DFIRMitreTagAndStatus {
+    param([string]$Engine, [string]$Title, [string]$Severity)
+    $tags = @()
+    $t = "$Engine $Title"
+    if ($t -match '(?i)hollow|rwx|inject')        { $tags += 'T1055.012' }
+    if ($t -match '(?i)lolbin|certutil|mshta|regsvr32|rundll32') { $tags += 'T1218' }
+    if ($t -match '(?i)run|startup|winlogon')    { $tags += 'T1547.001' }
+    if ($t -match '(?i)task|schtask')           { $tags += 'T1053.005' }
+    if ($t -match '(?i)wmi|subscription')        { $tags += 'T1546.003' }
+    if ($t -match '(?i)service|7045')            { $tags += 'T1543.003' }
+    if ($t -match '(?i)1102|104|gap|clear')      { $tags += 'T1070.001' }
+    if ($t -match '(?i)ads|stream')              { $tags += 'T1564.004' }
+    if ($t -match '(?i)masquerad|svchost|lsass') { $tags += 'T1036.005' }
+    if ($t -match '(?i)listener|0\.0\.0\.0')     { $tags += 'T1049' }
+    $st = if ($Severity -in @('critical', 'high')) { 'review_required' } elseif ($Severity -eq 'medium') { 'suspicious' } else { 'collected' }
+    return [pscustomobject]@{ MitreTags = $tags; Status = $st }
+}
+
+function Request-WPDFIRCancelScan {
+    $flag = Join-Path (Get-WPDFIRRoot) 'cancel.flag'
+    [System.IO.File]::WriteAllText($flag, [DateTime]::UtcNow.ToString('o'), $script:DFIRUtf8NoBom)
+    return [pscustomobject]@{ OK = $true; Message = 'DFIR scan cancellation requested.' }
+}
+
+function Test-WPDFIRCancelRequested {
+    $flag = Join-Path (Get-WPDFIRRoot) 'cancel.flag'
+    return (Test-Path -LiteralPath $flag)
+}
+
+function Get-WPDFIRIocs {
+    $p = Join-Path (Get-WPDFIRRoot) 'iocs.json'
+    if (Test-Path -LiteralPath $p) {
+        try { return (Get-Content -LiteralPath $p -Raw -Encoding UTF8 | ConvertFrom-Json) } catch {}
+    }
+    return [pscustomobject]@{ hashes=@(); paths=@(); ips=@(); strings=@() }
+}
+
+function Set-WPDFIRIocs {
+    param($IocObj)
+    $p = Join-Path (Get-WPDFIRRoot) 'iocs.json'
+    [System.IO.File]::WriteAllText($p, ($IocObj | ConvertTo-Json -Depth 5), $script:DFIRUtf8NoBom)
+    return [pscustomobject]@{ OK = $true; Message = 'Saved local IOC list.' }
+}
+
+function Get-WPDFIRCaseNotes {
+    $p = Join-Path (Get-WPDFIRRoot) 'investigator-notes.md'
+    if (Test-Path -LiteralPath $p) { return [pscustomobject]@{ OK = $true; Notes = (Get-Content -LiteralPath $p -Raw -Encoding UTF8) } }
+    return [pscustomobject]@{ OK = $true; Notes = '' }
+}
+
+function Set-WPDFIRCaseNotes {
+    param([string]$Notes)
+    $p = Join-Path (Get-WPDFIRRoot) 'investigator-notes.md'
+    [System.IO.File]::WriteAllText($p, [string]$Notes, $script:DFIRUtf8NoBom)
+    return [pscustomobject]@{ OK = $true; Message = 'Investigator notes saved.' }
+}
+
+function Build-WPDFIRFindingsAndCase {
+    param([string]$EventsPath, [string]$CaseDir, [string]$CaseId, [string]$Profile, [string[]]$Skipped)
+    $root = Get-WPDFIRRoot
+    $findings = @()
+    $iocs = Get-WPDFIRIocs
+    $iocHashes = @($iocs.hashes | Where-Object { $_ } | ForEach-Object { $_.ToLowerInvariant() })
+    $iocPaths  = @($iocs.paths | Where-Object { $_ })
+    $iocStrs   = @($iocs.strings | Where-Object { $_ })
+
+    if (Test-Path -LiteralPath $EventsPath) {
+        foreach ($ln in (Get-Content -LiteralPath $EventsPath -Encoding UTF8 | Where-Object { $_ })) {
+            try {
+                $o = $ln | ConvertFrom-Json
+                $meta = Get-DFIRMitreTagAndStatus -Engine ([string]$o.engine) -Title ([string]$o.title) -Severity ([string]$o.severity)
+                $matchedIoc = $false
+                if ($o.sha256 -and ($iocHashes -contains ([string]$o.sha256).ToLowerInvariant())) { $matchedIoc = $true }
+                foreach ($ip in $iocPaths) { if ($o.path -and $o.path -like "*$ip*") { $matchedIoc = $true } }
+                foreach ($st in $iocStrs)  { if ("$($o.title) $($o.details) $($o.path)" -match [regex]::Escape($st)) { $matchedIoc = $true } }
+                if ($matchedIoc -or $o.severity -in @('critical', 'high', 'medium')) {
+                    $findings += [pscustomobject]@{
+                        timestampUtc = $o.timestampUtc
+                        engine       = $o.engine
+                        title        = $o.title
+                        severity     = if ($matchedIoc) { 'critical' } else { $o.severity }
+                        status       = if ($matchedIoc) { 'review_required' } else { $meta.Status }
+                        mitreTags    = if ($matchedIoc) { @($meta.MitreTags + 'IOC-Match') } else { $meta.MitreTags }
+                        sha256       = $o.sha256
+                        path         = $o.path
+                    }
+                }
+            } catch {}
+        }
+    }
+    $fJson = ($findings | ConvertTo-Json -Depth 6)
+    if ([string]::IsNullOrWhiteSpace($fJson)) { $fJson = '[]' }
+    [System.IO.File]::WriteAllText((Join-Path $root 'findings.json'), $fJson, $script:DFIRUtf8NoBom)
+    if ($CaseDir -and (Test-Path -LiteralPath $CaseDir)) {
+        [System.IO.File]::WriteAllText((Join-Path $CaseDir 'findings.json'), $fJson, $script:DFIRUtf8NoBom)
+        $caseMeta = [ordered]@{
+            caseId       = $CaseId
+            examiner     = $env:USERNAME
+            host         = $env:COMPUTERNAME
+            profile      = $Profile
+            completedUtc = [DateTime]::UtcNow.ToString('o')
+            toolVersion  = '8.2.0'
+            findingCount = $findings.Count
+            skipped      = @($Skipped)
+        }
+        [System.IO.File]::WriteAllText((Join-Path $CaseDir 'case.json'), ($caseMeta | ConvertTo-Json -Depth 5), $script:DFIRUtf8NoBom)
+    }
+    return $findings
 }

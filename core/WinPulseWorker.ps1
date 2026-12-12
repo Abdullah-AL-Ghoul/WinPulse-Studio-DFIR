@@ -515,6 +515,21 @@ while ($true) {
             'GET /api/dfir/memory-rwx'       { $result = Get-DFIRMemoryAnomalies }
             'GET /api/dfir/event-gaps'       { $result = Get-DFIREventGapsAndCorrelation }
             'GET /api/dfir/etw-sessions'     { $result = Get-DFIREtwSessions }
+            'POST /api/dfir/cancel'          { $result = Request-WPDFIRCancelScan }
+            'GET /api/dfir/notes'            { $result = Get-WPDFIRCaseNotes }
+            'POST /api/dfir/notes' {
+                $nt = [string](Get-WPBodyProp $body 'notes' '')
+                $result = Set-WPDFIRCaseNotes -Notes $nt
+            }
+            'GET /api/dfir/iocs'             { $result = Get-WPDFIRIocs }
+            'POST /api/dfir/iocs'            { $result = Set-WPDFIRIocs -IocObj $body }
+            'GET /api/dfir/volatile-triage'  { $result = Get-DFIRVolatileNetworkAndUsers }
+            'GET /api/dfir/userassist-usb'   { $result = Get-DFIRUserAssistAndUsb }
+            'GET /api/dfir/timeline-csv' {
+                $tl = Export-WPDFIRTimelineCsv
+                $rawStr = [string]$tl.Csv
+                $ctype  = 'text/csv; charset=utf-8'
+            }
             'POST /api/tools/file-locks' {
                 $fp = [string](Get-WPBodyProp $body 'path' '')
                 $result = Get-WPFileLockHandles -Path $fp
@@ -531,7 +546,8 @@ while ($true) {
             }
             'POST /api/dfir/scan' {
                 $prof = [string](Get-WPBodyProp $body 'profile' 'standard')
-                $result = Invoke-WPDFIRScan -Profile $prof -DryRun:$DryRun
+                $fullCmd = [bool](Get-WPBodyProp $body 'fullCommandLine' $false)
+                $result = Invoke-WPDFIRScan -Profile $prof -DryRun:$DryRun -IncludeFullCommandLine:$fullCmd
             }
             'POST /api/dfir/approvals/review' {
                 $aid = [string](Get-WPBodyProp $body 'id' '')

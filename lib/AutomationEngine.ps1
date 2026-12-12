@@ -75,6 +75,9 @@ function Set-WPGameModeConfig {
         [bool]$BoostPowerPlan = $true,
         [switch]$DryRun
     )
+    if ((Get-Command Test-WPDFIRForensicLock -ErrorAction SilentlyContinue) -and [bool](Test-WPDFIRForensicLock)) {
+        return [PSCustomObject]@{ Events = @('ForensicLockActive: Automation & RAM Working-Set trimming paused'); ActiveGame = '' }
+    }
     $st = Get-WPAutomationState
     $st.GameMode.Enabled = $Enabled
     $st.GameMode.TrimRamOnLaunch = $TrimRamOnLaunch

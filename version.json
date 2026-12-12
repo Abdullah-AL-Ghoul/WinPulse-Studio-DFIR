@@ -1,8 +1,8 @@
 {
   "Product": "WinPulse Studio",
-  "Version": "8.0.1",
-  "Channel": "DeepClean-DFIR-Hardened",
-  "Engine": "Native-CSharp-Core+ETW-RawNTFS+PS51-WorkerPool",
+  "Version": "8.2.0",
+  "Channel": "DeepClean-DFIR-Findings-IOC",
+  "Engine": "Native-CSharp-Core+ETW-RawNTFS+RFC3227+IOC-PS51",
   "ReleaseDate": "2026-12-12",
   "MinPowerShell": "5.1"
 }
