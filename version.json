@@ -1,8 +1,8 @@
 {
   "Product": "WinPulse Studio",
-  "Version": "9.0.0",
-  "Channel": "NextGen-NET8-WPF-WebView2+ZeroSDK-Hybrid",
-  "Engine": "NET8-WPF-WebView2-NamedPipe+Native-CSharp-Core+PS51",
+  "Version": "9.1.0",
+  "Channel": "NextGen-NET8-WPF-WebView2+NativeEngines",
+  "Engine": "NET8-WPF-WebView2-NamedPipe+Vault+Tweak+Measure+Recommend+Triage",
   "ReleaseDate": "2026-12-12",
   "MinPowerShell": "5.1"
 }

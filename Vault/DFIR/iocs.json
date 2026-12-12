@@ -1,0 +1,10 @@
+{
+  "hashes": [],
+  "paths": [],
+  "ips": [],
+  "strings": [
+    "mimikatz",
+    "cobaltstrike",
+    "sekurlsa"
+  ]
+}

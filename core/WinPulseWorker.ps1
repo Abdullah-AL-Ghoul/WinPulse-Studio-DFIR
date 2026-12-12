@@ -389,6 +389,16 @@ while ($true) {
             'POST /api/pro/rescue'           { $result = Invoke-WPRegistryRescue -DryRun:$DryRun }
             'POST /api/pro/drivers/backup'   { $result = Export-WPDriversBackup -DryRun:$DryRun }
             'POST /api/ram/standby-purge'    { $result = Invoke-WPStandbyPurge -DryRun:$DryRun }
+            'GET /api/perf/memory-telemetry'  { $result = Get-WPMemoryDeepTelemetry }
+            'POST /api/perf/mmagent' {
+                $enMc = [bool](Get-WPBodyProp $body 'enable' $true)
+                $result = Set-WPMMAgentState -EnableMemoryCompression $enMc -DryRun:$DryRun
+            }
+            'GET /api/storage/winsxs-inflight' { $result = Get-WPWinSxSInFlightStatus }
+            'POST /api/storage/trim-now' {
+                $dl = [string](Get-WPBodyProp $body 'drive' 'C')
+                $result = Invoke-WPStorageTrimNow -DriveLetter $dl -DryRun:$DryRun
+            }
             'POST /api/pro/space/recycle' {
                 $fp = [string](Get-WPBodyProp $body 'path' '')
                 $result = Remove-WPLargeFileSafe -FilePath $fp -DryRun:$DryRun

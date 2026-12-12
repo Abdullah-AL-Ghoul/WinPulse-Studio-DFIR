@@ -1,0 +1,4 @@
+{
+  "hashes": [],
+  "note": "Add known-good SHA-256 hashes here to exclude from YARA/IOC alerts."
+}

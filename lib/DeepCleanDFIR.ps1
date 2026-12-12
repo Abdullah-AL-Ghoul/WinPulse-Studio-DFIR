@@ -35,7 +35,14 @@ function Test-WPDFIRForensicLock {
 function Set-WPDFIRForensicLock {
     param([bool]$Locked, [string]$Reason = 'Active DFIR Investigation')
     $lockFile = Join-Path (Get-WPDFIRRoot) 'forensic_lock.json'
-    $o = [ordered]@{ locked=$Locked; reason=$Reason; updatedAt=[DateTime]::UtcNow.ToString('o') }
+    $now = [DateTime]::UtcNow.ToString('o')
+    $o = [ordered]@{
+        locked    = $Locked
+        reason    = $Reason
+        updatedUtc = $now
+        updatedAt = $now
+        lockedBy  = [Environment]::UserName
+    }
     [System.IO.File]::WriteAllText($lockFile, ($o | ConvertTo-Json), $script:DFIRUtf8NoBom)
     return [pscustomobject]@{ OK=$true; locked=$Locked; Message=$(if($Locked){'Forensic Lock ENABLED: Temp/Prefetch cleaners paused.'}else{'Forensic Lock RELEASED.'}) }
 }

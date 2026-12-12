@@ -450,10 +450,12 @@ function Invoke-WPJunkCleanup {
 }
 
 function Invoke-WPMaintenanceTool {
-    param([ValidateSet('sfc','dism','winsxs','chkdsk','defrag')][string]$Tool, [switch]$DryRun)
+    param([ValidateSet('sfc','dism','dism_check','dism_scan','winsxs','chkdsk','defrag')][string]$Tool, [switch]$DryRun)
     $cmdMap = @{
-        'sfc'    = 'sfc.exe /scannow'
-        'dism'   = 'dism.exe /Online /Cleanup-Image /RestoreHealth'
+        'sfc'        = 'sfc.exe /scannow'
+        'dism'       = 'dism.exe /Online /Cleanup-Image /RestoreHealth'
+        'dism_check' = 'dism.exe /Online /Cleanup-Image /CheckHealth'
+        'dism_scan'  = 'dism.exe /Online /Cleanup-Image /ScanHealth'
         'winsxs' = 'dism.exe /Online /Cleanup-Image /StartComponentCleanup'
         'chkdsk' = "chkdsk.exe $env:SystemDrive /scan"
         'defrag' = "defrag.exe $env:SystemDrive /O /U"

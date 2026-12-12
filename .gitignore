@@ -1,5 +1,9 @@
-﻿Vault/DFIR/
-Vault/Snapshot_*/
-Vault/undo_journal.json
-*.exe
-*.log
+bin/
+obj/
+dist/
+.vs/
+*.WebView2/
+*.user
+*.suo
+Vault/DFIR/cases/
+Vault/Snapshot_*

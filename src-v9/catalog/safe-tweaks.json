@@ -1,0 +1,1776 @@
+[
+  {
+    "id": "cpu_power_throttling",
+    "risk": "Moderate",
+    "category": "cpu",
+    "kind": "RegistryDword",
+    "title": "Disable Windows Power Throttling (Desktop AC Only)",
+    "gain": 7,
+    "minRamGb": 0.0,
+    "maxRamGb": 0.0,
+    "guard": "DesktopOnly",
+    "service": null,
+    "operations": [
+      {
+        "hive": "HKLM",
+        "path": "SYSTEM\\CurrentControlSet\\Control\\Power\\PowerThrottling",
+        "name": "PowerThrottlingOff",
+        "valueOn": 1,
+        "valueOff": 0
+      }
+    ],
+    "valueOn": 1,
+    "valueOff": 0
+  },
+  {
+    "id": "cpu_win32_priority",
+    "risk": "Safe",
+    "category": "cpu",
+    "kind": "RegistryDword",
+    "title": "Foreground Scheduler Boost (Win32PrioritySeparation = 0x26)",
+    "gain": 5,
+    "minRamGb": 0.0,
+    "maxRamGb": 0.0,
+    "guard": "",
+    "service": null,
+    "operations": [
+      {
+        "hive": "HKLM",
+        "path": "SYSTEM\\CurrentControlSet\\Control\\PriorityControl",
+        "name": "Win32PrioritySeparation",
+        "valueOn": 38,
+        "valueOff": 2
+      }
+    ],
+    "valueOn": 38,
+    "valueOff": 2
+  },
+  {
+    "id": "cpu_mmcss_games",
+    "risk": "Safe",
+    "category": "cpu",
+    "kind": "RegistryDword",
+    "title": "MMCSS High-Priority Media & Gaming Scheduler",
+    "gain": 5,
+    "minRamGb": 0.0,
+    "maxRamGb": 0.0,
+    "guard": "",
+    "service": null,
+    "operations": [
+      {
+        "hive": "HKLM",
+        "path": "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile\\Tasks\\Games",
+        "name": "GPU Priority",
+        "valueOn": 8,
+        "valueOff": 2
+      },
+      {
+        "hive": "HKLM",
+        "path": "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile\\Tasks\\Games",
+        "name": "Priority",
+        "valueOn": 6,
+        "valueOff": 2
+      },
+      {
+        "hive": "HKLM",
+        "path": "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile",
+        "name": "SystemResponsiveness",
+        "valueOn": 10,
+        "valueOff": 20
+      }
+    ],
+    "valueOn": 8,
+    "valueOff": 2
+  },
+  {
+    "id": "cpu_game_mode",
+    "risk": "Safe",
+    "category": "cpu",
+    "kind": "RegistryDword",
+    "title": "Enable Windows Game Mode",
+    "gain": 5,
+    "minRamGb": 0.0,
+    "maxRamGb": 0.0,
+    "guard": "",
+    "service": null,
+    "operations": [
+      {
+        "hive": "HKCU",
+        "path": "Software\\Microsoft\\GameBar",
+        "name": "AutoGameModeEnabled",
+        "valueOn": 1,
+        "valueOff": 0
+      }
+    ],
+    "valueOn": 1,
+    "valueOff": 0
+  },
+  {
+    "id": "cpu_hvci_off",
+    "risk": "Expert",
+    "category": "cpu",
+    "kind": "RegistryDword",
+    "title": "[Expert] Disable Core Isolation (HVCI) — WARNING: Breaks Riot Vanguard!",
+    "gain": 10,
+    "minRamGb": 0.0,
+    "maxRamGb": 0.0,
+    "guard": "NoVanguard",
+    "service": null,
+    "operations": [
+      {
+        "hive": "HKLM",
+        "path": "SYSTEM\\CurrentControlSet\\Control\\DeviceGuard\\Scenarios\\HypervisorEnforcedCodeIntegrity",
+        "name": "Enabled",
+        "valueOn": 0,
+        "valueOff": 1
+      }
+    ],
+    "valueOn": 0,
+    "valueOff": 1
+  },
+  {
+    "id": "cpu_vbs_off",
+    "risk": "Expert",
+    "category": "cpu",
+    "kind": "RegistryDword",
+    "title": "[Expert] Disable VBS — WARNING: Breaks Riot Vanguard & WSL2/Sandbox!",
+    "gain": 10,
+    "minRamGb": 0.0,
+    "maxRamGb": 0.0,
+    "guard": "NoVanguard",
+    "service": null,
+    "operations": [
+      {
+        "hive": "HKLM",
+        "path": "SYSTEM\\CurrentControlSet\\Control\\DeviceGuard",
+        "name": "EnableVirtualizationBasedSecurity",
+        "valueOn": 0,
+        "valueOff": 1
+      }
+    ],
+    "valueOn": 0,
+    "valueOff": 1
+  },
+  {
+    "id": "ram_svchost_merge",
+    "risk": "Safe",
+    "category": "ram",
+    "kind": "RegistryDword",
+    "title": "Consolidate svchost.exe Processes (4-8 GB RAM Systems Only)",
+    "gain": 5,
+    "minRamGb": 0.0,
+    "maxRamGb": 8.0,
+    "guard": "MaxRam8GB",
+    "service": null,
+    "operations": [
+      {
+        "hive": "HKLM",
+        "path": "SYSTEM\\CurrentControlSet\\Control",
+        "name": "SvcHostSplitThresholdInKB",
+        "valueOn": 67108864,
+        "valueOff": 3670016
+      }
+    ],
+    "valueOn": 67108864,
+    "valueOff": 3670016
+  },
+  {
+    "id": "ram_chrome_saver",
+    "risk": "Safe",
+    "category": "ram",
+    "kind": "RegistryDword",
+    "title": "Chrome Memory Saver ON + Background & Pre-rendering OFF",
+    "gain": 5,
+    "minRamGb": 0.0,
+    "maxRamGb": 0.0,
+    "guard": "",
+    "service": null,
+    "operations": [
+      {
+        "hive": "HKLM",
+        "path": "SOFTWARE\\Policies\\Google\\Chrome",
+        "name": "HighEfficiencyModeEnabled",
+        "valueOn": 1,
+        "valueOff": 0
+      },
+      {
+        "hive": "HKLM",
+        "path": "SOFTWARE\\Policies\\Google\\Chrome",
+        "name": "BackgroundModeEnabled",
+        "valueOn": 0,
+        "valueOff": 1
+      },
+      {
+        "hive": "HKLM",
+        "path": "SOFTWARE\\Policies\\Google\\Chrome",
+        "name": "NetworkPredictionOptions",
+        "valueOn": 2,
+        "valueOff": 0
+      },
+      {
+        "hive": "HKLM",
+        "path": "SOFTWARE\\Policies\\Google\\Chrome",
+        "name": "MetricsReportingEnabled",
+        "valueOn": 0,
+        "valueOff": 1
+      }
+    ],
+    "valueOn": 1,
+    "valueOff": 0
+  },
+  {
+    "id": "ram_edge_debloat",
+    "risk": "Safe",
+    "category": "ram",
+    "kind": "RegistryDword",
+    "title": "[WinUtil] Edge Debloat (Startup Boost, Preload, Sidebar & Telemetry OFF)",
+    "gain": 5,
+    "minRamGb": 0.0,
+    "maxRamGb": 0.0,
+    "guard": "",
+    "service": null,
+    "operations": [
+      {
+        "hive": "HKLM",
+        "path": "SOFTWARE\\Policies\\Microsoft\\Edge",
+        "name": "StartupBoostEnabled",
+        "valueOn": 0,
+        "valueOff": 1
+      },
+      {
+        "hive": "HKLM",
+        "path": "SOFTWARE\\Policies\\Microsoft\\Edge",
+        "name": "BackgroundModeEnabled",
+        "valueOn": 0,
+        "valueOff": 1
+      },
+      {
+        "hive": "HKLM",
+        "path": "SOFTWARE\\Policies\\Microsoft\\Edge",
+        "name": "HubsSidebarEnabled",
+        "valueOn": 0,
+        "valueOff": 1
+      },
+      {
+        "hive": "HKLM",
+        "path": "SOFTWARE\\Policies\\Microsoft\\Edge",
+        "name": "EdgeShoppingAssistantEnabled",
+        "valueOn": 0,
+        "valueOff": 1
+      },
+      {
+        "hive": "HKLM",
+        "path": "SOFTWARE\\Policies\\Microsoft\\MicrosoftEdge\\Main",
+        "name": "AllowPrelaunch",
+        "valueOn": 0,
+        "valueOff": 1
+      },
+      {
+        "hive": "HKLM",
+        "path": "SOFTWARE\\Policies\\Microsoft\\MicrosoftEdge\\TabPreloader",
+        "name": "AllowTabPreloading",
+        "valueOn": 0,
+        "valueOff": 1
+      }
+    ],
+    "valueOn": 0,
+    "valueOff": 1
+  },
+  {
+    "id": "ram_bg_apps_off",
+    "risk": "Moderate",
+    "category": "ram",
+    "kind": "RegistryDword",
+    "title": "[WinUtil] Disable UWP Background Apps Globally",
+    "gain": 7,
+    "minRamGb": 0.0,
+    "maxRamGb": 0.0,
+    "guard": "",
+    "service": null,
+    "operations": [
+      {
+        "hive": "HKCU",
+        "path": "Software\\Microsoft\\Windows\\CurrentVersion\\BackgroundAccessApplications",
+        "name": "GlobalUserDisabled",
+        "valueOn": 1,
+        "valueOff": 0
+      },
+      {
+        "hive": "HKCU",
+        "path": "Software\\Microsoft\\Windows\\CurrentVersion\\Search",
+        "name": "BackgroundAppGlobalToggle",
+        "valueOn": 0,
+        "valueOff": 1
+      }
+    ],
+    "valueOn": 1,
+    "valueOff": 0
+  },
+  {
+    "id": "ram_bing_cortana_off",
+    "risk": "Safe",
+    "category": "ram",
+    "kind": "RegistryDword",
+    "title": "[WinUtil] Disable Start Menu Bing Web Search & Suggestions",
+    "gain": 5,
+    "minRamGb": 0.0,
+    "maxRamGb": 0.0,
+    "guard": "",
+    "service": null,
+    "operations": [
+      {
+        "hive": "HKCU",
+        "path": "Software\\Policies\\Microsoft\\Windows\\Explorer",
+        "name": "DisableSearchBoxSuggestions",
+        "valueOn": 1,
+        "valueOff": 0
+      },
+      {
+        "hive": "HKCU",
+        "path": "Software\\Microsoft\\Windows\\CurrentVersion\\Search",
+        "name": "BingSearchEnabled",
+        "valueOn": 0,
+        "valueOff": 1
+      }
+    ],
+    "valueOn": 1,
+    "valueOff": 0
+  },
+  {
+    "id": "boot_zero_delay",
+    "risk": "Safe",
+    "category": "boot",
+    "kind": "RegistryDword",
+    "title": "Remove Windows 10-Second Post-Boot Startup Delay (SSD Only)",
+    "gain": 5,
+    "minRamGb": 0.0,
+    "maxRamGb": 0.0,
+    "guard": "SSDOnly",
+    "service": null,
+    "operations": [
+      {
+        "hive": "HKCU",
+        "path": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Serialize",
+        "name": "StartupDelayInMSec",
+        "valueOn": 0,
+        "valueOff": 1
+      },
+      {
+        "hive": "HKCU",
+        "path": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Serialize",
+        "name": "WaitForIdleState",
+        "valueOn": 0,
+        "valueOff": 1
+      }
+    ],
+    "valueOn": 0,
+    "valueOff": 1
+  },
+  {
+    "id": "boot_no_lockscreen",
+    "risk": "Safe",
+    "category": "boot",
+    "kind": "RegistryDword",
+    "title": "Skip Lock Screen, Login Acrylic Blur & Startup Sound",
+    "gain": 5,
+    "minRamGb": 0.0,
+    "maxRamGb": 0.0,
+    "guard": "",
+    "service": null,
+    "operations": [
+      {
+        "hive": "HKLM",
+        "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\Personalization",
+        "name": "NoLockScreen",
+        "valueOn": 1,
+        "valueOff": 0
+      },
+      {
+        "hive": "HKLM",
+        "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\System",
+        "name": "DisableAcrylicBackgroundOnLogon",
+        "valueOn": 1,
+        "valueOff": 0
+      },
+      {
+        "hive": "HKLM",
+        "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System",
+        "name": "EnableFirstLogonAnimation",
+        "valueOn": 0,
+        "valueOff": 1
+      },
+      {
+        "hive": "HKLM",
+        "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Authentication\\LogonUI\\BootAnimation",
+        "name": "DisableStartupSound",
+        "valueOn": 1,
+        "valueOff": 0
+      }
+    ],
+    "valueOn": 1,
+    "valueOff": 0
+  },
+  {
+    "id": "boot_no_net_wait",
+    "risk": "Safe",
+    "category": "boot",
+    "kind": "RegistryDword",
+    "title": "Disable Boot Network Wait & Auto-Restart Apps (ARSO)",
+    "gain": 5,
+    "minRamGb": 0.0,
+    "maxRamGb": 0.0,
+    "guard": "",
+    "service": null,
+    "operations": [
+      {
+        "hive": "HKLM",
+        "path": "SOFTWARE\\Policies\\Microsoft\\Windows NT\\CurrentVersion\\Winlogon",
+        "name": "SyncForegroundPolicy",
+        "valueOn": 0,
+        "valueOff": 1
+      },
+      {
+        "hive": "HKLM",
+        "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System",
+        "name": "DisableAutomaticRestartSignOn",
+        "valueOn": 1,
+        "valueOff": 0
+      },
+      {
+        "hive": "HKCU",
+        "path": "Software\\Microsoft\\Windows NT\\CurrentVersion\\Winlogon",
+        "name": "RestartApps",
+        "valueOn": 0,
+        "valueOff": 1
+      }
+    ],
+    "valueOn": 0,
+    "valueOff": 1
+  },
+  {
+    "id": "boot_fast_explorer",
+    "risk": "Safe",
+    "category": "boot",
+    "kind": "RegistryDword",
+    "title": "Fast File Explorer (Launch This PC + Disable Network Crawling)",
+    "gain": 5,
+    "minRamGb": 0.0,
+    "maxRamGb": 0.0,
+    "guard": "",
+    "service": null,
+    "operations": [
+      {
+        "hive": "HKCU",
+        "path": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+        "name": "LaunchTo",
+        "valueOn": 1,
+        "valueOff": 2
+      },
+      {
+        "hive": "HKCU",
+        "path": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+        "name": "NoNetCrawling",
+        "valueOn": 1,
+        "valueOff": 0
+      },
+      {
+        "hive": "HKCU",
+        "path": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer",
+        "name": "ShowRecent",
+        "valueOn": 0,
+        "valueOff": 1
+      },
+      {
+        "hive": "HKCU",
+        "path": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer",
+        "name": "ShowFrequent",
+        "valueOn": 0,
+        "valueOff": 1
+      }
+    ],
+    "valueOn": 1,
+    "valueOff": 2
+  },
+  {
+    "id": "boot_verbose_status",
+    "risk": "Safe",
+    "category": "boot",
+    "kind": "RegistryDword",
+    "title": "[WinUtil] Verbose Logon/Boot/Shutdown Status Messages",
+    "gain": 5,
+    "minRamGb": 0.0,
+    "maxRamGb": 0.0,
+    "guard": "",
+    "service": null,
+    "operations": [
+      {
+        "hive": "HKLM",
+        "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System",
+        "name": "verbosestatus",
+        "valueOn": 1,
+        "valueOff": 0
+      }
+    ],
+    "valueOn": 1,
+    "valueOff": 0
+  },
+  {
+    "id": "boot_utc_clock",
+    "risk": "Moderate",
+    "category": "boot",
+    "kind": "RegistryDword",
+    "title": "[WinUtil] Set Hardware Clock to UTC (Linux Dual-Boot Fix)",
+    "gain": 7,
+    "minRamGb": 0.0,
+    "maxRamGb": 0.0,
+    "guard": "",
+    "service": null,
+    "operations": [
+      {
+        "hive": "HKLM",
+        "path": "SYSTEM\\CurrentControlSet\\Control\\TimeZoneInformation",
+        "name": "RealTimeIsUniversal",
+        "valueOn": 1,
+        "valueOff": 0
+      }
+    ],
+    "valueOn": 1,
+    "valueOff": 0
+  },
+  {
+    "id": "shell_end_task",
+    "risk": "Safe",
+    "category": "shell",
+    "kind": "RegistryDword",
+    "title": "[WinUtil] Enable \"End Task\" Directly on Taskbar Right-Click",
+    "gain": 5,
+    "minRamGb": 0.0,
+    "maxRamGb": 0.0,
+    "guard": "",
+    "service": null,
+    "operations": [
+      {
+        "hive": "HKCU",
+        "path": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced\\TaskbarDeveloperSettings",
+        "name": "TaskbarEndTask",
+        "valueOn": 1,
+        "valueOff": 0
+      }
+    ],
+    "valueOn": 1,
+    "valueOff": 0
+  },
+  {
+    "id": "shell_show_ext",
+    "risk": "Safe",
+    "category": "shell",
+    "kind": "RegistryDword",
+    "title": "[WinUtil] Show File Extensions & Hidden Files",
+    "gain": 5,
+    "minRamGb": 0.0,
+    "maxRamGb": 0.0,
+    "guard": "",
+    "service": null,
+    "operations": [
+      {
+        "hive": "HKCU",
+        "path": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+        "name": "HideFileExt",
+        "valueOn": 0,
+        "valueOff": 1
+      },
+      {
+        "hive": "HKCU",
+        "path": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+        "name": "Hidden",
+        "valueOn": 1,
+        "valueOff": 2
+      }
+    ],
+    "valueOn": 0,
+    "valueOff": 1
+  },
+  {
+    "id": "shell_dark_mode",
+    "risk": "Safe",
+    "category": "shell",
+    "kind": "RegistryDword",
+    "title": "[WinUtil] Enable System & Apps Dark Mode",
+    "gain": 5,
+    "minRamGb": 0.0,
+    "maxRamGb": 0.0,
+    "guard": "",
+    "service": null,
+    "operations": [
+      {
+        "hive": "HKCU",
+        "path": "Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize",
+        "name": "AppsUseLightTheme",
+        "valueOn": 0,
+        "valueOff": 1
+      },
+      {
+        "hive": "HKCU",
+        "path": "Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize",
+        "name": "SystemUsesLightTheme",
+        "valueOn": 0,
+        "valueOff": 1
+      }
+    ],
+    "valueOn": 0,
+    "valueOff": 1
+  },
+  {
+    "id": "shell_taskbar_left",
+    "risk": "Safe",
+    "category": "shell",
+    "kind": "RegistryDword",
+    "title": "[WinUtil] Align Windows 11 Taskbar to Left",
+    "gain": 5,
+    "minRamGb": 0.0,
+    "maxRamGb": 0.0,
+    "guard": "",
+    "service": null,
+    "operations": [
+      {
+        "hive": "HKCU",
+        "path": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+        "name": "TaskbarAl",
+        "valueOn": 0,
+        "valueOff": 1
+      }
+    ],
+    "valueOn": 0,
+    "valueOff": 1
+  },
+  {
+    "id": "shell_snap_flyout_off",
+    "risk": "Safe",
+    "category": "shell",
+    "kind": "RegistryDword",
+    "title": "[WinUtil] Disable Snap Assist Flyout Suggestions",
+    "gain": 5,
+    "minRamGb": 0.0,
+    "maxRamGb": 0.0,
+    "guard": "",
+    "service": null,
+    "operations": [
+      {
+        "hive": "HKCU",
+        "path": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+        "name": "SnapAssist",
+        "valueOn": 0,
+        "valueOff": 1
+      }
+    ],
+    "valueOn": 0,
+    "valueOff": 1
+  },
+  {
+    "id": "disk_autologger_off",
+    "risk": "Safe",
+    "category": "disk",
+    "kind": "RegistryDword",
+    "title": "Disable DiagTrack WMI AutoLogger Disk Writes",
+    "gain": 5,
+    "minRamGb": 0.0,
+    "maxRamGb": 0.0,
+    "guard": "",
+    "service": null,
+    "operations": [
+      {
+        "hive": "HKLM",
+        "path": "SYSTEM\\CurrentControlSet\\Control\\WMI\\Autologger\\AutoLogger-Diagtrack-Listener",
+        "name": "Start",
+        "valueOn": 0,
+        "valueOff": 1
+      }
+    ],
+    "valueOn": 0,
+    "valueOff": 1
+  },
+  {
+    "id": "disk_storage_sense",
+    "risk": "Safe",
+    "category": "disk",
+    "kind": "RegistryDword",
+    "title": "Enable Windows Storage Sense Auto-Cleanup",
+    "gain": 5,
+    "minRamGb": 0.0,
+    "maxRamGb": 0.0,
+    "guard": "",
+    "service": null,
+    "operations": [
+      {
+        "hive": "HKCU",
+        "path": "Software\\Microsoft\\Windows\\CurrentVersion\\StorageSense\\Parameters\\StoragePolicy",
+        "name": "01",
+        "valueOn": 1,
+        "valueOff": 0
+      }
+    ],
+    "valueOn": 1,
+    "valueOff": 0
+  },
+  {
+    "id": "gpu_transparency_off",
+    "risk": "Safe",
+    "category": "gpu",
+    "kind": "RegistryDword",
+    "title": "Disable Windows Transparency & Blur Effects",
+    "gain": 5,
+    "minRamGb": 0.0,
+    "maxRamGb": 0.0,
+    "guard": "",
+    "service": null,
+    "operations": [
+      {
+        "hive": "HKCU",
+        "path": "Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize",
+        "name": "EnableTransparency",
+        "valueOn": 0,
+        "valueOff": 1
+      }
+    ],
+    "valueOn": 0,
+    "valueOff": 1
+  },
+  {
+    "id": "gpu_visual_fx_fast",
+    "risk": "Safe",
+    "category": "gpu",
+    "kind": "RegistryDword",
+    "title": "Fast Visual FX & 10ms Menu Delay (Keeps Smooth Fonts & Thumbnails)",
+    "gain": 5,
+    "minRamGb": 0.0,
+    "maxRamGb": 0.0,
+    "guard": "",
+    "service": null,
+    "operations": [
+      {
+        "hive": "HKCU",
+        "path": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\VisualEffects",
+        "name": "VisualFXSetting",
+        "valueOn": 3,
+        "valueOff": 0
+      },
+      {
+        "hive": "HKCU",
+        "path": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+        "name": "TaskbarAnimations",
+        "valueOn": 0,
+        "valueOff": 1
+      },
+      {
+        "hive": "HKCU",
+        "path": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+        "name": "IconsOnly",
+        "valueOn": 0,
+        "valueOff": 0
+      }
+    ],
+    "valueOn": 3,
+    "valueOff": 0
+  },
+  {
+    "id": "gpu_gamedvr_off",
+    "risk": "Safe",
+    "category": "gpu",
+    "kind": "RegistryDword",
+    "title": "[WinUtil] Disable GameDVR & Background Screen Recording",
+    "gain": 5,
+    "minRamGb": 0.0,
+    "maxRamGb": 0.0,
+    "guard": "",
+    "service": null,
+    "operations": [
+      {
+        "hive": "HKCU",
+        "path": "System\\GameConfigStore",
+        "name": "GameDVR_Enabled",
+        "valueOn": 0,
+        "valueOff": 1
+      },
+      {
+        "hive": "HKCU",
+        "path": "Software\\Microsoft\\Windows\\CurrentVersion\\GameDVR",
+        "name": "AppCaptureEnabled",
+        "valueOn": 0,
+        "valueOff": 1
+      },
+      {
+        "hive": "HKLM",
+        "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\GameDVR",
+        "name": "AllowGameDVR",
+        "valueOn": 0,
+        "valueOff": 1
+      }
+    ],
+    "valueOn": 0,
+    "valueOff": 1
+  },
+  {
+    "id": "gpu_dwm_mpo_off",
+    "risk": "Moderate",
+    "category": "gpu",
+    "kind": "RegistryDword",
+    "title": "[Troubleshoot] Disable DWM MPO (Opt-in Only for Flicker — May Impact VRR)",
+    "gain": 7,
+    "minRamGb": 0.0,
+    "maxRamGb": 0.0,
+    "guard": "",
+    "service": null,
+    "operations": [
+      {
+        "hive": "HKLM",
+        "path": "SOFTWARE\\Microsoft\\Windows\\DWM",
+        "name": "OverlayTestMode",
+        "valueOn": 5,
+        "valueOff": 0
+      }
+    ],
+    "valueOn": 5,
+    "valueOff": 0
+  },
+  {
+    "id": "gpu_hags_on",
+    "risk": "Moderate",
+    "category": "gpu",
+    "kind": "RegistryDword",
+    "title": "Enable Hardware-Accelerated GPU Scheduling (HAGS)",
+    "gain": 7,
+    "minRamGb": 0.0,
+    "maxRamGb": 0.0,
+    "guard": "",
+    "service": null,
+    "operations": [
+      {
+        "hive": "HKLM",
+        "path": "SYSTEM\\CurrentControlSet\\Control\\GraphicsDrivers",
+        "name": "HwSchMode",
+        "valueOn": 2,
+        "valueOff": 1
+      }
+    ],
+    "valueOn": 2,
+    "valueOff": 1
+  },
+  {
+    "id": "gpu_feeds_widgets_off",
+    "risk": "Safe",
+    "category": "gpu",
+    "kind": "RegistryDword",
+    "title": "[WinUtil] Disable Taskbar News, Interests & Widgets",
+    "gain": 5,
+    "minRamGb": 0.0,
+    "maxRamGb": 0.0,
+    "guard": "",
+    "service": null,
+    "operations": [
+      {
+        "hive": "HKLM",
+        "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\Windows Feeds",
+        "name": "EnableFeeds",
+        "valueOn": 0,
+        "valueOff": 1
+      },
+      {
+        "hive": "HKLM",
+        "path": "SOFTWARE\\Policies\\Microsoft\\Dsh",
+        "name": "AllowNewsAndInterests",
+        "valueOn": 0,
+        "valueOff": 1
+      },
+      {
+        "hive": "HKCU",
+        "path": "Software\\Microsoft\\Windows\\CurrentVersion\\Feeds",
+        "name": "ShellFeedsTaskbarViewMode",
+        "valueOn": 2,
+        "valueOff": 0
+      },
+      {
+        "hive": "HKCU",
+        "path": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+        "name": "TaskbarDa",
+        "valueOn": 0,
+        "valueOff": 1
+      }
+    ],
+    "valueOn": 0,
+    "valueOff": 1
+  },
+  {
+    "id": "gpu_fso_off",
+    "risk": "Moderate",
+    "category": "gpu",
+    "kind": "RegistryDword",
+    "title": "[Opt-in] Disable Fullscreen Optimizations (May Affect AutoHDR/VRR)",
+    "gain": 7,
+    "minRamGb": 0.0,
+    "maxRamGb": 0.0,
+    "guard": "",
+    "service": null,
+    "operations": [
+      {
+        "hive": "HKCU",
+        "path": "System\\GameConfigStore",
+        "name": "GameDVR_FSEBehaviorMode",
+        "valueOn": 2,
+        "valueOff": 0
+      },
+      {
+        "hive": "HKCU",
+        "path": "System\\GameConfigStore",
+        "name": "GameDVR_HonorUserFSEBehaviorMode",
+        "valueOn": 1,
+        "valueOff": 0
+      }
+    ],
+    "valueOn": 2,
+    "valueOff": 0
+  },
+  {
+    "id": "net_throttling_off",
+    "risk": "Safe",
+    "category": "network",
+    "kind": "RegistryDword",
+    "title": "Disable Multimedia Network Throttling",
+    "gain": 5,
+    "minRamGb": 0.0,
+    "maxRamGb": 0.0,
+    "guard": "",
+    "service": null,
+    "operations": [
+      {
+        "hive": "HKLM",
+        "path": "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile",
+        "name": "NetworkThrottlingIndex",
+        "valueOn": 4294967295,
+        "valueOff": 10
+      }
+    ],
+    "valueOn": 4294967295,
+    "valueOff": 10
+  },
+  {
+    "id": "net_llmnr_off",
+    "risk": "Safe",
+    "category": "network",
+    "kind": "RegistryDword",
+    "title": "Disable LLMNR Multicast Resolution (Faster DNS + Security)",
+    "gain": 5,
+    "minRamGb": 0.0,
+    "maxRamGb": 0.0,
+    "guard": "",
+    "service": null,
+    "operations": [
+      {
+        "hive": "HKLM",
+        "path": "SOFTWARE\\Policies\\Microsoft\\Windows NT\\DNSClient",
+        "name": "EnableMulticast",
+        "valueOn": 0,
+        "valueOff": 1
+      },
+      {
+        "hive": "HKLM",
+        "path": "SYSTEM\\CurrentControlSet\\Services\\Dnscache\\Parameters",
+        "name": "MaxNegativeCacheTtl",
+        "valueOn": 0,
+        "valueOff": 1
+      }
+    ],
+    "valueOn": 0,
+    "valueOff": 1
+  },
+  {
+    "id": "net_teredo_off",
+    "risk": "Moderate",
+    "category": "network",
+    "kind": "RegistryDword",
+    "title": "[Privacy Opt-in] Disable Teredo IPv6 Tunnel (May Affect Xbox/Forza)",
+    "gain": 7,
+    "minRamGb": 0.0,
+    "maxRamGb": 0.0,
+    "guard": "",
+    "service": null,
+    "operations": [
+      {
+        "hive": "HKLM",
+        "path": "SYSTEM\\CurrentControlSet\\Services\\Tcpip6\\Parameters",
+        "name": "DisabledComponents",
+        "valueOn": 1,
+        "valueOff": 0
+      }
+    ],
+    "valueOn": 1,
+    "valueOff": 0
+  },
+  {
+    "id": "priv_telemetry_off",
+    "risk": "Safe",
+    "category": "privacy",
+    "kind": "RegistryDword",
+    "title": "[WinUtil] Disable Telemetry, Ads, Consumer Features & Silent Apps",
+    "gain": 5,
+    "minRamGb": 0.0,
+    "maxRamGb": 0.0,
+    "guard": "",
+    "service": null,
+    "operations": [
+      {
+        "hive": "HKLM",
+        "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\DataCollection",
+        "name": "AllowTelemetry",
+        "valueOn": 0,
+        "valueOff": 1
+      },
+      {
+        "hive": "HKLM",
+        "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\CloudContent",
+        "name": "DisableWindowsConsumerFeatures",
+        "valueOn": 1,
+        "valueOff": 0
+      },
+      {
+        "hive": "HKCU",
+        "path": "Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo",
+        "name": "Enabled",
+        "valueOn": 0,
+        "valueOff": 1
+      },
+      {
+        "hive": "HKCU",
+        "path": "Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+        "name": "SilentInstalledAppsEnabled",
+        "valueOn": 0,
+        "valueOff": 1
+      },
+      {
+        "hive": "HKCU",
+        "path": "Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+        "name": "SystemPaneSuggestionsEnabled",
+        "valueOn": 0,
+        "valueOff": 1
+      },
+      {
+        "hive": "HKCU",
+        "path": "Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+        "name": "SoftLandingEnabled",
+        "valueOn": 0,
+        "valueOff": 1
+      }
+    ],
+    "valueOn": 0,
+    "valueOff": 1
+  },
+  {
+    "id": "priv_activity_off",
+    "risk": "Safe",
+    "category": "privacy",
+    "kind": "RegistryDword",
+    "title": "[WinUtil] Disable Windows Activity History & Cloud Sync",
+    "gain": 5,
+    "minRamGb": 0.0,
+    "maxRamGb": 0.0,
+    "guard": "",
+    "service": null,
+    "operations": [
+      {
+        "hive": "HKLM",
+        "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\System",
+        "name": "EnableActivityFeed",
+        "valueOn": 0,
+        "valueOff": 1
+      },
+      {
+        "hive": "HKLM",
+        "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\System",
+        "name": "PublishUserActivities",
+        "valueOn": 0,
+        "valueOff": 1
+      },
+      {
+        "hive": "HKLM",
+        "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\System",
+        "name": "UploadUserActivities",
+        "valueOn": 0,
+        "valueOff": 1
+      }
+    ],
+    "valueOn": 0,
+    "valueOff": 1
+  },
+  {
+    "id": "priv_copilot_off",
+    "risk": "Safe",
+    "category": "privacy",
+    "kind": "RegistryDword",
+    "title": "[WinUtil] Disable Windows Copilot & Recall AI Snapshots",
+    "gain": 5,
+    "minRamGb": 0.0,
+    "maxRamGb": 0.0,
+    "guard": "",
+    "service": null,
+    "operations": [
+      {
+        "hive": "HKCU",
+        "path": "Software\\Policies\\Microsoft\\Windows\\WindowsCopilot",
+        "name": "TurnOffWindowsCopilot",
+        "valueOn": 1,
+        "valueOff": 0
+      },
+      {
+        "hive": "HKLM",
+        "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsCopilot",
+        "name": "TurnOffWindowsCopilot",
+        "valueOn": 1,
+        "valueOff": 0
+      },
+      {
+        "hive": "HKLM",
+        "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsAI",
+        "name": "DisableAIDataAnalysis",
+        "valueOn": 1,
+        "valueOff": 0
+      }
+    ],
+    "valueOn": 1,
+    "valueOff": 0
+  },
+  {
+    "id": "priv_location_off",
+    "risk": "Safe",
+    "category": "privacy",
+    "kind": "RegistryDword",
+    "title": "[WinUtil] Disable System Location Tracking",
+    "gain": 5,
+    "minRamGb": 0.0,
+    "maxRamGb": 0.0,
+    "guard": "",
+    "service": null,
+    "operations": [
+      {
+        "hive": "HKLM",
+        "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\LocationAndSensors",
+        "name": "DisableLocation",
+        "valueOn": 1,
+        "valueOff": 0
+      }
+    ],
+    "valueOn": 1,
+    "valueOff": 0
+  },
+  {
+    "id": "priv_onedrive_policy_off",
+    "risk": "Moderate",
+    "category": "privacy",
+    "kind": "RegistryDword",
+    "title": "[WinUtil] Disable OneDrive Background Sync Policy",
+    "gain": 7,
+    "minRamGb": 0.0,
+    "maxRamGb": 0.0,
+    "guard": "",
+    "service": null,
+    "operations": [
+      {
+        "hive": "HKLM",
+        "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\OneDrive",
+        "name": "DisableFileSyncNGSC",
+        "valueOn": 1,
+        "valueOff": 0
+      }
+    ],
+    "valueOn": 1,
+    "valueOff": 0
+  },
+  {
+    "id": "cpu_spectre_off",
+    "risk": "Expert",
+    "category": "cpu",
+    "kind": "RegistryDword",
+    "title": "[Expert] Disable Spectre/Meltdown CPU Mitigations (+8-20% Old CPU Boost)",
+    "gain": 10,
+    "minRamGb": 0.0,
+    "maxRamGb": 0.0,
+    "guard": "",
+    "service": null,
+    "operations": [
+      {
+        "hive": "HKLM",
+        "path": "SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management",
+        "name": "FeatureSettingsOverride",
+        "valueOn": 3,
+        "valueOff": 0
+      },
+      {
+        "hive": "HKLM",
+        "path": "SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management",
+        "name": "FeatureSettingsOverrideMask",
+        "valueOn": 3,
+        "valueOff": 0
+      }
+    ],
+    "valueOn": 3,
+    "valueOff": 0
+  },
+  {
+    "id": "cpu_timer_res_on",
+    "risk": "Moderate",
+    "category": "cpu",
+    "kind": "RegistryDword",
+    "title": "Enable Global Timer Resolution (Desktop Gaming Only)",
+    "gain": 7,
+    "minRamGb": 0.0,
+    "maxRamGb": 0.0,
+    "guard": "DesktopOnly",
+    "service": null,
+    "operations": [
+      {
+        "hive": "HKLM",
+        "path": "SYSTEM\\CurrentControlSet\\Control\\Session Manager\\kernel",
+        "name": "GlobalTimerResolutionRequests",
+        "valueOn": 1,
+        "valueOff": 0
+      }
+    ],
+    "valueOn": 1,
+    "valueOff": 0
+  },
+  {
+    "id": "shell_compact_mode",
+    "risk": "Safe",
+    "category": "shell",
+    "kind": "RegistryDword",
+    "title": "[Win11] Enable File Explorer Compact Mode (More Files Visible)",
+    "gain": 5,
+    "minRamGb": 0.0,
+    "maxRamGb": 0.0,
+    "guard": "",
+    "service": null,
+    "operations": [
+      {
+        "hive": "HKCU",
+        "path": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+        "name": "UseCompactMode",
+        "valueOn": 1,
+        "valueOff": 0
+      }
+    ],
+    "valueOn": 1,
+    "valueOff": 0
+  },
+  {
+    "id": "shell_hide_gallery",
+    "risk": "Safe",
+    "category": "shell",
+    "kind": "RegistryDword",
+    "title": "[Win11] Hide Cluttered Gallery Pane in File Explorer",
+    "gain": 5,
+    "minRamGb": 0.0,
+    "maxRamGb": 0.0,
+    "guard": "",
+    "service": null,
+    "operations": [
+      {
+        "hive": "HKCU",
+        "path": "Software\\Classes\\CLSID\\{e88865ea-0e1c-4e20-9aa6-edcd0212c87c}",
+        "name": "System.IsPinnedToNameSpaceTree",
+        "valueOn": 0,
+        "valueOff": 1
+      }
+    ],
+    "valueOn": 0,
+    "valueOff": 1
+  },
+  {
+    "id": "disk_ntfs_fast_reg",
+    "risk": "Safe",
+    "category": "disk",
+    "kind": "RegistryDword",
+    "title": "NTFS Fast I/O Cache & Disable LastAccess Timestamp Writes",
+    "gain": 5,
+    "minRamGb": 0.0,
+    "maxRamGb": 0.0,
+    "guard": "",
+    "service": null,
+    "operations": [
+      {
+        "hive": "HKLM",
+        "path": "SYSTEM\\CurrentControlSet\\Control\\FileSystem",
+        "name": "NtfsMemoryUsage",
+        "valueOn": 2,
+        "valueOff": 1
+      },
+      {
+        "hive": "HKLM",
+        "path": "SYSTEM\\CurrentControlSet\\Control\\FileSystem",
+        "name": "NtfsDisableLastAccessUpdate",
+        "valueOn": 1,
+        "valueOff": 2147483651
+      },
+      {
+        "hive": "HKLM",
+        "path": "SYSTEM\\CurrentControlSet\\Control\\FileSystem",
+        "name": "NtfsDisable8dot3NameCreation",
+        "valueOn": 1,
+        "valueOff": 2
+      }
+    ],
+    "valueOn": 2,
+    "valueOff": 1
+  },
+  {
+    "id": "net_smb_turbo",
+    "risk": "Safe",
+    "category": "network",
+    "kind": "RegistryDword",
+    "title": "SMB Network Transfer Turbo (Disable Bandwidth Throttling + Large MTU)",
+    "gain": 5,
+    "minRamGb": 0.0,
+    "maxRamGb": 0.0,
+    "guard": "",
+    "service": null,
+    "operations": [
+      {
+        "hive": "HKLM",
+        "path": "SYSTEM\\CurrentControlSet\\Services\\LanmanWorkstation\\Parameters",
+        "name": "DisableBandwidthThrottling",
+        "valueOn": 1,
+        "valueOff": 0
+      },
+      {
+        "hive": "HKLM",
+        "path": "SYSTEM\\CurrentControlSet\\Services\\LanmanWorkstation\\Parameters",
+        "name": "DisableLargeMtu",
+        "valueOn": 0,
+        "valueOff": 1
+      }
+    ],
+    "valueOn": 1,
+    "valueOff": 0
+  },
+  {
+    "id": "net_dns_cache_boost",
+    "risk": "Safe",
+    "category": "network",
+    "kind": "RegistryDword",
+    "title": "Boost Local DNS Resolver Cache TTL (Faster Repeat Page Loads)",
+    "gain": 5,
+    "minRamGb": 0.0,
+    "maxRamGb": 0.0,
+    "guard": "",
+    "service": null,
+    "operations": [
+      {
+        "hive": "HKLM",
+        "path": "SYSTEM\\CurrentControlSet\\Services\\Dnscache\\Parameters",
+        "name": "MaxCacheTtl",
+        "valueOn": 86400,
+        "valueOff": 0
+      },
+      {
+        "hive": "HKLM",
+        "path": "SYSTEM\\CurrentControlSet\\Services\\Dnscache\\Parameters",
+        "name": "MaxNegativeCacheTtl",
+        "valueOn": 0,
+        "valueOff": 1
+      }
+    ],
+    "valueOn": 86400,
+    "valueOff": 0
+  },
+  {
+    "id": "priv_clipboard_cloud_off",
+    "risk": "Safe",
+    "category": "privacy",
+    "kind": "RegistryDword",
+    "title": "Disable Cloud Clipboard Sync & Cross-Device Copy History",
+    "gain": 5,
+    "minRamGb": 0.0,
+    "maxRamGb": 0.0,
+    "guard": "",
+    "service": null,
+    "operations": [
+      {
+        "hive": "HKLM",
+        "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\System",
+        "name": "AllowCrossDeviceClipboard",
+        "valueOn": 0,
+        "valueOff": 1
+      }
+    ],
+    "valueOn": 0,
+    "valueOff": 1
+  },
+  {
+    "id": "priv_wer_off",
+    "risk": "Safe",
+    "category": "privacy",
+    "kind": "RegistryDword",
+    "title": "Disable Windows Error Reporting Background Uploads (WER OFF)",
+    "gain": 5,
+    "minRamGb": 0.0,
+    "maxRamGb": 0.0,
+    "guard": "",
+    "service": null,
+    "operations": [
+      {
+        "hive": "HKLM",
+        "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\Windows Error Reporting",
+        "name": "Disabled",
+        "valueOn": 1,
+        "valueOff": 0
+      }
+    ],
+    "valueOn": 1,
+    "valueOff": 0
+  },
+  {
+    "id": "priv_click_to_do_off",
+    "risk": "Safe",
+    "category": "privacy",
+    "kind": "RegistryDword",
+    "title": "[Win11Debloat] Disable Windows 11 Click To Do & Built-in AI Analysis",
+    "gain": 5,
+    "minRamGb": 0.0,
+    "maxRamGb": 0.0,
+    "guard": "",
+    "service": null,
+    "operations": [
+      {
+        "hive": "HKCU",
+        "path": "Software\\Policies\\Microsoft\\Windows\\WindowsAI",
+        "name": "DisableClickToDo",
+        "valueOn": 1,
+        "valueOff": 0
+      },
+      {
+        "hive": "HKLM",
+        "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsAI",
+        "name": "DisableClickToDo",
+        "valueOn": 1,
+        "valueOff": 0
+      }
+    ],
+    "valueOn": 1,
+    "valueOff": 0
+  },
+  {
+    "id": "priv_settings_ads_off",
+    "risk": "Safe",
+    "category": "privacy",
+    "kind": "RegistryDword",
+    "title": "[Win11Debloat] Disable Suggested Content & Ads in Settings & Start",
+    "gain": 5,
+    "minRamGb": 0.0,
+    "maxRamGb": 0.0,
+    "guard": "",
+    "service": null,
+    "operations": [
+      {
+        "hive": "HKCU",
+        "path": "Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+        "name": "SubscribedContent-338393Enabled",
+        "valueOn": 0,
+        "valueOff": 1
+      },
+      {
+        "hive": "HKCU",
+        "path": "Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+        "name": "SubscribedContent-353694Enabled",
+        "valueOn": 0,
+        "valueOff": 1
+      },
+      {
+        "hive": "HKCU",
+        "path": "Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+        "name": "SubscribedContent-353696Enabled",
+        "valueOn": 0,
+        "valueOff": 1
+      }
+    ],
+    "valueOn": 0,
+    "valueOff": 1
+  },
+  {
+    "id": "priv_lockscreen_tips_off",
+    "risk": "Safe",
+    "category": "privacy",
+    "kind": "RegistryDword",
+    "title": "[Win11Debloat] Disable Lock Screen Fun Facts, Tips & Ads",
+    "gain": 5,
+    "minRamGb": 0.0,
+    "maxRamGb": 0.0,
+    "guard": "",
+    "service": null,
+    "operations": [
+      {
+        "hive": "HKCU",
+        "path": "Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+        "name": "RotatingLockScreenOverlayEnabled",
+        "valueOn": 0,
+        "valueOff": 1
+      },
+      {
+        "hive": "HKCU",
+        "path": "Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+        "name": "SubscribedContent-338387Enabled",
+        "valueOn": 0,
+        "valueOff": 1
+      }
+    ],
+    "valueOn": 0,
+    "valueOff": 1
+  },
+  {
+    "id": "priv_tailored_exp_off",
+    "risk": "Safe",
+    "category": "privacy",
+    "kind": "RegistryDword",
+    "title": "[privacy.sexy] Disable Tailored Experiences & App Launch Tracking",
+    "gain": 5,
+    "minRamGb": 0.0,
+    "maxRamGb": 0.0,
+    "guard": "",
+    "service": null,
+    "operations": [
+      {
+        "hive": "HKCU",
+        "path": "Software\\Microsoft\\Windows\\CurrentVersion\\Privacy",
+        "name": "TailoredExperiencesWithDiagnosticDataEnabled",
+        "valueOn": 0,
+        "valueOff": 1
+      },
+      {
+        "hive": "HKCU",
+        "path": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+        "name": "Start_TrackProgs",
+        "valueOn": 0,
+        "valueOff": 1
+      }
+    ],
+    "valueOn": 0,
+    "valueOff": 1
+  },
+  {
+    "id": "priv_office_telemetry_off",
+    "risk": "Safe",
+    "category": "privacy",
+    "kind": "RegistryDword",
+    "title": "[privacy.sexy] Disable Microsoft Office Telemetry & CEIP",
+    "gain": 5,
+    "minRamGb": 0.0,
+    "maxRamGb": 0.0,
+    "guard": "",
+    "service": null,
+    "operations": [
+      {
+        "hive": "HKCU",
+        "path": "Software\\Policies\\Microsoft\\Office\\16.0\\Common\\ClientTelemetry",
+        "name": "DisableTelemetry",
+        "valueOn": 1,
+        "valueOff": 0
+      },
+      {
+        "hive": "HKCU",
+        "path": "Software\\Microsoft\\Office\\16.0\\Common",
+        "name": "QMEnable",
+        "valueOn": 0,
+        "valueOff": 1
+      }
+    ],
+    "valueOn": 1,
+    "valueOff": 0
+  },
+  {
+    "id": "shell_hide_chat_meet",
+    "risk": "Safe",
+    "category": "shell",
+    "kind": "RegistryDword",
+    "title": "[Win11Debloat] Hide Taskbar Chat / Meet Now Icon",
+    "gain": 5,
+    "minRamGb": 0.0,
+    "maxRamGb": 0.0,
+    "guard": "",
+    "service": null,
+    "operations": [
+      {
+        "hive": "HKCU",
+        "path": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+        "name": "TaskbarMn",
+        "valueOn": 0,
+        "valueOff": 1
+      }
+    ],
+    "valueOn": 0,
+    "valueOff": 1
+  },
+  {
+    "id": "shell_taskbar_never_combine",
+    "risk": "Safe",
+    "category": "shell",
+    "kind": "RegistryDword",
+    "title": "[Win11Debloat] Never Combine Taskbar Buttons (Show Labels)",
+    "gain": 5,
+    "minRamGb": 0.0,
+    "maxRamGb": 0.0,
+    "guard": "",
+    "service": null,
+    "operations": [
+      {
+        "hive": "HKCU",
+        "path": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+        "name": "TaskbarGlomLevel",
+        "valueOn": 2,
+        "valueOff": 0
+      }
+    ],
+    "valueOn": 2,
+    "valueOff": 0
+  },
+  {
+    "id": "shell_show_seconds_clock",
+    "risk": "Safe",
+    "category": "shell",
+    "kind": "RegistryDword",
+    "title": "Show Seconds in Windows Taskbar System Clock",
+    "gain": 5,
+    "minRamGb": 0.0,
+    "maxRamGb": 0.0,
+    "guard": "",
+    "service": null,
+    "operations": [
+      {
+        "hive": "HKCU",
+        "path": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+        "name": "ShowSecondsInSystemClock",
+        "valueOn": 1,
+        "valueOff": 0
+      }
+    ],
+    "valueOn": 1,
+    "valueOff": 0
+  },
+  {
+    "id": "shell_disable_search_highlights",
+    "risk": "Safe",
+    "category": "shell",
+    "kind": "RegistryDword",
+    "title": "[Win11Debloat] Disable Taskbar Search Box Highlights & Doodles",
+    "gain": 5,
+    "minRamGb": 0.0,
+    "maxRamGb": 0.0,
+    "guard": "",
+    "service": null,
+    "operations": [
+      {
+        "hive": "HKCU",
+        "path": "Software\\Microsoft\\Windows\\CurrentVersion\\SearchSettings",
+        "name": "IsDynamicSearchBoxEnabled",
+        "valueOn": 0,
+        "valueOff": 1
+      }
+    ],
+    "valueOn": 0,
+    "valueOff": 1
+  },
+  {
+    "id": "shell_classic_alt_tab",
+    "risk": "Safe",
+    "category": "shell",
+    "kind": "RegistryDword",
+    "title": "Classic Lightweight Alt+Tab Switcher (Zero Blur Lag)",
+    "gain": 5,
+    "minRamGb": 0.0,
+    "maxRamGb": 0.0,
+    "guard": "",
+    "service": null,
+    "operations": [
+      {
+        "hive": "HKCU",
+        "path": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer",
+        "name": "AltTabSettings",
+        "valueOn": 1,
+        "valueOff": 0
+      }
+    ],
+    "valueOn": 1,
+    "valueOff": 0
+  },
+  {
+    "id": "ram_lock_kernel_high",
+    "risk": "Expert",
+    "category": "ram",
+    "kind": "RegistryDword",
+    "title": "[Expert 16GB+ Only] Keep Kernel in Physical RAM (Opt-in)",
+    "gain": 10,
+    "minRamGb": 16.0,
+    "maxRamGb": 0.0,
+    "guard": "MinRam16GB",
+    "service": null,
+    "operations": [
+      {
+        "hive": "HKLM",
+        "path": "SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management",
+        "name": "DisablePagingExecutive",
+        "valueOn": 1,
+        "valueOff": 0
+      }
+    ],
+    "valueOn": 1,
+    "valueOff": 0
+  },
+  {
+    "id": "disk_long_paths_on",
+    "risk": "Safe",
+    "category": "disk",
+    "kind": "RegistryDword",
+    "title": "[TBOK] Enable Win32 Long File Paths (>260 chars)",
+    "gain": 5,
+    "minRamGb": 0.0,
+    "maxRamGb": 0.0,
+    "guard": "",
+    "service": null,
+    "operations": [
+      {
+        "hive": "HKLM",
+        "path": "SYSTEM\\CurrentControlSet\\Control\\FileSystem",
+        "name": "LongPathsEnabled",
+        "valueOn": 1,
+        "valueOff": 0
+      }
+    ],
+    "valueOn": 1,
+    "valueOff": 0
+  },
+  {
+    "id": "services.sysmain",
+    "risk": "Moderate",
+    "category": "services",
+    "kind": "ServiceStart",
+    "title": "Set SysMain to Disabled on low RAM",
+    "gain": 7,
+    "minRamGb": 0,
+    "maxRamGb": 16,
+    "guard": "MaxRam16GB",
+    "service": "SysMain",
+    "operations": [],
+    "valueOn": 4,
+    "valueOff": 2
+  },
+  {
+    "id": "services.diagtrack",
+    "risk": "Safe",
+    "category": "privacy",
+    "kind": "ServiceStart",
+    "title": "Disable Connected User Experiences telemetry service",
+    "gain": 4,
+    "minRamGb": 0,
+    "maxRamGb": 0,
+    "guard": "",
+    "service": "DiagTrack",
+    "operations": [],
+    "valueOn": 4,
+    "valueOff": 2
+  }
+]

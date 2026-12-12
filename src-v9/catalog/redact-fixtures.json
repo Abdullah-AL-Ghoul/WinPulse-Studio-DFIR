@@ -1,0 +1,8 @@
+[
+  { "in": "", "out": "" },
+  { "in": "notepad.exe", "out": "notepad.exe" },
+  { "in": "cmd /c password=hunter2", "out": "cmd /c password=[REDACTED]" },
+  { "in": "tool --token \"abc.def\"", "out": "tool --token \"[REDACTED]\"" },
+  { "in": "login -p s3cret", "out": "login -p [REDACTED]" },
+  { "in": "api_key: 'sk-live'", "out": "api_key: '[REDACTED]'" }
+]

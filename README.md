@@ -1,3 +1,8 @@
+
+## v9.1 native engines
+
+`src-v9/WinPulse.Engine` now owns Vault, Forensic Lock, verified tweaks with journal undo, measurement deltas, hardware tiers, recommendation scoring, and DFIR case export. The catalog is `src-v9/catalog/`. Run `dotnet run --project src-v9/WinPulse.Engine -- --self-test` on Windows. The contract suite is `node --test tests/v9-engine-contract.test.mjs`.
+
 # WinPulse Studio v9.0.0 — Windows Optimization & Endpoint Forensic Triage Platform
 
 WinPulse Studio is a dual-purpose **Windows System Optimization & Endpoint Forensic Triage** platform powered by an embedded `.NET Framework` C# native core (`WinPulseCore.cs`), a `PowerShell 5.1` worker pool, and a hardened local web command center (Zero `.NET 8 SDK` required).

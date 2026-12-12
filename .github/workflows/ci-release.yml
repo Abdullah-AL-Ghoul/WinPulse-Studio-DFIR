@@ -31,6 +31,7 @@ jobs:
         run: |
           node --check ui/app.js
           node tests/Audit-Integrity.js
+          node --test tests/v9-engine-contract.test.mjs tests/part2-performance-storage.test.mjs tests/part3-apps-gaming.test.mjs
 
       - name: PowerShell 5.1 AST Syntax Validation
         shell: powershell

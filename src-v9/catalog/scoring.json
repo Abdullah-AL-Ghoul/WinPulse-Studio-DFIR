@@ -1,0 +1,47 @@
+{
+  "riskWeight": {
+    "Safe": 0.05,
+    "Moderate": 0.35,
+    "Expert": 0.7
+  },
+  "tierBoost": {
+    "Low-End": {
+      "privacy": 1.0,
+      "ram": 1.45,
+      "services": 1.35,
+      "gaming": 0.55,
+      "boot": 1.2,
+      "disk": 1.15,
+      "network": 1.1,
+      "cpu": 1.05,
+      "shell": 0.9,
+      "gpu": 0.7
+    },
+    "Balanced": {
+      "privacy": 1.05,
+      "ram": 1.1,
+      "services": 1.1,
+      "gaming": 1.0,
+      "boot": 1.1,
+      "disk": 1.1,
+      "network": 1.1,
+      "cpu": 1.1,
+      "shell": 1.0,
+      "gpu": 1.05
+    },
+    "Gaming / Workstation": {
+      "privacy": 0.85,
+      "ram": 1.05,
+      "services": 0.9,
+      "gaming": 1.5,
+      "boot": 1.15,
+      "disk": 1.2,
+      "network": 1.25,
+      "cpu": 1.35,
+      "shell": 0.95,
+      "gpu": 1.45
+    }
+  },
+  "ramFitBelowMin": 0.25,
+  "ramFitAboveMax": 0.4
+}

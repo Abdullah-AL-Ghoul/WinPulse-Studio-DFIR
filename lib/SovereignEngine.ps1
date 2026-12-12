@@ -905,10 +905,17 @@ function Get-WPWinSxSStatus {
 }
 
 function Invoke-WPWinSxSAction {
-    param([ValidateSet('component_cleanup','do_orphan_clean','hiber_reduced','hiber_off')][string]$Action, [switch]$DryRun)
+    param([ValidateSet('analyze','component_cleanup','do_orphan_clean','hiber_reduced','hiber_off')][string]$Action, [switch]$DryRun)
+    if ($Action -ne 'analyze' -and (Get-Command Test-WPDFIRForensicLock -ErrorAction SilentlyContinue) -and (Test-WPDFIRForensicLock)) {
+        return [PSCustomObject]@{ OK = $false; Message = 'Blocked by DFIR Forensic Lock (Read-Only Investigation Mode).' }
+    }
     if ($DryRun) { return [PSCustomObject]@{ OK = $true; Message = "DryRun: Would run safe WinSxS/Servicing action '$Action'." } }
     try {
         switch ($Action) {
+            'analyze' {
+                $out = (& dism.exe /Online /Cleanup-Image /AnalyzeComponentStore 2>&1 | Out-String).Trim()
+                return [PSCustomObject]@{ OK = ($LASTEXITCODE -eq 0); Output = $out; Message = "DISM AnalyzeComponentStore exited ($LASTEXITCODE)." }
+            }
             'component_cleanup' {
                 $out = (& dism.exe /Online /Cleanup-Image /StartComponentCleanup 2>&1 | Out-String).Trim()
                 return [PSCustomObject]@{ OK = ($LASTEXITCODE -eq 0); Message = "DISM StartComponentCleanup exited ($LASTEXITCODE)." }
@@ -951,5 +958,121 @@ function Get-WPSleepStudyReport {
         FullChargeMWh   = $bat.FullChargeMWh
         Summary         = "Battery Health: $(if($null -ne $bat.HealthPct){"$($bat.HealthPct)%"}else{'N/A'}) | Cycles: $($bat.CycleCount) | Modern Standby S0ix: $($hw.Traits.IsModernStandby)"
         Sessions        = @()
+    }
+}
+
+
+# ==============================================================================
+# 12. PART 2 DEEP TELEMETRY: MMAGENT, COMMIT CHARGE, WINSXS INFLIGHT & SSD RETRIM
+# ==============================================================================
+function Get-WPMemoryDeepTelemetry {
+    $mc = $null; $pc = $null; $ap = $null
+    try {
+        if (Get-Command Get-MMAgent -ErrorAction SilentlyContinue) {
+            $mm = Get-MMAgent -ErrorAction SilentlyContinue
+            $mc = [bool]$mm.MemoryCompression
+            $pc = [bool]$mm.PageCombining
+            $ap = [bool]$mm.ApplicationPreLaunch
+        }
+    } catch { }
+    $os = $null; $pfList = @()
+    try {
+        $os = Get-CimInstance Win32_OperatingSystem -ErrorAction SilentlyContinue
+        $pfList = @(Get-CimInstance Win32_PageFileUsage -ErrorAction SilentlyContinue | ForEach-Object {
+            [PSCustomObject]@{
+                Name         = [string]$_.Name
+                AllocatedMB  = [int]$_.AllocatedBaseSize
+                CurrentMB    = [int]$_.CurrentUsage
+                PeakMB       = [int]$_.PeakUsage
+            }
+        })
+    } catch { }
+    $totalRamMB = if ($os) { [math]::Round([double]$os.TotalVisibleMemorySize / 1024, 0) } else { 0 }
+    $freeRamMB  = if ($os) { [math]::Round([double]$os.FreePhysicalMemory / 1024, 0) } else { 0 }
+    $commitLimitMB = if ($os) { [math]::Round([double]$os.TotalVirtualMemorySize / 1024, 0) } else { 0 }
+    $commitFreeMB  = if ($os) { [math]::Round([double]$os.FreeVirtualMemory / 1024, 0) } else { 0 }
+    return [PSCustomObject]@{
+        OK                   = $true
+        MemoryCompression    = $mc
+        PageCombining        = $pc
+        ApplicationPreLaunch = $ap
+        TotalRamMB           = $totalRamMB
+        FreeRamMB            = $freeRamMB
+        CommitUsedMB         = [math]::Max(0, $commitLimitMB - $commitFreeMB)
+        CommitLimitMB        = $commitLimitMB
+        Pagefiles            = $pfList
+    }
+}
+
+function Set-WPMMAgentState {
+    param([bool]$EnableMemoryCompression = $true, [switch]$DryRun)
+    if ((Get-Command Test-WPDFIRForensicLock -ErrorAction SilentlyContinue) -and (Test-WPDFIRForensicLock)) {
+        return [PSCustomObject]@{ OK = $false; Message = 'Blocked by DFIR Forensic Lock (Read-Only Investigation Mode).' }
+    }
+    if ($DryRun) {
+        return [PSCustomObject]@{ OK = $true; Message = "DryRun: Would set MMAgent MemoryCompression=$EnableMemoryCompression." }
+    }
+    try {
+        if ($EnableMemoryCompression) { Enable-MMAgent -MemoryCompression -ErrorAction Stop }
+        else                          { Disable-MMAgent -MemoryCompression -ErrorAction Stop }
+        [void](Add-WPJournalEntry -Kind 'RAM' -Target 'MMAgent.MemoryCompression' -Action 'Set' -BeforeValue '' -AfterValue "$EnableMemoryCompression" -Status 'OK')
+        return [PSCustomObject]@{ OK = $true; MemoryCompression = $EnableMemoryCompression; Message = "MMAgent MemoryCompression set to $EnableMemoryCompression." }
+    } catch {
+        return [PSCustomObject]@{ OK = $false; Message = $_.Exception.Message }
+    }
+}
+
+function Get-WPWinSxSInFlightStatus {
+    $winSxS = Join-Path $env:SystemRoot 'WinSxS'
+    $inFlight = Join-Path $winSxS 'Temp\InFlight'
+    $pending  = Join-Path $winSxS 'Temp\PendingDeletes'
+    $calcSize = {
+        param([string]$p)
+        if (-not (Test-Path -LiteralPath $p)) { return 0 }
+        try {
+            $sum = (Get-ChildItem -LiteralPath $p -Recurse -File -Force -ErrorAction SilentlyContinue | Measure-Object -Property Length -Sum).Sum
+            if ($null -eq $sum) { return 0 }
+            return [math]::Round([double]$sum / 1MB, 2)
+        } catch { return 0 }
+    }
+    $inFlightMB = & $calcSize $inFlight
+    $pendingMB  = & $calcSize $pending
+    return [PSCustomObject]@{
+        OK            = $true
+        InFlightPath  = $inFlight
+        InFlightMB    = $inFlightMB
+        PendingMB     = $pendingMB
+        LeakDetected  = ($inFlightMB -ge 250)
+        Message       = "WinSxS Temp\InFlight: $inFlightMB MB | PendingDeletes: $pendingMB MB"
+    }
+}
+
+function Invoke-WPStorageTrimNow {
+    param([string]$DriveLetter = 'C', [switch]$DryRun)
+    if ((Get-Command Test-WPDFIRForensicLock -ErrorAction SilentlyContinue) -and (Test-WPDFIRForensicLock)) {
+        return [PSCustomObject]@{ OK = $false; Message = 'Blocked by DFIR Forensic Lock (Read-Only Investigation Mode).' }
+    }
+    $dl = ($DriveLetter -replace '[^A-Za-z]', '').ToUpper()
+    if (-not $dl) { $dl = 'C' }
+    $isHdd = $false
+    try {
+        $part = Get-Partition -DriveLetter $dl -ErrorAction SilentlyContinue
+        if ($part) {
+            $pd = Get-PhysicalDisk -ErrorAction SilentlyContinue | Where-Object { $_.DeviceId -eq [string]$part.DiskNumber } | Select-Object -First 1
+            if ($pd -and $pd.MediaType -eq 'HDD') { $isHdd = $true }
+        }
+    } catch { }
+    if ($isHdd) {
+        return [PSCustomObject]@{ OK = $false; Message = "Blocked: Drive ${dl}: is an HDD; ReTrim is strictly for SSD/NVMe." }
+    }
+    if ($DryRun) {
+        return [PSCustomObject]@{ OK = $true; Message = "DryRun: Would run SSD ReTrim on ${dl}: (Optimize-Volume -ReTrim)." }
+    }
+    try {
+        Optimize-Volume -DriveLetter $dl -ReTrim -ErrorAction Stop
+        [void](Add-WPJournalEntry -Kind 'Storage' -Target "${dl}:" -Action 'ReTrim' -BeforeValue '' -AfterValue 'SSD ReTrim' -Status 'OK')
+        return [PSCustomObject]@{ OK = $true; Message = "SSD TRIM (ReTrim) completed on ${dl}:." }
+    } catch {
+        return [PSCustomObject]@{ OK = $false; Message = $_.Exception.Message }
     }
 }

@@ -29,7 +29,7 @@
   // 2. Bilingual I18N Dictionary (100% Arabic RTL & English LTR parity)
   const I18N = {
     ar: {
-      brandSub: 'الإصدار السيادي v7.0',
+      brandSub: 'الجيل الجديد v9.1',
       grpOverview: 'القيادة والتحليل', grpTune: 'الأداء والتنظيف', grpControl: 'التحكم والأمان',
       hubMission: 'مركز القيادة', hubAdvisor: 'المستشار والبرهان', hubPerf: 'محرك الأداء',
       hubStorage: 'التخزين والتنظيف', hubApps: 'التطبيقات والواجهة', hubGaming: 'الألعاب والشبكة',
@@ -119,7 +119,7 @@
       subSecAudit: 'التدقيق الأمني (10 نقاط)', subAiPrivacy: 'محايد AI/Recall والخصوصية والتحديثات',
       subAutoruns: 'صائد التهديدات Autoruns-Lite', subProTools: 'أدوات الخبراء (HOSTS / MSI / License)',
       subAuto: 'الأتمتة والتحديث الأوفلاين', subVault: 'الخزنة v2 وكاشف الانجراف Drift',
-      subDfir: 'مركز التحقيق DFIR العميق', btnTheme: 'المظهر',
+      subDfir: 'مركز التحقيق DFIR العميق', btnTheme: 'المظهر', btnCompact: 'عرض مكثف', btnViewAllProcs: 'عرض الكل', v9MissionTitle: 'محرك .NET 8 والأمان الجنائي السريع', btnV9Health: 'فحص صحة المحرك', btnV9Rec: 'أعلى توصية ذكية', btnV9Lock: 'تبديل القفل الجنائي', btnOpenDfir: 'فتح مركز DFIR', filterAll: 'الكل', btnCopyDiag: 'نسخ التشخيص', btnPfCalc: 'حساب الحجم الآمن تلقائياً', btnExportSmart: 'تصدير تقرير SMART', btnSelectAll: 'تحديد الكل', btnWinSxSAnalyze: 'تحليل WinSxS', phSearch: 'بحث...', ramDeepTitle: 'ضغط الذاكرة (MMAgent) وسعة التخصيص (Commit Charge)', btnCheckMemDeep: 'فحص الذاكرة العميق', btnToggleMc: 'تبديل ضغط الرام (MC)', btnExportBoot: 'تصدير تقرير الإقلاع', btnTrimNow: 'تشغيل TRIM الآن (SSD)', btnInFlightCheck: 'فحص تسريب InFlight (25H2)', btnExportCsv: 'تصدير CSV', btnCopyRepair: 'نسخ أوامر الإصلاح', btnWgBundleDev: 'حزمة المطورين', btnWgBundleSec: 'حزمة الأمان', btnWgExport: 'نسخ سكربت التثبيت', btnExportEdid: 'تصدير EDID', btnExportWifi: 'تصدير التشخيص',
     btnPalette: 'Ctrl+K',
     phPalette: 'ابحث عن أداة أو إجراء أو تبويب...',
     btnClose: 'إغلاق',
@@ -180,7 +180,7 @@
       wgSelectedFmt: 'تم تحديد {n} تطبيق للتثبيت'
     },
     en: {
-      brandSub: 'Sovereign Edition v7.0',
+      brandSub: 'NextGen Edition v9.1',
       grpOverview: 'Command & Insight', grpTune: 'Performance & Clean', grpControl: 'Control & Security',
       hubMission: 'Mission Control', hubAdvisor: 'Advisor & Proof', hubPerf: 'Performance Engine',
       hubStorage: 'Storage & Cleaner', hubApps: 'Apps & Shell', hubGaming: 'Gaming & Network',
@@ -270,7 +270,7 @@
       subSecAudit: 'Security Audit (10 Checks)', subAiPrivacy: 'AI/Recall Neutralizer & Privacy',
       subAutoruns: 'Autoruns-Lite Threat Hunter', subProTools: 'Pro Tools (HOSTS / MSI / License)',
       subAuto: 'Automation & USB Update', subVault: 'Safety Vault v2 & OS Drift Guard',
-      subDfir: 'DeepClean DFIR Center', btnTheme: 'Theme',
+      subDfir: 'DeepClean DFIR Center', btnTheme: 'Theme', btnCompact: 'Compact', btnViewAllProcs: 'View All', v9MissionTitle: '.NET 8 Engine & Quick DFIR', btnV9Health: 'Engine Health', btnV9Rec: 'Top Recommendation', btnV9Lock: 'Toggle Forensic Lock', btnOpenDfir: 'Open DFIR Center', filterAll: 'All', btnCopyDiag: 'Copy Diagnostics', btnPfCalc: 'Auto-Calc Safe Size', btnExportSmart: 'Export SMART JSON', btnSelectAll: 'Select All', btnWinSxSAnalyze: 'Analyze WinSxS', phSearch: 'Search...', ramDeepTitle: 'Memory Compression (MMAgent) & Commit Charge', btnCheckMemDeep: 'Check Deep Memory', btnToggleMc: 'Toggle Compression (MC)', btnExportBoot: 'Export Boot JSON', btnTrimNow: 'Run SSD TRIM Now', btnInFlightCheck: 'Check InFlight Leak (25H2)', btnExportCsv: 'Export CSV', btnCopyRepair: 'Copy Repair Cmds', btnWgBundleDev: 'Dev Pack', btnWgBundleSec: 'Security Pack', btnWgExport: 'Copy Install Script', btnExportEdid: 'Export EDID', btnExportWifi: 'Export Diagnostics',
     btnPalette: 'Ctrl+K',
     phPalette: 'Search actions, tabs, or DFIR tools...',
     btnClose: 'Close',
@@ -802,8 +802,11 @@
   function renderRecs(data) {
     if (!data) return;
     S.recs = data;
-    const items = Array.isArray(data.Items) ? data.Items : (Array.isArray(data.Recommendations) ? data.Recommendations : []);
-    setText('pill-recs', items.length);
+    const allItems = Array.isArray(data.Items) ? data.Items : (Array.isArray(data.Recommendations) ? data.Recommendations : []);
+    const rf = S.recsFilter || 'all';
+    const items = rf === 'all' ? allItems : allItems.filter((r) => (r.Risk || 'Safe') === rf);
+    setText('pill-recs', allItems.length);
+    setText('recs-count-badge', `${items.length}/${allItems.length}`);
     setText('recs-hw-summary', data.HardwareSummary || '---');
     setHtml('recs-list', items.map((r) => {
       const pCls = r.Risk === 'Safe' ? 'b-ok' : (r.Risk === 'Medium' ? 'b-warn' : 'b-err');
@@ -857,6 +860,7 @@
 
   function renderDoctor(data) {
     if (!data) return;
+    S.doctor = data;
     const c = data.Counts || {};
     setHtml('doctor-counts',
       `<span class="delta-chip">Kernel-Power 41: <strong class="ltr-iso">${esc(c.KernelPower41 || 0)}</strong></span>` +
@@ -865,7 +869,9 @@
       `<span class="delta-chip">GPU TDR: <strong class="ltr-iso">${esc(c.GpuTdr || 0)}</strong></span>` +
       `<span class="delta-chip">BSOD / Dumps: <strong class="ltr-iso">${esc(c.BugChecks || 0)} / ${esc(c.Minidumps || 0)}</strong></span>`
     );
-    const items = Array.isArray(data.Findings) ? data.Findings : (Array.isArray(data.Diagnoses) ? data.Diagnoses : []);
+    const rawItems = Array.isArray(data.Findings) ? data.Findings : (Array.isArray(data.Diagnoses) ? data.Diagnoses : []);
+    const df = ($('doctor-filter') && $('doctor-filter').value) || 'all';
+    const items = df === 'all' ? rawItems : rawItems.filter((d) => (d.Severity || '') === df);
     setHtml('doctor-list', items.map((d) => {
       const cls = d.Severity === 'Critical' ? 'b-err' : (d.Severity === 'Warn' ? 'b-warn' : 'b-ok');
       return `<div class="tweak-row"><div class="tweak-info">
@@ -878,6 +884,12 @@
   function renderSelfTest(data) {
     if (!data) return;
     const checks = Array.isArray(data.Checks) ? data.Checks : [];
+    const passed = checks.filter((c) => c.Pass).length;
+    const badge = $('selftest-summary-badge');
+    if (badge) {
+      badge.textContent = `${passed}/${checks.length} PASS`;
+      badge.className = `badge ltr-iso ${passed === checks.length && checks.length > 0 ? 'b-ok' : 'b-warn'}`;
+    }
     setHtml('selftest-list', checks.map((c) =>
       `<div class="tweak-row"><div class="tweak-info">
         <div class="tweak-title"><span>${esc(c.Name)}</span><span class="badge ${c.Pass ? 'b-ok' : 'b-err'}">${c.Pass ? 'PASS' : 'FAIL'}</span></div>
@@ -2399,8 +2411,179 @@
         });
         break;
       case 'toggle-theme': {
-        const isLight = document.body.classList.toggle('theme-light');
-        document.documentElement.setAttribute('data-theme', isLight ? 'light' : 'dark');
+        const cur = document.documentElement.getAttribute('data-theme') || 'midnight';
+        const nextTheme = cur === 'light' ? 'midnight' : 'light';
+        document.documentElement.setAttribute('data-theme', nextTheme);
+        document.body.classList.toggle('theme-light', nextTheme === 'light');
+        const sel = $('theme-select');
+        if (sel) sel.value = nextTheme;
+        try { localStorage.setItem('wp_theme', nextTheme); } catch {}
+        break;
+      }
+      case 'filter-recs': {
+        S.recsFilter = actEl.getAttribute('data-risk') || 'all';
+        document.querySelectorAll('#recs-filter-group .seg-btn').forEach((b) => b.classList.toggle('active', b === actEl));
+        if (S.recs) renderRecs(S.recs);
+        break;
+      }
+      case 'calc-pagefile': {
+        const ramGb = Number((S.overview && S.overview.RamTotalGB) || 16);
+        const minMb = Math.max(2048, Math.round(ramGb * 1024));
+        const maxMb = Math.min(65536, Math.max(4096, Math.round(ramGb * 1024 * 1.5)));
+        if ($('pf-min')) $('pf-min').value = minMb;
+        if ($('pf-max')) $('pf-max').value = maxMb;
+        toast(`Safe Pagefile calculated: ${minMb} - ${maxMb} MB (1x - 1.5x RAM)`, 'ok');
+        break;
+      }
+      case 'export-smart': {
+        const txt = JSON.stringify(S.smart || {}, null, 2);
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).then(() => toast('SMART Health JSON copied', 'ok'));
+        }
+        break;
+      }
+      case 'load-mem-deep': {
+        const r = await apiGet('/api/perf/memory-telemetry', { noDedup: true });
+        if (r.ok && r.data) {
+          S.memDeep = r.data;
+          const mc = r.data.MemoryCompression;
+          setText('mmagent-status-badge', `MC: ${mc === null ? 'N/A' : (mc ? 'ON' : 'OFF')}`);
+          setHtml('ram-deep-telemetry',
+            `<span class="delta-chip">Commit: <strong class="ltr-iso">${esc(r.data.CommitUsedMB)} / ${esc(r.data.CommitLimitMB)} MB</strong></span>` +
+            `<span class="delta-chip">PageCombining: <strong class="ltr-iso">${esc(r.data.PageCombining)}</strong></span>` +
+            `<span class="delta-chip">Pagefiles: <strong class="ltr-iso">${esc((r.data.Pagefiles || []).length)}</strong></span>`
+          );
+          toast('Memory deep telemetry loaded', 'ok');
+        }
+        break;
+      }
+      case 'toggle-mmagent': {
+        const cur = S.memDeep && S.memDeep.MemoryCompression === true;
+        const r = await apiPost('/api/perf/mmagent', { enable: !cur });
+        toast(r.data && r.data.Message ? r.data.Message : 'MMAgent updated', r.ok ? 'ok' : 'err');
+        if (r.ok) {
+          S.memDeep = Object.assign({}, S.memDeep || {}, { MemoryCompression: !cur });
+          setText('mmagent-status-badge', `MC: ${!cur ? 'ON' : 'OFF'}`);
+        }
+        break;
+      }
+      case 'export-boot': {
+        const txt = JSON.stringify({ boot: S.boot || null, startup: S.startup || null }, null, 2);
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).then(() => toast('Boot & Startup JSON copied', 'ok'));
+        }
+        break;
+      }
+      case 'trim-ssd-now': {
+        const r = await apiPost('/api/storage/trim-now', { drive: 'C' });
+        toast(r.data && r.data.Message ? r.data.Message : 'SSD TRIM invoked', r.ok ? 'ok' : 'err');
+        break;
+      }
+      case 'check-winsxs-inflight': {
+        const r = await apiGet('/api/storage/winsxs-inflight', { noDedup: true });
+        if (r.ok && r.data) {
+          setText('inflight-badge', `InFlight: ${r.data.InFlightMB} MB`);
+          toast(r.data.Message || 'InFlight checked', r.data.LeakDetected ? 'warn' : 'ok');
+        }
+        break;
+      }
+      case 'export-space-csv': {
+        const rows = Array.from(document.querySelectorAll('#space-files-body tr')).map((tr) =>
+          Array.from(tr.querySelectorAll('td')).slice(0, 2).map((td) => '"' + td.textContent.replace(/"/g, '""') + '"').join(',')
+        );
+        const csv = 'File,Size\n' + rows.join('\n');
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(csv).then(() => toast('Large files CSV copied', 'ok'));
+        }
+        break;
+      }
+      case 'winget-bundle': {
+        const b = actEl.getAttribute('data-bundle') || 'dev';
+        const wanted = b === 'sec'
+          ? ['7zip.7zip', 'WiresharkFoundation.Wireshark', 'Microsoft.Sysinternals.Suite']
+          : ['Git.Git', 'Microsoft.VisualStudioCode', 'Microsoft.PowerShell'];
+        let matched = 0;
+        document.querySelectorAll('#winget-grid .wg-card, #winget-grid input[type="checkbox"]').forEach((el) => {
+          const id = (el.getAttribute('data-id') || el.value || '').toLowerCase();
+          if (wanted.some((w) => id.includes(w.toLowerCase().split('.')[1] || w.toLowerCase()))) {
+            if (el.type === 'checkbox') { el.checked = true; el.dispatchEvent(new Event('change', { bubbles: true })); }
+            else { el.click(); }
+            matched++;
+          }
+        });
+        toast(`Selected ${matched} bundle app(s) (${b})`, matched > 0 ? 'ok' : 'warn');
+        break;
+      }
+      case 'winget-export-script': {
+        const ids = Array.from(S.wgSelected || []);
+        const script = (ids.length ? ids : ['Git.Git', 'Microsoft.VisualStudioCode', '7zip.7zip'])
+          .map((id) => `winget install --id ${id} -e --accept-package-agreements --accept-source-agreements`).join('\n');
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(script).then(() => toast('WinGet PowerShell script copied', 'ok'));
+        }
+        break;
+      }
+      case 'export-apps-csv': {
+        const rows = Array.from(document.querySelectorAll('#win32-body tr')).map((tr) =>
+          Array.from(tr.querySelectorAll('td')).slice(0, 2).map((td) => '"' + td.textContent.replace(/"/g, '""') + '"').join(',')
+        );
+        setText('win32-count-badge', rows.length);
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText('App,Size\n' + rows.join('\n')).then(() => toast('Win32 Apps CSV copied', 'ok'));
+        }
+        break;
+      }
+      case 'export-display': {
+        const txt = JSON.stringify(S.tunero || {}, null, 2);
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).then(() => toast('EDID & Display JSON copied', 'ok'));
+        }
+        break;
+      }
+      case 'set-ping-target': {
+        const host = actEl.getAttribute('data-host') || '1.1.1.1';
+        if ($('ping-target')) $('ping-target').value = host;
+        toast(`Ping target set to ${host}`, 'ok');
+        break;
+      }
+      case 'export-wifi': {
+        const safeWifi = { Live: S.wifi || null, ProfilesMasked: (S.wifiProfiles || []).map((p) => ({ SSID: p.SSID, Auth: p.Auth || 'WPA2/3' })) };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(JSON.stringify(safeWifi, null, 2)).then(() => toast('Wi-Fi diagnostics (masked) copied', 'ok'));
+        }
+        break;
+      }
+      case 'copy-repair-cmds': {
+        const cmds = [
+          'sfc /scannow',
+          'dism /Online /Cleanup-Image /CheckHealth',
+          'dism /Online /Cleanup-Image /ScanHealth',
+          'dism /Online /Cleanup-Image /RestoreHealth',
+          'dism /Online /Cleanup-Image /StartComponentCleanup'
+        ].join('\n');
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(cmds).then(() => toast('Safe Windows 11 repair commands copied', 'ok'));
+        }
+        break;
+      }
+      case 'junk-select-all': {
+        document.querySelectorAll('#junk-list input[type="checkbox"]').forEach((cb) => { cb.checked = true; });
+        toast('All safe junk targets selected', 'ok');
+        break;
+      }
+      case 'copy-doctor': {
+        const d = S.doctor;
+        if (!d) { toast('Run Crash Doctor first', 'warn'); break; }
+        const txt = JSON.stringify({ Counts: d.Counts, Findings: d.Findings || d.Diagnoses || [] }, null, 2);
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).then(() => toast('Diagnostic JSON copied', 'ok'));
+        }
+        break;
+      }
+      case 'toggle-compact': {
+        const isCompact = document.body.classList.toggle('compact-mode');
+        actEl.classList.toggle('active', isCompact);
+        try { localStorage.setItem('wp_compact', isCompact ? '1' : '0'); } catch {}
         break;
       }
       case 'open-palette': {
@@ -2616,6 +2799,26 @@
     if (!el) return;
     const ch = el.dataset.change;
     switch (ch) {
+      case 'filter-space-size': {
+        const minMb = Number(($('space-size-filter') && $('space-size-filter').value) || 50);
+        const tb = $('space-files-body');
+        if (tb) {
+          let vis = 0;
+          tb.querySelectorAll('tr').forEach((tr) => {
+            const m = tr.textContent.match(/(\d+(?:\.\d+)?)\s*(GB|MB)/i);
+            let mb = 0;
+            if (m) mb = m[2].toUpperCase() === 'GB' ? parseFloat(m[1]) * 1024 : parseFloat(m[1]);
+            const show = !m || mb >= minMb;
+            tr.style.display = show ? '' : 'none';
+            if (show) vis++;
+          });
+          setText('space-total-badge', vis);
+        }
+        break;
+      }
+      case 'filter-doctor':
+        if (S.doctor) renderDoctor(S.doctor);
+        break;
       case 'set-theme': applyTheme(el.value); break;
       case 'toggle-probalance': {
         const r = await apiPost('/api/cpu/probalance', { enable: el.checked });
@@ -2698,6 +2901,48 @@
       case 'filter-apps': renderApps(); break;
       case 'filter-svcs': renderServices(); break;
       case 'filter-procs': if (S.monitor) renderMonitor(S.monitor); break;
+      case 'filter-tweak-cat': {
+        const cat = el.getAttribute('data-cat');
+        const q = (el.value || '').toLowerCase();
+        const box = $(`tweaks-${cat}`);
+        if (box) {
+          let vis = 0;
+          box.querySelectorAll('.tweak-row').forEach((row) => {
+            const match = !q || row.textContent.toLowerCase().includes(q);
+            row.style.display = match ? '' : 'none';
+            if (match) vis++;
+          });
+          if (cat === 'CPU') setText('cpu-tweaks-count', vis);
+        }
+        break;
+      }
+      case 'filter-ctx': {
+        const q = (el.value || '').toLowerCase();
+        const tb = $('ctxmenu-body');
+        if (tb) tb.querySelectorAll('tr').forEach((tr) => { tr.style.display = (!q || tr.textContent.toLowerCase().includes(q)) ? '' : 'none'; });
+        break;
+      }
+      case 'filter-wifi': {
+        const q = (el.value || '').toLowerCase();
+        const tb = $('wifi-profiles-body');
+        if (tb) tb.querySelectorAll('tr').forEach((tr) => { tr.style.display = (!q || tr.textContent.toLowerCase().includes(q)) ? '' : 'none'; });
+        break;
+      }
+      case 'filter-boot': {
+        const q = (el.value || '').toLowerCase();
+        let count = 0;
+        ['startup-body', 'tasks-body'].forEach((bid) => {
+          const tb = $(bid);
+          if (!tb) return;
+          tb.querySelectorAll('tr').forEach((tr) => {
+            const match = !q || tr.textContent.toLowerCase().includes(q);
+            tr.style.display = match ? '' : 'none';
+            if (match) count++;
+          });
+        });
+        setText('boot-counts-badge', count);
+        break;
+      }
       case 'cmdk-search': S.cmdkIdx = 0; renderCmdkList(el.value); break;
     }
   });
@@ -2806,6 +3051,28 @@
   }
 
   ensureSession().then(init, init);
+
+  // v9.1 Compact Mode Restore & WebView2 NET8 Bridge Detection
+  try {
+    if (localStorage.getItem('wp_compact') === '1') {
+      document.body.classList.add('compact-mode');
+      const cb = $('btn-compact');
+      if (cb) cb.classList.add('active');
+    }
+    const savedTheme = localStorage.getItem('wp_theme');
+    if (savedTheme === 'light') document.body.classList.add('theme-light');
+  } catch {}
+  (function detectNet8Bridge() {
+    const pill = $('bridge-pill');
+    if (!pill) return;
+    const hasBridge = !!(window.chrome && window.chrome.webview && window.chrome.webview.hostObjects && window.chrome.webview.hostObjects.winpulseBridge);
+    if (hasBridge) {
+      pill.textContent = 'NET8 Bridge';
+      pill.classList.add('bridge-native');
+    } else {
+      pill.textContent = 'Web Core';
+    }
+  })();
 })();
 
 

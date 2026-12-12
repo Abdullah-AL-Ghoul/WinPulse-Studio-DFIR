@@ -1,0 +1,52 @@
+{
+  "cases": [
+    {
+      "name": "low-end-order",
+      "profile": {
+        "ramGb": 8,
+        "cores": 4,
+        "isLaptop": true,
+        "tier": "Low-End"
+      },
+      "ids": [
+        "cpu_win32_priority",
+        "services.sysmain",
+        "gpu_hags_on"
+      ],
+      "expectedOrder": [
+        "services.sysmain",
+        "cpu_win32_priority",
+        "gpu_hags_on"
+      ],
+      "scores": {
+        "cpu_win32_priority": 4.9875,
+        "services.sysmain": 6.1425,
+        "gpu_hags_on": 3.185
+      }
+    },
+    {
+      "name": "workstation-order",
+      "profile": {
+        "ramGb": 32,
+        "cores": 16,
+        "isLaptop": false,
+        "tier": "Gaming / Workstation"
+      },
+      "ids": [
+        "cpu_win32_priority",
+        "services.sysmain",
+        "gpu_hags_on"
+      ],
+      "expectedOrder": [
+        "gpu_hags_on",
+        "cpu_win32_priority",
+        "services.sysmain"
+      ],
+      "scores": {
+        "cpu_win32_priority": 6.4125,
+        "services.sysmain": 1.638,
+        "gpu_hags_on": 6.5975
+      }
+    }
+  ]
+}

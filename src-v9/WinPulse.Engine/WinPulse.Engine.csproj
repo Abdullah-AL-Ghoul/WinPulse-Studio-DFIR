@@ -4,8 +4,18 @@
     <TargetFramework>net8.0-windows</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
+    <Version>9.1.0</Version>
+    <AssemblyName>WinPulse.Engine</AssemblyName>
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="..\WinPulse.Shared\WinPulse.Shared.csproj" />
+    <PackageReference Include="System.Diagnostics.EventLog" Version="8.0.0" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="..\catalog\**\*">
+      <Link>catalog\%(Filename)%(Extension)</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </Content>
   </ItemGroup>
 </Project>

@@ -12,6 +12,11 @@ namespace WinPulse.Shell;
 [ComVisible(true)]
 public class BridgeHostObject
 {
+    private static readonly JsonSerializerOptions JsonOpts = new()
+    {
+        PropertyNamingPolicy = JsonNamingPolicy.CamelCase
+    };
+
     public string InvokeEngine(string action, string payloadJson, bool dryRun)
     {
         try
@@ -20,12 +25,12 @@ public class BridgeHostObject
             client.Connect(2500);
             using var writer = new StreamWriter(client, Encoding.UTF8, leaveOpen: true) { AutoFlush = true };
             using var reader = new StreamReader(client, Encoding.UTF8, leaveOpen: true);
-            writer.WriteLine(JsonSerializer.Serialize(new PipeRequest(action, payloadJson, dryRun)));
-            return reader.ReadLine() ?? "{"Ok":false,"Message":"Empty response"}";
+            writer.WriteLine(JsonSerializer.Serialize(new PipeRequest(action, payloadJson, dryRun), JsonOpts));
+            return reader.ReadLine() ?? JsonSerializer.Serialize(new PipeResponse(false, "Empty response", "{}"), JsonOpts);
         }
         catch (Exception ex)
         {
-            return JsonSerializer.Serialize(new PipeResponse(false, ex.Message, "{}"));
+            return JsonSerializer.Serialize(new PipeResponse(false, ex.Message, "{}"), JsonOpts);
         }
     }
 }
