@@ -196,7 +196,8 @@ try {
 
     # 4C. Core Health, Bootstrap & Native <5ms Telemetry
     $h = Invoke-RestMethod -Uri "$base/api/health" -TimeoutSec 10
-    Assert-OK ($h.OK -eq $true -and $h.Version -eq '7.0.0' -and $h.DryRun -eq $true) "GET /api/health OK (v$($h.Version), Engine=$($h.Engine))"
+    $expectedVer = (Get-Content -LiteralPath (Join-Path $root 'version.json') -Raw | ConvertFrom-Json).Version
+    Assert-OK ($h.OK -eq $true -and $h.Version -eq $expectedVer -and $h.DryRun -eq $true) "GET /api/health OK (v$($h.Version), Engine=$($h.Engine))"
 
     $swBoot = [System.Diagnostics.Stopwatch]::StartNew()
     $boot = Invoke-RestMethod -Uri "$base/api/bootstrap" -Headers $hdr -TimeoutSec 10
@@ -340,5 +341,23 @@ Describe 'WinPulse Studio v8.0 Enterprise Upgrades' {
         (Test-DFIRPathExcluded -Path '\\server\share\file.exe') | Should -Be $true
         (Test-DFIRPathExcluded -Path 'C:\Users\test\OneDrive\doc.exe') | Should -Be $true
         (Test-DFIRPathExcluded -Path 'C:\Temp\sample.exe') | Should -Be $false
+    }
+}
+
+
+Describe 'WinPulse Studio v8.0.1 Hardening Regressions' {
+    It 'Blocks Invoke-WPTweakPreset when Forensic Lock is enabled' {
+        $prev = Test-WPDFIRForensicLock
+        try {
+            $null = Set-WPDFIRForensicLock -Locked $true
+            $res = Invoke-WPTweakPreset -PresetId 'minimal' -DryRun
+            $res.Ok | Should -Be $false
+        } finally {
+            $null = Set-WPDFIRForensicLock -Locked $prev
+        }
+    }
+    It 'Enforces Forensic Lock guard inside Run-WeeklyMaintenance.ps1' {
+        $wm = Get-Content -LiteralPath (Join-Path $PSScriptRoot '..\lib\Run-WeeklyMaintenance.ps1') -Raw
+        ($wm -match 'Test-WPDFIRForensicLock') | Should -Be $true
     }
 }

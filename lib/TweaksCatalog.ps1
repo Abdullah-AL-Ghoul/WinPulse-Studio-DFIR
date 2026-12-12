@@ -1703,8 +1703,7 @@ function Get-WPTweakPresets {
 function Invoke-WPTweakPreset {
     param([string]$PresetId, [switch]$DryRun)
     if (Get-Command Test-WPDFIRForensicLock -ErrorAction SilentlyContinue) {
-        $lk = Test-WPDFIRForensicLock
-        if ($lk.Locked) {
+        if ([bool](Test-WPDFIRForensicLock)) {
             return [pscustomobject]@{ Ok = $false; Message = 'Blocked by DFIR Forensic Lock — unlock evidence before applying system presets.' }
         }
     }

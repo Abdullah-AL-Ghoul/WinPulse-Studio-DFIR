@@ -405,13 +405,13 @@ function Compare-WPDFIRCases {
     }
     $set1 = New-Object 'System.Collections.Generic.HashSet[string]' ([StringComparer]::OrdinalIgnoreCase)
     foreach ($ln in (Get-Content -LiteralPath $f1 -Encoding UTF8 | Where-Object { $_ })) {
-        try { $o = $ln | ConvertFrom-Json; [void]$set1.Add("$($o.engine)|$($o.title)") } catch {}
+        try { $o = $ln | ConvertFrom-Json; [void]$set1.Add("$($o.engine)|$($o.title)|$($o.sha256)|$($o.path)") } catch {}
     }
     $added = @()
     foreach ($ln in (Get-Content -LiteralPath $f2 -Encoding UTF8 | Where-Object { $_ })) {
         try {
             $o = $ln | ConvertFrom-Json
-            if (-not $set1.Contains("$($o.engine)|$($o.title)")) { $added += [pscustomobject]@{ engine=$o.engine; title=$o.title; severity=$o.severity } }
+            if (-not $set1.Contains("$($o.engine)|$($o.title)|$($o.sha256)|$($o.path)")) { $added += [pscustomobject]@{ engine=$o.engine; title=$o.title; severity=$o.severity; sha256=$o.sha256; path=$o.path } }
         } catch {}
     }
     return [pscustomobject]@{ OK=$true; baseCase=$BaseCaseId; targetCase=$TargetCaseId; addedCount=$added.Count; added=@($added | Select-Object -First 150) }
@@ -531,9 +531,19 @@ function Invoke-WPDFIRRollbackAction {
     if ($item.rollbackData.rolledBack) { return [pscustomobject]@{ OK=$false; Message='Already rolled back' } }
     if (-not $DryRun) {
         if ($item.rollbackData.kind -eq 'task') {
-            Enable-ScheduledTask -TaskPath $item.rollbackData.taskPath -TaskName $item.rollbackData.taskName -ErrorAction Stop | Out-Null
+            if ($item.rollbackData.prevState -eq 'Disabled') {
+                Disable-ScheduledTask -TaskPath $item.rollbackData.taskPath -TaskName $item.rollbackData.taskName -ErrorAction Stop | Out-Null
+            } else {
+                Enable-ScheduledTask -TaskPath $item.rollbackData.taskPath -TaskName $item.rollbackData.taskName -ErrorAction Stop | Out-Null
+            }
         } elseif ($item.rollbackData.kind -eq 'service') {
-            $mode = if ($item.rollbackData.prevStartMode -eq 'Auto') { 'auto' } else { 'demand' }
+            $psMode = [string]$item.rollbackData.prevStartMode
+            $mode = switch -Regex ($psMode) {
+                '^(?i)Auto(matic)?$' { 'auto'; break }
+                '^(?i)Delayed'        { 'delayed-auto'; break }
+                '^(?i)Disabled$'      { 'disabled'; break }
+                default               { 'demand' }
+            }
             & sc.exe config $item.rollbackData.name start= $mode | Out-Null
         }
         $item.rollbackData.rolledBack = $true
@@ -572,8 +582,28 @@ function Export-WPDFIRReport {
     return [pscustomobject]@{ OK=$true; Html=$html }
 }
 
+function Save-WPDFIRDeepArtifactsBundle {
+    $root = Get-WPDFIRRoot
+    $deepObj = [ordered]@{
+        acquiredUtc = [DateTime]::UtcNow.ToString('o')
+        host        = $env:COMPUTERNAME
+        user        = $env:USERNAME
+        tool        = 'WinPulse Studio DeepClean DFIR'
+        version     = '8.0.1'
+        ntfsUsnAds  = (Get-DFIRNtfsUsnAndAds)
+        prefetchShim = (Get-DFIRPrefetchAndShimCache)
+        memoryRwx   = (Get-DFIRMemoryAnomalies)
+        eventGaps   = (Get-DFIREventGapsAndCorrelation)
+        etwSessions = (Get-DFIREtwSessions)
+    }
+    $deepPath = Join-Path $root 'v8_deep_artifacts.json'
+    [System.IO.File]::WriteAllText($deepPath, ($deepObj | ConvertTo-Json -Depth 7), $script:DFIRUtf8NoBom)
+    return $deepPath
+}
+
 function Export-WPDFIRBundleZip {
     $root = Get-WPDFIRRoot
+    $null = Save-WPDFIRDeepArtifactsBundle
     $rep = Export-WPDFIRReport
     $repFile = Join-Path $root 'DFIR_Report.html'
     [System.IO.File]::WriteAllText($repFile, $rep.Html, $script:DFIRUtf8NoBom)
@@ -581,15 +611,32 @@ function Export-WPDFIRBundleZip {
     $stage = Join-Path $root '_bundle_stage'
     if (Test-Path -LiteralPath $stage) { Remove-Item -LiteralPath $stage -Recurse -Force }
     New-Item -ItemType Directory -Path $stage -Force | Out-Null
-    foreach ($fn in @('events.jsonl','evidence-manifest.json','approval-queue.json','DFIR_Report.html')) {
+    $hashes = @()
+    foreach ($fn in @('events.jsonl','evidence-manifest.json','approval-queue.json','DFIR_Report.html','v8_deep_artifacts.json','forensic_lock.json')) {
         $p = Join-Path $root $fn
-        if (Test-Path -LiteralPath $p) { Copy-Item -LiteralPath $p -Destination $stage -Force }
+        if (Test-Path -LiteralPath $p) {
+            Copy-Item -LiteralPath $p -Destination $stage -Force
+            $h = (Get-FileHash -LiteralPath $p -Algorithm SHA256).Hash
+            $hashes += [pscustomobject]@{ file = $fn; sha256 = $h; sizeBytes = (Get-Item -LiteralPath $p).Length }
+        }
     }
+    $casesSrc = Join-Path $root 'Cases'
+    if (Test-Path -LiteralPath $casesSrc) {
+        Copy-Item -LiteralPath $casesSrc -Destination (Join-Path $stage 'Cases') -Recurse -Force
+    }
+    $custody = [ordered]@{
+        acquiredUtc = [DateTime]::UtcNow.ToString('o')
+        host        = $env:COMPUTERNAME
+        user        = $env:USERNAME
+        toolVersion = '8.0.1'
+        artifacts   = $hashes
+    }
+    [System.IO.File]::WriteAllText((Join-Path $stage 'artifact-hashes.json'), ($custody | ConvertTo-Json -Depth 6), $script:DFIRUtf8NoBom)
     Add-Type -AssemblyName System.IO.Compression.FileSystem
     if (Test-Path -LiteralPath $bundlePath) { Remove-Item -LiteralPath $bundlePath -Force }
     [System.IO.Compression.ZipFile]::CreateFromDirectory($stage, $bundlePath)
     Remove-Item -LiteralPath $stage -Recurse -Force -ErrorAction SilentlyContinue
-    return [pscustomobject]@{ OK=$true; path=$bundlePath; Message="Exported DFIR Case Bundle to $bundlePath" }
+    return [pscustomobject]@{ OK=$true; path=$bundlePath; artifactCount=$hashes.Count; Message="Exported complete DFIR Case Bundle ($($hashes.Count) hashed artifacts) to $bundlePath" }
 }
 
 

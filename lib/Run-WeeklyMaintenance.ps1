@@ -15,6 +15,12 @@ $root   = Split-Path -Parent $libDir
 . (Join-Path $libDir 'SystemTelemetry.ps1')
 . (Join-Path $libDir 'SafetyVault.ps1')
 . (Join-Path $libDir 'AppsAndStartup.ps1')
+$dfirLib = Join-Path $libDir 'DeepCleanDFIR.ps1'
+if (Test-Path -LiteralPath $dfirLib) { . $dfirLib }
+if ((Get-Command Test-WPDFIRForensicLock -ErrorAction SilentlyContinue) -and [bool](Test-WPDFIRForensicLock)) {
+    Write-Output 'Weekly maintenance aborted: DFIR Forensic Lock is active (preserving volatile & unallocated disk evidence).'
+    exit 0
+}
 
 Initialize-WPSafetyVault -BaseDir $root
 $cleanRes = Invoke-WPJunkCleanup -Ids @('user_temp','win_temp','wer_reports','do_cache')
