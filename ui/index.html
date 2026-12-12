@@ -1,0 +1,1224 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="midnight">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WinPulse Studio v7.0 — Sovereign Edition</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+<!-- Inline Crisp 18x18 SVG Icon Sprite (100% Offline, Zero Unicode Dingbats) -->
+<svg class="hidden" aria-hidden="true">
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z"/></symbol>
+  <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></symbol>
+  <symbol id="i-disk" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/></symbol>
+  <symbol id="i-apps" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></symbol>
+  <symbol id="i-net" viewBox="0 0 24 24"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><circle cx="12" cy="20" r="1"/></symbol>
+  <symbol id="i-act" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></symbol>
+</svg>
+
+<div id="app-shell" class="app-shell">
+  <!-- SIDEBAR: 8 Grouped Super-Hubs in 3 Semantic Sections -->
+  <aside class="sidebar" aria-label="Main Navigation">
+    <div class="brand">
+      <div class="brand-left">
+        <div class="brand-mark"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><use href="#i-bolt"/></svg></div>
+        <div class="brand-copy">
+          <div class="brand-name ltr-iso"><span>WinPulse</span><span class="ver-tag">v7.0</span></div>
+          <div class="brand-sub" data-i18n="brandSub">Sovereign Edition</div>
+        </div>
+      </div>
+      <button class="rail-btn" data-action="toggle-rail" aria-label="Toggle Sidebar" title="Collapse / Expand">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><use href="#i-menu"/></svg>
+      </button>
+    </div>
+
+    <nav class="nav-menu" id="sidebar-nav">
+      <div class="nav-group-title" data-i18n="grpOverview">القيادة والتحليل</div>
+      <button class="nav-item active" data-hub="mission" aria-current="page">
+        <svg><use href="#i-home"/></svg><span class="nav-label" data-i18n="hubMission">مركز القيادة</span>
+      </button>
+      <button class="nav-item" data-hub="advisor">
+        <svg><use href="#i-spark"/></svg><span class="nav-label" data-i18n="hubAdvisor">المستشار والبرهان</span>
+        <span class="nav-pill" id="pill-recs">0</span>
+      </button>
+
+      <div class="nav-group-title" data-i18n="grpTune">الأداء والتنظيف</div>
+      <button class="nav-item" data-hub="performance">
+        <svg><use href="#i-cpu"/></svg><span class="nav-label" data-i18n="hubPerf">محرك الأداء</span>
+      </button>
+      <button class="nav-item" data-hub="storage">
+        <svg><use href="#i-disk"/></svg><span class="nav-label" data-i18n="hubStorage">التخزين والتنظيف</span>
+      </button>
+      <button class="nav-item" data-hub="apps">
+        <svg><use href="#i-apps"/></svg><span class="nav-label" data-i18n="hubApps">التطبيقات والواجهة</span>
+      </button>
+      <button class="nav-item" data-hub="gaming">
+        <svg><use href="#i-net"/></svg><span class="nav-label" data-i18n="hubGaming">الألعاب والشبكة</span>
+      </button>
+
+      <div class="nav-group-title" data-i18n="grpControl">التحكم والأمان</div>
+      <button class="nav-item" data-hub="monitor">
+        <svg><use href="#i-act"/></svg><span class="nav-label" data-i18n="hubMonitor">الخدمات والمراقبة</span>
+        <span class="nav-pill" id="pill-svcs">0</span>
+      </button>
+      <button class="nav-item" data-hub="security">
+        <svg><use href="#i-shield"/></svg><span class="nav-label" data-i18n="hubSecurity">الأمان، الذكاء والخزنة</span>
+        <span class="nav-pill" id="pill-sec">--</span>
+      </button>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="srv-status">
+        <span class="dot dot-ok" id="srv-dot"></span>
+        <span class="nav-label" id="srv-meta" data-i18n="srvConnecting">جاري الاتصال...</span>
+      </div>
+      <div class="sidebar-controls-full btn-row">
+        <select id="theme-select" class="select" data-change="set-theme" aria-label="Theme" style="flex:1">
+          <option value="midnight">Midnight Cyan</option>
+          <option value="emerald">Emerald Matrix</option>
+          <option value="crimson">Crimson Pro</option>
+          <option value="light">Light Executive</option>
+        </select>
+        <button class="btn btn-outline btn-xs" id="btn-lang" data-action="toggle-lang">EN</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN COLUMN -->
+  <div class="main-col">
+    <header class="topbar">
+      <div class="topbar-left">
+        <h1 id="hub-title" data-i18n="hubMission">مركز القيادة</h1>
+        <span class="hw-strip ltr-iso" id="hw-strip">WinPulse Native C# Core...</span>
+      </div>
+      <div class="topbar-right">
+        <button class="cmdk-trigger" data-action="open-cmdk" aria-label="Command Palette">
+          <span data-i18n="cmdkHint">بحث وأوامر سريعة</span><kbd>Ctrl+K</kbd>
+        </button>
+        <button class="alert-pill hidden" id="live-alert-pill" data-action="jump-ram-purge"></button>
+        <span class="mode-badge mode-dry" id="mode-badge">v7.0</span>
+        <button class="btn btn-outline btn-xs" id="btn-refresh" data-action="refresh-all" data-i18n="btnRefresh">تحديث</button>
+        <button class="btn btn-danger btn-xs" data-action="shutdown-srv" data-i18n="btnShutdown">إيقاف</button>
+      </div>
+    </header>
+
+    <!-- Status Banners -->
+    <div id="offline-banner" class="banner banner-err hidden" role="alert">
+      <span data-i18n="offlineBanner">انقطع الاتصال بالمحرك المحلي WinPulse — أعد تشغيل البرنامج أو اضغط إعادة المحاولة.</span>
+      <button class="btn btn-outline btn-xs" data-action="refresh-all" data-i18n="btnRetry">إعادة المحاولة</button>
+    </div>
+    <div id="noadmin-banner" class="banner banner-warn hidden">
+      <span data-i18n="noadminBanner">البرنامج يعمل بصلاحيات محدودة (بدون مسؤول) — بعض التعديلات والخدمات تتطلب تشغيل كمسؤول (Run as Administrator).</span>
+    </div>
+    <div id="reboot-banner" class="banner banner-info hidden">
+      <span data-i18n="rebootBanner">تتطلب بعض التغييرات الأخيرة (النواة / MSI / Pagefile) إعادة تشغيل ويندوز لتفعيلها بالكامل.</span>
+      <button class="btn btn-ghost btn-xs" data-action="hide-reboot" data-i18n="btnDismiss">إخفاء</button>
+    </div>
+
+    <!-- WORKSPACE -->
+    <main class="workspace-scroll" id="workspace-scroll">
+      <div class="workspace-inner">
+
+        <!-- ============================================================= -->
+        <!-- HUB 1: MISSION CONTROL                                        -->
+        <!-- ============================================================= -->
+        <section id="hub-mission" class="hub-panel active">
+          <div id="mission-strip" class="mission-strip">
+            <div class="mission-steps">
+              <span class="m-step"><span class="m-num">1</span><span data-i18n="ms1">لقطة الأمان التلقائية جاهزة</span></span>
+              <span class="m-step"><span class="m-num">2</span><span data-i18n="ms2">راجع التوصيات وكاشف الخرافات</span></span>
+              <span class="m-step"><span class="m-num">3</span><span data-i18n="ms3">قارن الأداء قبل/بعد واحفظ PDF</span></span>
+            </div>
+            <div class="btn-row">
+              <button class="btn btn-primary btn-xs" data-action="jump-advisor" data-i18n="btnGoAdvisor">افتح المستشار</button>
+              <button class="btn btn-ghost btn-xs" data-action="dismiss-mission" data-i18n="btnDismiss">إخفاء</button>
+            </div>
+          </div>
+
+          <!-- Hero 4-Pillar Health Gauge + Live Mode Switcher -->
+          <div class="card hero-card">
+            <div class="gauge-wrap" role="img" aria-label="System Health Score">
+              <svg class="gauge-svg" viewBox="0 0 180 180">
+                <circle class="gauge-track" cx="90" cy="90" r="76"/>
+                <circle class="gauge-arc" id="gauge-arc" cx="90" cy="90" r="76" stroke-dasharray="477.5" stroke-dashoffset="477.5"/>
+              </svg>
+              <div class="gauge-center">
+                <div class="gauge-score ltr-iso"><span id="hero-score">--</span><small>/100</small></div>
+                <div class="gauge-sub" id="hero-score-label" data-i18n="healthScore">مؤشر صحة النظام</div>
+              </div>
+            </div>
+            <div>
+              <div class="card-head" style="margin-bottom:6px">
+                <h2 data-i18n="heroTitle">لوحة القيادة اللحظية — Native C# Core</h2>
+                <div class="btn-row">
+                  <span class="muted" data-i18n="liveModeLbl">وضع التشغيل الفوري:</span>
+                  <div class="seg-group" id="live-mode-group">
+                    <button class="seg-btn" data-action="live-mode" data-mode="Gaming">Gaming</button>
+                    <button class="seg-btn" data-action="live-mode" data-mode="Work">Work</button>
+                    <button class="seg-btn" data-action="live-mode" data-mode="Battery">Battery</button>
+                    <button class="seg-btn" data-action="live-mode" data-mode="UltraQuiet">Quiet</button>
+                    <button class="seg-btn" data-action="live-mode" data-mode="Revert">Revert</button>
+                  </div>
+                </div>
+              </div>
+              <div class="muted" id="hero-hw-summary">---</div>
+
+              <!-- 4 Clickable Health Pillars -->
+              <div class="pillars-grid">
+                <button class="pillar-box" data-action="goto" data-target-hub="performance">
+                  <div class="pillar-top"><span data-i18n="pilPerf">الأداء</span><strong id="pil-perf">--</strong></div>
+                  <div class="bar-track"><div class="bar-fill" id="bar-perf" style="width:0%"></div></div>
+                </button>
+                <button class="pillar-box" data-action="goto" data-target-hub="security">
+                  <div class="pillar-top"><span data-i18n="pilSec">الأمان</span><strong id="pil-sec">--</strong></div>
+                  <div class="bar-track"><div class="bar-fill bar-ok" id="bar-sec" style="width:0%"></div></div>
+                </button>
+                <button class="pillar-box" data-action="goto" data-target-hub="storage">
+                  <div class="pillar-top"><span data-i18n="pilStor">التخزين</span><strong id="pil-stor">--</strong></div>
+                  <div class="bar-track"><div class="bar-fill" id="bar-stor" style="width:0%"></div></div>
+                </button>
+                <button class="pillar-box" data-action="goto" data-target-hub="advisor" data-target-sub="adv-detox">
+                  <div class="pillar-top"><span data-i18n="pilDetox">نقاء النظام</span><strong id="pil-detox">--</strong></div>
+                  <div class="bar-track"><div class="bar-fill bar-ok" id="bar-detox" style="width:0%"></div></div>
+                </button>
+              </div>
+
+              <!-- Visual Session Baseline Delta Chips -->
+              <div class="delta-strip" id="baseline-deltas"></div>
+            </div>
+          </div>
+
+          <!-- 4 Live SVG Area Sparkline KPIs -->
+          <div class="grid-4" style="margin-bottom:16px">
+            <div class="card kpi-card">
+              <div class="kpi-top"><span class="kpi-label" data-i18n="kpiCpu">المعالج (CPU)</span><span class="kpi-val ltr-iso" id="kpi-cpu">--%</span></div>
+              <div class="kpi-sub ltr-iso" id="kpi-cpu-sub">DPC: --% · IRQ: --%</div>
+              <svg class="spark-svg" id="spark-cpu" viewBox="0 0 200 42" preserveAspectRatio="none"></svg>
+            </div>
+            <div class="card kpi-card">
+              <div class="kpi-top"><span class="kpi-label" data-i18n="kpiRam">الذاكرة (RAM)</span><span class="kpi-val ltr-iso" id="kpi-ram">--%</span></div>
+              <div class="kpi-sub ltr-iso" id="kpi-ram-sub">-- / -- GB</div>
+              <svg class="spark-svg" id="spark-ram" viewBox="0 0 200 42" preserveAspectRatio="none"></svg>
+            </div>
+            <div class="card kpi-card">
+              <div class="kpi-top"><span class="kpi-label" data-i18n="kpiDisk">نشاط القرص</span><span class="kpi-val ltr-iso" id="kpi-disk">-- MB/s</span></div>
+              <div class="kpi-sub ltr-iso" id="kpi-disk-sub">R: 0 · W: 0 MB/s</div>
+              <svg class="spark-svg" id="spark-disk" viewBox="0 0 200 42" preserveAspectRatio="none"></svg>
+            </div>
+            <div class="card kpi-card">
+              <div class="kpi-top"><span class="kpi-label" data-i18n="kpiProcs">العمليات والطاقة</span><span class="kpi-val ltr-iso" id="kpi-procs">--</span></div>
+              <div class="kpi-sub ltr-iso" id="kpi-plan-sub">---</div>
+              <div class="kpi-sub ltr-iso" id="kpi-commit-sub">Commit: -- / -- GB</div>
+            </div>
+          </div>
+
+          <!-- Apple Activity Monitor Stacked RAM Pressure Bar -->
+          <div class="card">
+            <div class="card-head">
+              <h3 data-i18n="ramStackTitle">توزيع ضغط الذاكرة الحقيقي (Active · Standby · Free)</h3>
+              <div class="btn-row">
+                <button class="btn btn-primary btn-xs" data-action="standby-purge" data-i18n="btnPurgeStandby">تصفير كاش Standby فوراً (ISLC)</button>
+                <button class="btn btn-outline btn-xs" data-action="quick-action" data-qa="ram_trim" data-i18n="btnTrimRam">تخفيف Working Sets</button>
+              </div>
+            </div>
+            <div class="ram-stack-track">
+              <div class="ram-seg-active" id="ram-seg-active" style="width:50%"></div>
+              <div class="ram-seg-standby" id="ram-seg-standby" style="width:25%"></div>
+              <div class="ram-seg-free" id="ram-seg-free" style="width:25%"></div>
+            </div>
+            <div class="ram-legend">
+              <span><i class="leg-dot" style="background:var(--accent)"></i><span data-i18n="lblActiveRam">نشط (Active):</span> <strong class="ltr-iso" id="ram-active-val">--</strong></span>
+              <span><i class="leg-dot" style="background:var(--warn)"></i><span data-i18n="lblStandbyRam">احتياطي (Standby Cache):</span> <strong class="ltr-iso" id="ram-standby-val">--</strong></span>
+              <span><i class="leg-dot" style="background:var(--ok)"></i><span data-i18n="lblFreeRam">فارغ (Free):</span> <strong class="ltr-iso" id="ram-free-val">--</strong></span>
+            </div>
+          </div>
+
+          <!-- One-Click Hardware-Guarded Profiles -->
+          <div class="card">
+            <div class="card-head">
+              <h3 data-i18n="profilesTitle">الحزم الذكية بضغطة زر (محمية بحراس العتاد و Anti-Cheat)</h3>
+              <span class="badge b-ok" data-i18n="profilesGuard">Auto-Backup + Vanguard Safe</span>
+            </div>
+            <div class="profile-grid">
+              <button class="profile-btn" data-action="apply-profile" data-profile="Safe">
+                <strong data-i18n="profSafe">الوضع الآمن (Safe)</strong>
+                <span data-i18n="profSafeDesc">توازن مثالي: خصوصية + تحديثات أمنية + خدمات آمنة.</span>
+              </button>
+              <button class="profile-btn" data-action="apply-profile" data-profile="Revival">
+                <strong data-i18n="profRevival">إنعاش الأجهزة الضعيفة (Revival)</strong>
+                <span data-i18n="profRevivalDesc">أقصى توفير للرام 4-8GB وتخفيف الرسوميات والإقلاع.</span>
+              </button>
+              <button class="profile-btn" data-action="apply-profile" data-profile="Gaming">
+                <strong data-i18n="profGaming">الألعاب والأداء الأقصى (Gaming)</strong>
+                <span data-i18n="profGamingDesc">أولوية معالج وشبكة و GameDVR مع حماية Vanguard/HVCI.</span>
+              </button>
+              <button class="profile-btn" data-action="apply-profile" data-profile="Privacy">
+                <strong data-i18n="profPrivacy">درع الخصوصية الكامل (Privacy)</strong>
+                <span data-i18n="profPrivacyDesc">إيقاف التتبع والإعلانات والذكاء الاصطناعي والتجارب المخصصة.</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-head"><h3 data-i18n="drivesTitle">الأقراص والمساحات</h3><span class="badge b-neutral ltr-iso" id="os-disk-badge">---</span></div>
+              <div id="drives-list" class="tweak-list"></div>
+            </div>
+            <div class="card">
+              <div class="card-head"><h3 data-i18n="topProcsTitle">أعلى العمليات استهلاكاً للرام</h3></div>
+              <div class="table-wrap" style="max-height:260px">
+                <table>
+                  <thead><tr><th data-i18n="thProcess">العملية</th><th>PID</th><th data-i18n="thRam">الرام</th><th data-i18n="thCpu">المعالج</th></tr></thead>
+                  <tbody id="top-procs-body"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================================= -->
+        <!-- HUB 2: ADVISOR & PROOF                                        -->
+        <!-- ============================================================= -->
+        <section id="hub-advisor" class="hub-panel">
+          <div class="subtab-bar">
+            <button class="subtab-btn active" data-subtab="adv-recs" data-i18n="subRecs">التوصيات الذكية</button>
+            <button class="subtab-btn" data-subtab="adv-detox" data-i18n="subDetox">كاشف الخرافات (Myth Detox)</button>
+            <button class="subtab-btn" data-subtab="adv-bench" data-i18n="subBench">القياس قبل/بعد وتقرير PDF</button>
+            <button class="subtab-btn" data-subtab="adv-doctor" data-i18n="subDoctor">طبيب الأعطال (Crash Doctor v2)</button>
+            <button class="subtab-btn" data-subtab="adv-selftest" data-i18n="subSelfTest">الفحص الذاتي</button>
+          </div>
+
+          <div id="adv-recs" class="subtab-pane active">
+            <div class="card">
+              <div class="card-head">
+                <h3 data-i18n="recsTitle">التوصيات المخصصة لعتادك الفعلي</h3>
+                <button class="btn btn-primary btn-xs" data-action="apply-safe-recs" data-i18n="btnApplySafeRecs">تطبيق جميع التوصيات الآمنة</button>
+              </div>
+              <div class="muted" id="recs-hw-summary" style="margin-bottom:10px">---</div>
+              <div id="recs-list" class="tweak-list"></div>
+            </div>
+          </div>
+
+          <div id="adv-detox" class="subtab-pane">
+            <div class="card">
+              <div class="card-head">
+                <h3 data-i18n="detoxTitle">كاشف الخرافات والإعدادات الضارة (Myth &amp; Misconfig Detox)</h3>
+                <button class="btn btn-outline btn-xs" data-action="reload-slice" data-slice="detox" data-i18n="btnRescan">إعادة الفحص</button>
+              </div>
+              <p class="muted" data-i18n="detoxDesc">يكشف ويصلح تعديلات الإنترنت الضارة المطبّقة مسبقاً (مثل HPET الإجباري، تعطيل Pagefile، تعطيل TCP Auto-Tuning/RSS، قفل أنوية msconfig، وتعارض Riot Vanguard مع HVCI).</p>
+              <div id="detox-list" class="tweak-list"></div>
+            </div>
+          </div>
+
+          <div id="adv-bench" class="subtab-pane">
+            <div class="card">
+              <div class="card-head">
+                <h3 data-i18n="benchTitle">القياس الشامل قبل/بعد وتقرير PDF القابل للطباعة</h3>
+                <div class="btn-row">
+                  <button class="btn btn-outline btn-xs" data-action="run-bench" data-tag="Before" data-i18n="btnBenchBefore">التقاط قياس (قبل)</button>
+                  <button class="btn btn-primary btn-xs" data-action="run-bench" data-tag="After" data-i18n="btnBenchAfter">التقاط قياس (بعد)</button>
+                  <button class="btn btn-ok btn-xs" data-action="open-report" data-i18n="btnOpenReport">فتح تقرير HTML/PDF</button>
+                </div>
+              </div>
+              <div id="bench-delta-chips" class="delta-strip" style="margin-bottom:12px"></div>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th data-i18n="thStage">المرحلة</th><th data-i18n="thTime">الوقت</th><th data-i18n="thScore">الصحة</th><th data-i18n="thRam">الرام</th><th data-i18n="thSvcs">الخدمات</th><th data-i18n="thCpu">CPU</th><th data-i18n="thDiskRW">القرص W/R</th></tr></thead>
+                  <tbody id="bench-history-body"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div id="adv-doctor" class="subtab-pane">
+            <div class="card">
+              <div class="card-head">
+                <h3 data-i18n="doctorTitle">طبيب الأعطال الشامل v2 (مفلتر بدقة بالمزوّد — 0 إنذارات كاذبة)</h3>
+                <button class="btn btn-primary btn-xs" data-action="load-doctor" data-i18n="btnRunDoctor">تشخيص آخر 14 يوماً</button>
+              </div>
+              <div id="doctor-counts" class="delta-strip" style="margin-bottom:10px"></div>
+              <div id="doctor-list" class="tweak-list"></div>
+            </div>
+          </div>
+
+          <div id="adv-selftest" class="subtab-pane">
+            <div class="card">
+              <div class="card-head">
+                <h3 data-i18n="selftestTitle">الفحص الذاتي للمحرك (8 نقاط تحقق)</h3>
+                <button class="btn btn-primary btn-xs" data-action="run-selftest" data-i18n="btnRunSelfTest">تشغيل الفحص الذاتي</button>
+              </div>
+              <div id="selftest-list" class="tweak-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================================= -->
+        <!-- HUB 3: PERFORMANCE ENGINE                                     -->
+        <!-- ============================================================= -->
+        <section id="hub-performance" class="hub-panel">
+          <div class="subtab-bar">
+            <button class="subtab-btn active" data-subtab="perf-cpu" data-i18n="subCpu">المعالج والطاقة المخفية</button>
+            <button class="subtab-btn" data-subtab="perf-ram" data-i18n="subRam">الرام والذاكرة (ISLC)</button>
+            <button class="subtab-btn" data-subtab="perf-boot" data-i18n="subBoot">الإقلاع وبرامج التشغيل</button>
+          </div>
+
+          <div id="perf-cpu" class="subtab-pane active">
+            <div class="card">
+              <div class="card-head">
+                <h3 data-i18n="proBalanceTitle">ProBalance v2 — منظم المعالج الحي (يحمي التطبيق الأمامي ويعيد الأولوية تلقائياً)</h3>
+                <label class="switch"><input type="checkbox" id="cb-probalance" data-change="toggle-probalance"><span class="slider"></span></label>
+              </div>
+              <div class="btn-row">
+                <button class="btn btn-primary btn-xs" data-action="quick-action" data-qa="power_ultimate" data-i18n="btnUltimatePlan">تفعيل خطة WinPulse Turbo (متوافق S0ix)</button>
+                <button class="btn btn-outline btn-xs" data-action="quick-action" data-qa="cpu_epp_turbo" data-i18n="btnCpuEpp">ضبط CPU EPP + أولوية P-Cores</button>
+                <span class="badge b-neutral ltr-iso" id="pb-hits-badge">Hits: 0</span>
+              </div>
+            </div>
+
+            <!-- NEW v7.0 Hidden Power Plan Unlocker & Hybrid P/E-Core Tuner -->
+            <div class="card">
+              <div class="card-head">
+                <h3 data-i18n="hiddenPowerTitle">فتح إعدادات الطاقة المخفية وضبط أنوية P/E-Cores (AC / DC فوري)</h3>
+                <span class="badge b-ok">v7.0 Live</span>
+              </div>
+              <div id="hidden-power-list" class="tweak-list"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-head"><h3 data-i18n="cpuTweaksTitle">تعديلات المعالج وجدولة النواة</h3></div>
+              <div id="tweaks-CPU" class="tweak-list"></div>
+            </div>
+          </div>
+
+          <div id="perf-ram" class="subtab-pane">
+            <div class="card">
+              <div class="card-head">
+                <h3 data-i18n="ramGuardTitle">مراقب الرام التلقائي (ISLC Standby Purge — بلا تقطيع)</h3>
+                <div class="btn-row">
+                  <input type="number" id="ram-guard-thresh" class="input ltr-iso" value="82" min="65" max="95" style="width:74px" aria-label="Threshold %">
+                  <label class="switch"><input type="checkbox" id="cb-ram-guard" data-change="toggle-ram-guard"><span class="slider"></span></label>
+                </div>
+              </div>
+              <div class="btn-row">
+                <button class="btn btn-primary btn-xs" data-action="standby-purge" data-i18n="btnPurgeStandby">تصفير كاش Standby (ISLC)</button>
+                <button class="btn btn-outline btn-xs" data-action="quick-action" data-qa="ram_mmagent_adaptive" data-i18n="btnMmAgent">ضبط ضغط الرام التكيفي (MMAgent)</button>
+                <button class="btn btn-outline btn-xs" data-action="quick-action" data-qa="ram_trim" data-i18n="btnTrimRam">تخفيف Working Sets</button>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-head"><h3 data-i18n="pagefileTitle">إدارة ملف الترحيل (Pagefile)</h3><span class="badge b-neutral ltr-iso" id="pf-status">---</span></div>
+              <div class="btn-row">
+                <input type="number" id="pf-min" class="input ltr-iso" value="3072" min="1024" max="32768" style="width:100px" aria-label="Min MB">
+                <input type="number" id="pf-max" class="input ltr-iso" value="6144" min="1024" max="65536" style="width:100px" aria-label="Max MB">
+                <button class="btn btn-primary btn-xs" data-action="set-pagefile" data-auto="0" data-i18n="btnPfLock">تثبيت الحجم (MB)</button>
+                <button class="btn btn-outline btn-xs" data-action="set-pagefile" data-auto="1" data-i18n="btnPfAuto">إدارة تلقائية لويندوز</button>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-head"><h3 data-i18n="ramTweaksTitle">تعديلات الذاكرة والمتصفحات</h3></div>
+              <div id="tweaks-RAM" class="tweak-list"></div>
+            </div>
+          </div>
+
+          <div id="perf-boot" class="subtab-pane">
+            <div class="card">
+              <div class="card-head">
+                <h3 data-i18n="bootTitle">تحليل سرعة الإقلاع والمسببات البطيئة</h3>
+                <div class="btn-row">
+                  <button class="btn btn-outline btn-xs" data-action="quick-action" data-qa="fast_startup_reduced" data-i18n="btnFastStart">تفعيل Fast Startup الخفيف</button>
+                  <button class="btn btn-outline btn-xs" data-action="quick-action" data-qa="bcd_turbo" data-i18n="btnBcdTurbo">تسريع BCD الآمن</button>
+                </div>
+              </div>
+              <div id="boot-summary" class="delta-strip" style="margin-bottom:10px"></div>
+              <div class="table-wrap" style="max-height:240px">
+                <table>
+                  <thead><tr><th data-i18n="thKind">النوع</th><th data-i18n="thName">الاسم</th><th data-i18n="thDelay">التأخير</th><th data-i18n="thAction">إجراء</th></tr></thead>
+                  <tbody id="boot-culprits-body"></tbody>
+                </table>
+              </div>
+            </div>
+            <div class="grid-2">
+              <div class="card">
+                <div class="card-head"><h3 data-i18n="startupTitle">برامج بدء التشغيل (يشمل UWP StartupTask)</h3></div>
+                <div class="table-wrap" style="max-height:320px">
+                  <table>
+                    <thead><tr><th data-i18n="thName">البرنامج</th><th data-i18n="thSource">المصدر</th><th data-i18n="thStatus">الحالة</th></tr></thead>
+                    <tbody id="startup-body"></tbody>
+                  </table>
+                </div>
+              </div>
+              <div class="card">
+                <div class="card-head"><h3 data-i18n="tasksTitle">المهام المجدولة (خارجية وتتبع)</h3></div>
+                <div class="table-wrap" style="max-height:320px">
+                  <table>
+                    <thead><tr><th data-i18n="thName">المهمة</th><th data-i18n="thStatus">الحالة</th></tr></thead>
+                    <tbody id="tasks-body"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-head"><h3 data-i18n="bootTweaksTitle">تعديلات الإقلاع والإغلاق</h3></div>
+              <div id="tweaks-Boot" class="tweak-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================================= -->
+        <!-- HUB 4: STORAGE & CLEANER                                      -->
+        <!-- ============================================================= -->
+        <section id="hub-storage" class="hub-panel">
+          <div class="subtab-bar">
+            <button class="subtab-btn active" data-subtab="stor-smart" data-i18n="subSmart">صحة NVMe SMART والتسريع</button>
+            <button class="subtab-btn" data-subtab="stor-clean" data-i18n="subClean">تنظيف المخلفات والمتصفح و WinSxS</button>
+            <button class="subtab-btn" data-subtab="stor-space" data-i18n="subSpace">صائد المساحة والمكررات</button>
+            <button class="subtab-btn" data-subtab="stor-repair" data-i18n="subRepair">إصلاح النظام والأدوات الكلاسيكية</button>
+          </div>
+
+          <div id="stor-smart" class="subtab-pane active">
+            <!-- NEW v7.0 NVMe / SATA SMART Health & Wear -->
+            <div class="card">
+              <div class="card-head">
+                <h3 data-i18n="smartTitle">صحة وعمر الأقراص الحقيقي (NVMe / SATA SMART Inspector)</h3>
+                <div class="btn-row">
+                  <label class="muted" for="storage-override-sel" data-i18n="lblStorOverride">تصنيف قرص النظام:</label>
+                  <select id="storage-override-sel" class="select" data-change="storage-override">
+                    <option value="Auto">Auto Detect</option>
+                    <option value="HDD">Force HDD</option>
+                    <option value="SATA_SSD">Force SATA SSD</option>
+                    <option value="NVMe_SSD">Force NVMe SSD</option>
+                  </select>
+                </div>
+              </div>
+              <div id="smart-drives-grid" class="grid-2" style="margin-bottom:12px"></div>
+              <div class="btn-row">
+                <button class="btn btn-primary btn-xs" data-action="quick-action" data-qa="ssd_nvme_turbo_suite" data-i18n="btnSsdTurbo">حزمة تسريع SSD/NVMe (TRIM بلا Defrag)</button>
+                <button class="btn btn-outline btn-xs" data-action="quick-action" data-qa="hdd_turbo_suite" data-i18n="btnHddTurbo">حزمة تسريع HDD (Boot Defrag /B)</button>
+                <button class="btn btn-outline btn-xs" data-action="quick-action" data-qa="ntfs_turbo" data-i18n="btnNtfsTurbo">تسريع NTFS Cache</button>
+                <button class="btn btn-ok btn-xs" data-action="run-disk-bench" data-i18n="btnDiskBench">اختبار سرعة القرص الحقيقي (64MB Unbuffered)</button>
+              </div>
+              <div id="disk-bench-result" class="delta-strip"></div>
+            </div>
+            <div class="card">
+              <div class="card-head"><h3 data-i18n="storTweaksTitle">تعديلات التخزين والقرص</h3></div>
+              <div id="tweaks-Storage" class="tweak-list"></div>
+            </div>
+          </div>
+
+          <div id="stor-clean" class="subtab-pane">
+            <div class="grid-2">
+              <div class="card">
+                <div class="card-head">
+                  <h3 data-i18n="junkTitle">منظّف مخلفات النظام الآمن (Junction-Safe)</h3>
+                  <button class="btn btn-primary btn-xs" data-action="run-junk-clean" data-i18n="btnCleanSelected">تنظيف المحدد</button>
+                </div>
+                <div id="junk-list" class="tweak-list"></div>
+              </div>
+              <div class="card">
+                <div class="card-head">
+                  <h3 data-i18n="browserCleanTitle">تنظيف كاش المتصفحات (لا يمس كلمات المرور أو الكوكيز)</h3>
+                  <button class="btn btn-primary btn-xs" data-action="clean-browsers" data-i18n="btnCleanBrowsers">تنظيف المتصفحات المغلقة</button>
+                </div>
+                <div id="browser-list" class="tweak-list"></div>
+              </div>
+            </div>
+            <div class="grid-2">
+              <div class="card">
+                <div class="card-head">
+                  <h3 data-i18n="shaderTitle">تنظيف كاش الشيدرز (DirectX / NVIDIA / AMD / Intel)</h3>
+                  <button class="btn btn-outline btn-xs" data-action="clean-shaders" data-i18n="btnCleanShaders">تنظيف Shader Cache</button>
+                </div>
+                <div id="shader-list" class="tweak-list"></div>
+              </div>
+              <div class="card">
+                <div class="card-head">
+                  <h3 data-i18n="winsxsTitle">خدمة WinSxS و Delivery Optimization (آمن لـ 24H2/25H2)</h3>
+                  <span class="badge b-ok">No /ResetBase</span>
+                </div>
+                <div id="winsxs-box" class="muted" style="margin-bottom:10px">---</div>
+                <div class="btn-row">
+                  <button class="btn btn-primary btn-xs" data-action="winsxs-act" data-act="component_cleanup" data-i18n="btnWinSxS">تنظيف WinSxS الآمن</button>
+                  <button class="btn btn-outline btn-xs" data-action="winsxs-act" data-act="do_orphan_clean" data-i18n="btnDoClean">تنظيف كاش DO المقفل</button>
+                  <button class="btn btn-outline btn-xs" data-action="winsxs-act" data-act="hiber_reduced" data-i18n="btnHiberRed">Hiberboot مخفّض</button>
+                  <button class="btn btn-danger btn-xs" data-action="winsxs-act" data-act="hiber_off" data-i18n="btnHiberOff">إلغاء السبات</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="stor-space" class="subtab-pane">
+            <div class="grid-2">
+              <div class="card">
+                <div class="card-head">
+                  <h3 data-i18n="spaceTitle">صائد الملفات الضخمة (&ge;50 MB — حذف آمن لسلة المحذوفات)</h3>
+                  <button class="btn btn-primary btn-xs" data-action="scan-space" data-i18n="btnScanSpace">فحص الملفات الضخمة</button>
+                </div>
+                <div id="space-folders" class="delta-strip" style="margin-bottom:10px"></div>
+                <div class="table-wrap" style="max-height:320px">
+                  <table>
+                    <thead><tr><th data-i18n="thFile">الملف</th><th data-i18n="thSize">الحجم</th><th data-i18n="thAction">إجراء</th></tr></thead>
+                    <tbody id="space-files-body"></tbody>
+                  </table>
+                </div>
+              </div>
+              <div class="card">
+                <div class="card-head">
+                  <h3 data-i18n="dupTitle">صائد الملفات المكررة 3-Pass (آمن مع OneDrive)</h3>
+                  <button class="btn btn-primary btn-xs" data-action="scan-dups" data-i18n="btnScanDups">فحص المكررات</button>
+                </div>
+                <div id="dup-list" class="tweak-list"></div>
+              </div>
+            </div>
+          </div>
+
+          <div id="stor-repair" class="subtab-pane">
+            <div class="grid-2">
+              <div class="card">
+                <div class="card-head"><h3 data-i18n="repairTitle">إصلاحات ويندوز الفورية (بضغطة زر)</h3></div>
+                <div class="btn-row">
+                  <button class="btn btn-outline btn-xs" data-action="maint-tool" data-tool="sfc">SFC /scannow</button>
+                  <button class="btn btn-outline btn-xs" data-action="maint-tool" data-tool="dism">DISM RestoreHealth</button>
+                  <button class="btn btn-outline btn-xs" data-action="maint-tool" data-tool="chkdsk">CHKDSK /scan</button>
+                  <button class="btn btn-outline btn-xs" data-action="quick-action" data-qa="wu_repair_full" data-i18n="btnWuRepair">إصلاح تحديثات ويندوز</button>
+                  <button class="btn btn-outline btn-xs" data-action="quick-action" data-qa="net_reset_full" data-i18n="btnNetReset">إعادة ضبط الشبكة</button>
+                  <button class="btn btn-outline btn-xs" data-action="quick-action" data-qa="restart_explorer" data-i18n="btnRestartExp">إعادة تشغيل Explorer</button>
+                  <button class="btn btn-outline btn-xs" data-action="quick-action" data-qa="rebuild_icon_cache" data-i18n="btnIconCache">إعادة بناء كاش الأيقونات</button>
+                  <button class="btn btn-outline btn-xs" data-action="quick-action" data-qa="restart_audio" data-i18n="btnFixAudio">إصلاح الصوت</button>
+                  <button class="btn btn-outline btn-xs" data-action="quick-action" data-qa="restart_spooler" data-i18n="btnFixPrint">إصلاح الطابعة</button>
+                  <button class="btn btn-outline btn-xs" data-action="quick-action" data-qa="store_reset">Reset Store (wsreset)</button>
+                </div>
+              </div>
+              <div class="card">
+                <div class="card-head"><h3 data-i18n="legacyTitle">لوحات التحكم الكلاسيكية</h3></div>
+                <div class="btn-row">
+                  <button class="btn btn-ghost btn-xs" data-action="legacy-panel" data-panel="control">Control Panel</button>
+                  <button class="btn btn-ghost btn-xs" data-action="legacy-panel" data-panel="sound">Sound (mmsys)</button>
+                  <button class="btn btn-ghost btn-xs" data-action="legacy-panel" data-panel="network">Network (ncpa)</button>
+                  <button class="btn btn-ghost btn-xs" data-action="legacy-panel" data-panel="power">Power Options</button>
+                  <button class="btn btn-ghost btn-xs" data-action="legacy-panel" data-panel="devmgmt">Device Manager</button>
+                  <button class="btn btn-ghost btn-xs" data-action="legacy-panel" data-panel="services">Services.msc</button>
+                  <button class="btn btn-ghost btn-xs" data-action="legacy-panel" data-panel="diskmgmt">Disk Mgmt</button>
+                  <button class="btn btn-ghost btn-xs" data-action="legacy-panel" data-panel="resmon">Resource Monitor</button>
+                </div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-head">
+                <h3 data-i18n="envShortTitle">مدقق PATH والاختصارات التالفة (آمن بـ Recycle Bin + REG_EXPAND_SZ)</h3>
+                <div class="btn-row">
+                  <button class="btn btn-outline btn-xs" data-action="load-env-shortcuts" data-i18n="btnScanEnv">فحص</button>
+                  <button class="btn btn-primary btn-xs" data-action="clean-shortcuts" data-i18n="btnCleanShort">نقل الاختصارات لسلة المحذوفات</button>
+                  <button class="btn btn-outline btn-xs" data-action="clean-dead-path" data-i18n="btnCleanPath">تنظيف مسارات PATH الميتة</button>
+                </div>
+              </div>
+              <div id="env-short-list" class="tweak-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================================= -->
+        <!-- HUB 5: APPS & SHELL                                           -->
+        <!-- ============================================================= -->
+        <section id="hub-apps" class="hub-panel">
+          <div class="subtab-bar">
+            <button class="subtab-btn active" data-subtab="apps-winget" data-i18n="subWinGet">متجر WinGet السريع</button>
+            <button class="subtab-btn" data-subtab="apps-inv" data-i18n="subAppsInv">التطبيقات وإزالة Bloatware + البقايا</button>
+            <button class="subtab-btn" data-subtab="apps-shell" data-i18n="subShell">واجهة ويندوز وقائمة الزر الأيمن</button>
+          </div>
+
+          <div id="apps-winget" class="subtab-pane active">
+            <div class="card">
+              <div class="card-head">
+                <h3 data-i18n="wingetTitle">متجر WinGet — تثبيت دفعة واحدة أو تحديث جميع برامجك</h3>
+                <div class="btn-row">
+                  <input id="wg-search" class="input" data-input="filter-winget" data-i18n-placeholder="phSearchApps" placeholder="ابحث عن تطبيق..." aria-label="Search WinGet">
+                  <button class="btn btn-ok btn-xs" data-action="winget-upgrade-all" data-i18n="btnWgUpgrade">تحديث كل البرامج (Upgrade All)</button>
+                </div>
+              </div>
+              <div id="winget-grid" class="wg-grid"></div>
+              <div id="wg-sticky-tray" class="sticky-tray hidden">
+                <span id="wg-sel-count">0</span>
+                <div class="btn-row">
+                  <button class="btn btn-ghost btn-xs" data-action="winget-clear" data-i18n="btnClear">مسح التحديد</button>
+                  <button class="btn btn-primary btn-xs" data-action="winget-install" data-i18n="btnWgInstall">تثبيت المحدد عبر WinGet</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="apps-inv" class="subtab-pane">
+            <div class="grid-2">
+              <div class="card">
+                <div class="card-head">
+                  <h3 data-i18n="uwpTitle">تطبيقات المتجر (UWP — حماية Store/Xbox/Calc)</h3>
+                  <button class="btn btn-danger btn-xs" data-action="clean-bloat" data-i18n="btnCleanBloat">إزالة إعلانات Bloatware الآمنة</button>
+                </div>
+                <input id="uwp-search" class="input" data-input="filter-apps" data-i18n-placeholder="phSearchUwp" placeholder="بحث..." style="width:100%;margin-bottom:8px" aria-label="Filter UWP">
+                <div class="table-wrap" style="max-height:300px">
+                  <table><thead><tr><th data-i18n="thName">التطبيق</th><th data-i18n="thAction">إجراء</th></tr></thead><tbody id="uwp-body"></tbody></table>
+                </div>
+              </div>
+              <div class="card">
+                <div class="card-head"><h3 data-i18n="win32Title">البرامج المثبّتة (Win32)</h3></div>
+                <input id="win32-search" class="input" data-input="filter-apps" data-i18n-placeholder="phSearchWin32" placeholder="بحث..." style="width:100%;margin-bottom:8px" aria-label="Filter Win32">
+                <div class="table-wrap" style="max-height:300px">
+                  <table><thead><tr><th data-i18n="thName">البرنامج</th><th data-i18n="thSize">الحجم</th><th data-i18n="thAction">إجراء</th></tr></thead><tbody id="win32-body"></tbody></table>
+                </div>
+              </div>
+            </div>
+            <!-- NEW v7.0 Leftover AppData Radar -->
+            <div class="card">
+              <div class="card-head">
+                <h3 data-i18n="leftoverTitle">صائد بقايا البرامج المحذوفة في AppData (آمن بـ Recycle Bin)</h3>
+                <button class="btn btn-outline btn-xs" data-action="reload-slice" data-slice="leftovers" data-i18n="btnRescan">إعادة الفحص</button>
+              </div>
+              <div id="leftovers-list" class="tweak-list"></div>
+            </div>
+          </div>
+
+          <div id="apps-shell" class="subtab-pane">
+            <div class="card">
+              <div class="card-head">
+                <h3 data-i18n="shellTweaksTitle">تخصيص واجهة ويندوز (Explorer &amp; Taskbar)</h3>
+                <button class="btn btn-outline btn-xs" data-action="quick-action" data-qa="restart_explorer" data-i18n="btnRestartExp">إعادة تشغيل Explorer</button>
+              </div>
+              <div id="tweaks-Shell" class="tweak-list"></div>
+            </div>
+            <div class="card">
+              <div class="card-head">
+                <h3 data-i18n="ctxMenuTitle">مدير قائمة الزر الأيمن (Shell Extensions + DLL)</h3>
+                <button class="btn btn-outline btn-xs" data-action="load-ctxmenu" data-i18n="btnRescan">تحديث</button>
+              </div>
+              <div class="table-wrap" style="max-height:300px">
+                <table>
+                  <thead><tr><th data-i18n="thName">الإضافة</th><th data-i18n="thSource">النطاق</th><th data-i18n="thStatus">الحالة</th></tr></thead>
+                  <tbody id="ctxmenu-body"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================================= -->
+        <!-- HUB 6: GAMING & NETWORK                                       -->
+        <!-- ============================================================= -->
+        <section id="hub-gaming" class="hub-panel">
+          <div class="subtab-bar">
+            <button class="subtab-btn active" data-subtab="gam-gpu" data-i18n="subGpu">كرت الشاشة و EDID و Jitter Lab</button>
+            <button class="subtab-btn" data-subtab="gam-net" data-i18n="subNet">الشبكة وسباق DNS و Ping</button>
+            <button class="subtab-btn" data-subtab="gam-wifi" data-i18n="subWifi">الواي فاي (wlanapi العربي) والشبكات</button>
+          </div>
+
+          <div id="gam-gpu" class="subtab-pane active">
+            <div class="grid-2">
+              <div class="card">
+                <div class="card-head">
+                  <h3 data-i18n="displayTitle">فاحص الشاشات EDID ومعدل التحديث و RAM XMP</h3>
+                  <button class="btn btn-outline btn-xs" data-action="load-tunero" data-i18n="btnRescan">فحص</button>
+                </div>
+                <div id="display-edid-list" class="tweak-list" style="margin-bottom:10px"></div>
+                <div id="tunero-list" class="tweak-list"></div>
+              </div>
+              <div class="card">
+                <div class="card-head">
+                  <h3 data-i18n="jitterTitle">مختبر تذبذب المؤقت (P95/P99) ومقياس المعالج C#</h3>
+                  <button class="btn btn-primary btn-xs" data-action="run-jitter" data-i18n="btnRunJitter">تشغيل الاختبار</button>
+                </div>
+                <div id="jitter-result" class="muted" data-i18n="jitterHint">يقيس دقة جدولة المؤقت الحقيقية ونتيجة النواة الواحدة مقابل الأنوية المتعددة.</div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-head">
+                <h3 data-i18n="gpuTweaksTitle">تعديلات كرت الشاشة والألعاب والرسوميات</h3>
+                <button class="btn btn-outline btn-xs" data-action="quick-action" data-qa="amd_ulps_off">Disable AMD ULPS</button>
+              </div>
+              <div id="tweaks-GPU" class="tweak-list"></div>
+            </div>
+          </div>
+
+          <div id="gam-net" class="subtab-pane">
+            <div class="grid-2">
+              <div class="card">
+                <div class="card-head">
+                  <h3 data-i18n="dnsRaceTitle">سباق سرعة خوادم DNS المتوازي (5 خوادم خلال ثانية)</h3>
+                  <button class="btn btn-primary btn-xs" data-action="run-dns-race" data-i18n="btnDnsRace">ابدأ سباق DNS</button>
+                </div>
+                <div id="dns-race-list" class="tweak-list" style="margin-bottom:10px"></div>
+                <div class="btn-row">
+                  <button class="btn btn-outline btn-xs" data-action="quick-action" data-qa="net_tcp_nagle" data-i18n="btnTcpOpt">تحسين TCP/RSS/RFC1323</button>
+                  <button class="btn btn-outline btn-xs" data-action="quick-action" data-qa="flush_dns_renew" data-i18n="btnFlushDns">تصفير كاش DNS/ARP</button>
+                </div>
+              </div>
+              <div class="card">
+                <div class="card-head"><h3 data-i18n="pingTitle">اختبار Ping والـ Packet Loss المباشر</h3></div>
+                <div class="btn-row" style="margin-bottom:10px">
+                  <input id="ping-target" class="input ltr-iso" value="1.1.1.1" style="flex:1" aria-label="Ping host">
+                  <button class="btn btn-primary btn-xs" data-action="run-ping" data-i18n="btnPing">اختبار Ping</button>
+                </div>
+                <div id="ping-result" class="muted">---</div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-head"><h3 data-i18n="netTweaksTitle">تعديلات الشبكة وتقليل Ping</h3></div>
+              <div id="tweaks-Network" class="tweak-list"></div>
+            </div>
+          </div>
+
+          <div id="gam-wifi" class="subtab-pane">
+            <div class="card">
+              <div class="card-head">
+                <h3 data-i18n="wifiTitle">تشخيص الواي فاي والشبكات المحفوظة (wlanapi.dll — كلمات السر مخفية افتراضياً)</h3>
+                <button class="btn btn-outline btn-xs" data-action="load-wifi" data-i18n="btnRescan">تحديث</button>
+              </div>
+              <div id="wifi-live-box" class="delta-strip" style="margin-bottom:12px"></div>
+              <div class="table-wrap" style="max-height:300px">
+                <table>
+                  <thead><tr><th>SSID</th><th data-i18n="thPassword">كلمة المرور</th><th data-i18n="thAction">إجراء</th></tr></thead>
+                  <tbody id="wifi-profiles-body"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================================= -->
+        <!-- HUB 7: SERVICES & MONITOR                                     -->
+        <!-- ============================================================= -->
+        <section id="hub-monitor" class="hub-panel">
+          <div class="subtab-bar">
+            <button class="subtab-btn active" data-subtab="mon-svcs" data-i18n="subSvcs">مستشار الخدمات الذكي</button>
+            <button class="subtab-btn" data-subtab="mon-procs" data-i18n="subProcs">العمليات الحية</button>
+            <button class="subtab-btn" data-subtab="mon-ports" data-i18n="subPorts">المنافذ وجدار حماية التطبيقات</button>
+            <button class="subtab-btn" data-subtab="mon-hw" data-i18n="subHwDiag">الأجهزة الشبحية والبطارية و BSOD</button>
+          </div>
+
+          <div id="mon-svcs" class="subtab-pane active">
+            <div class="card">
+              <div class="card-head">
+                <h3 data-i18n="svcsTitle">مستشار خدمات ويندوز (حماية صارمة للخدمات الحرجة و OEM)</h3>
+                <div class="btn-row">
+                  <button class="btn btn-primary btn-xs" data-action="smart-svcs" data-mode="Safe" data-i18n="btnSvcSafe">تحسين الخدمات الآمنة</button>
+                  <button class="btn btn-outline btn-xs" data-action="smart-svcs" data-mode="Revival" data-i18n="btnSvcRevival">وضع الإنعاش (Revival)</button>
+                </div>
+              </div>
+              <div class="btn-row" style="margin-bottom:10px">
+                <input id="svc-search" class="input" data-input="filter-svcs" data-i18n-placeholder="phSearchSvcs" placeholder="ابحث عن خدمة..." style="flex:1;min-width:200px" aria-label="Search Services">
+                <div class="seg-group" id="svc-tier-filter">
+                  <button class="seg-btn active" data-action="svc-filter" data-tier="all">All</button>
+                  <button class="seg-btn" data-action="svc-filter" data-tier="recommended">Recommended</button>
+                  <button class="seg-btn" data-action="svc-filter" data-tier="SafeToDisable">Safe</button>
+                  <button class="seg-btn" data-action="svc-filter" data-tier="Manual">Manual</button>
+                  <button class="seg-btn" data-action="svc-filter" data-tier="Critical">Critical</button>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th data-i18n="thName">الخدمة</th><th data-i18n="thStatus">الحالة</th><th data-i18n="thTier">التصنيف</th><th data-i18n="thDesc">الوصف والتوصية</th><th data-i18n="thAction">تحكم</th></tr></thead>
+                  <tbody id="svcs-body"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div id="mon-procs" class="subtab-pane">
+            <div class="card">
+              <div class="card-head">
+                <h3 data-i18n="procsTitle">العمليات الحية ومراقبة الأمان</h3>
+                <div class="btn-row">
+                  <input id="proc-search" class="input" data-input="filter-procs" data-i18n-placeholder="phSearchProcs" placeholder="ابحث عن عملية..." aria-label="Search Processes">
+                  <button class="btn btn-outline btn-xs" data-action="load-suspicious" data-i18n="btnScanSusp">رادار العمليات المشبوهة</button>
+                </div>
+              </div>
+              <div id="suspicious-list" class="tweak-list" style="margin-bottom:10px"></div>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th data-i18n="thProcess">العملية</th><th>PID</th><th data-i18n="thRam">الرام</th><th data-i18n="thPriority">الأولوية</th><th data-i18n="thAction">تحكم</th></tr></thead>
+                  <tbody id="procs-body"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div id="mon-ports" class="subtab-pane">
+            <div class="grid-2">
+              <div class="card">
+                <div class="card-head"><h3 data-i18n="portsTitle">منافذ TCP و UDP النشطة</h3></div>
+                <div class="table-wrap" style="max-height:360px">
+                  <table>
+                    <thead><tr><th>Proto</th><th data-i18n="thProcess">العملية</th><th>Local</th><th>Remote</th><th data-i18n="thStatus">الحالة</th></tr></thead>
+                    <tbody id="ports-body"></tbody>
+                  </table>
+                </div>
+              </div>
+              <div class="card">
+                <div class="card-head"><h3 data-i18n="fwTitle">قاطع إنترنت التطبيقات (GlassWire-Style Firewall)</h3></div>
+                <div class="btn-row" style="margin-bottom:10px">
+                  <input id="fw-exe-path" class="input ltr-iso" placeholder="C:\Program Files\App\app.exe" style="flex:1" aria-label="Executable Path">
+                  <button class="btn btn-danger btn-xs" data-action="fw-block" data-i18n="btnBlockApp">حظر الإنترنت</button>
+                </div>
+                <div id="fw-rules-list" class="tweak-list"></div>
+              </div>
+            </div>
+          </div>
+
+          <div id="mon-hw" class="subtab-pane">
+            <div class="grid-2">
+              <div class="card">
+                <div class="card-head">
+                  <h3 data-i18n="ghostsTitle">منظّف الأجهزة الشبحية غير المتصلة (Ghost PnP Cleaner)</h3>
+                  <button class="btn btn-danger btn-xs" data-action="clean-ghosts" data-i18n="btnCleanGhosts">تنظيف الأجهزة الشبحية</button>
+                </div>
+                <div id="ghosts-list" class="tweak-list"></div>
+              </div>
+              <div class="card">
+                <div class="card-head">
+                  <h3 data-i18n="sleepTitle">صحة البطارية وتقرير Modern Standby (S0ix)</h3>
+                  <button class="btn btn-outline btn-xs" data-action="quick-action" data-qa="battery_report" data-i18n="btnBatReport">فتح تقرير البطارية الرسمي</button>
+                </div>
+                <div id="battery-sleep-box" class="muted">---</div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-head"><h3 data-i18n="diagTitle">الأجهزة المعطّلة وملفات BSOD Minidumps والميزات الاختيارية</h3></div>
+              <div id="diag-summary" class="tweak-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================================= -->
+        <!-- HUB 8: SECURITY, AI, PRO TOOLS & VAULT                        -->
+        <!-- ============================================================= -->
+        <section id="hub-security" class="hub-panel">
+          <div class="subtab-bar">
+            <button class="subtab-btn active" data-subtab="sec-audit" data-i18n="subSecAudit">التدقيق الأمني (10 نقاط)</button>
+            <button class="subtab-btn" data-subtab="sec-ai" data-i18n="subAiPrivacy">محايد AI/Recall والخصوصية والتحديثات</button>
+            <button class="subtab-btn" data-subtab="sec-autoruns" data-i18n="subAutoruns">صائد التهديدات Autoruns-Lite</button>
+            <button class="subtab-btn" data-subtab="sec-pro" data-i18n="subProTools">أدوات الخبراء (HOSTS / MSI / License)</button>
+            <button class="subtab-btn" data-subtab="sec-auto" data-i18n="subAuto">الأتمتة والتحديث الأوفلاين</button>
+            <button class="subtab-btn" data-subtab="sec-vault" data-i18n="subVault">الخزنة v2 وكاشف الانجراف Drift</button>
+            <button class="subtab-btn" data-subtab="sec-dfir" data-i18n="subDfir">مركز التحقيق DFIR العميق</button>
+          </div>
+
+          <div id="sec-audit" class="subtab-pane active">
+            <div class="card">
+              <div class="card-head">
+                <h3 data-i18n="secAuditTitle">التدقيق الأمني الشامل لويندوز (تحقق حقيقي للخدمات والسياسات)</h3>
+                <span class="badge b-ok ltr-iso" id="sec-score-badge">--/100</span>
+              </div>
+              <div id="sec-checks-list" class="tweak-list"></div>
+            </div>
+            <div class="card">
+              <div class="card-head"><h3 data-i18n="defExclTitle">استثناءات Windows Defender (محمية ضد جذور النظام)</h3></div>
+              <div class="btn-row" style="margin-bottom:10px">
+                <input id="def-excl-input" class="input ltr-iso" placeholder="C:\Games" style="flex:1" aria-label="Defender Exclusion Path">
+                <button class="btn btn-primary btn-xs" data-action="add-def-excl" data-i18n="btnAdd">إضافة</button>
+                <button class="btn btn-outline btn-xs" data-action="quick-action" data-qa="defender_cap_20" data-i18n="btnDefCap">تحديد سقف CPU 20%</button>
+              </div>
+              <div id="def-excl-list" class="tweak-list"></div>
+            </div>
+          </div>
+
+          <div id="sec-ai" class="subtab-pane">
+            <!-- NEW v7.0 Win11 24H2/25H2 AI & Recall Neutralizer -->
+            <div class="card">
+              <div class="card-head">
+                <h3 data-i18n="aiTitle">محايد الذكاء الاصطناعي و Recall لويندوز 11 24H2/25H2 (سياسات قابلة للعكس 100%)</h3>
+                <div class="btn-row">
+                  <button class="btn btn-primary btn-xs" data-action="ai-set-all" data-disable="1" data-i18n="btnAiNeutralizeAll">تحييد الكل (Neutralize All)</button>
+                  <button class="btn btn-outline btn-xs" data-action="ai-set-all" data-disable="0" data-i18n="btnAiRestoreAll">استعادة الافتراضي</button>
+                </div>
+              </div>
+              <div id="ai-policies-list" class="tweak-list"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-head"><h3 data-i18n="wuModeTitle">إدارة تحديثات ويندوز (3 أوضاع — TargetReleaseVersion لـ Win11)</h3></div>
+              <div class="btn-row" id="wu-mode-btns">
+                <button class="btn btn-outline btn-xs" data-action="wu-mode" data-mode="Default" data-i18n="wuDefault">الوضع الافتراضي</button>
+                <button class="btn btn-primary btn-xs" data-action="wu-mode" data-mode="SecurityRecommended" data-i18n="wuSec">الأمني الموصى به (تأجيل 365 يوم)</button>
+                <button class="btn btn-danger btn-xs" data-action="wu-mode" data-mode="Disabled" data-i18n="wuDis">تعطيل كامل (خبير)</button>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-head"><h3 data-i18n="privTweaksTitle">تعديلات الخصوصية وإيقاف التتبع</h3></div>
+              <div id="tweaks-Privacy" class="tweak-list"></div>
+            </div>
+          </div>
+
+          <div id="sec-autoruns" class="subtab-pane">
+            <div class="card">
+              <div class="card-head">
+                <h3 data-i18n="autorunsTitle">صائد الاستمرارية Autoruns-Lite (WMI · IFEO · Winlogon · Tasks · إضافات المتصفح)</h3>
+                <button class="btn btn-outline btn-xs" data-action="reload-slice" data-slice="autoruns" data-i18n="btnRescan">إعادة الفحص</button>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>MITRE</th><th data-i18n="thKind">الفئة</th><th data-i18n="thName">الاسم</th><th data-i18n="thTarget">الهدف</th><th data-i18n="thRisk">المخاطرة</th><th data-i18n="thAction">إجراء</th></tr></thead>
+                  <tbody id="autoruns-body"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div id="sec-pro" class="subtab-pane">
+            <div class="grid-2">
+              <div class="card">
+                <div class="card-head">
+                  <h3 data-i18n="hostsTitle">درع ومحرّر ملف HOSTS (28 نطاق تتبع)</h3>
+                  <button class="btn btn-primary btn-xs" id="btn-hosts-shield" data-action="toggle-hosts" data-i18n="btnToggleShield">تفعيل/إيقاف الدرع</button>
+                </div>
+                <div class="btn-row" style="margin-bottom:10px">
+                  <input id="hosts-ip" class="input ltr-iso" value="0.0.0.0" style="width:110px" aria-label="IP">
+                  <input id="hosts-domain" class="input ltr-iso" placeholder="ads.example.com" style="flex:1" aria-label="Domain">
+                  <button class="btn btn-outline btn-xs" data-action="add-hosts" data-i18n="btnAdd">إضافة</button>
+                </div>
+                <div id="hosts-list" class="tweak-list"></div>
+              </div>
+              <div class="card">
+                <div class="card-head"><h3 data-i18n="rescueLicTitle">إنقاذ السياسات + النسخ الاحتياطي للتعريفات + ترخيص ويندوز</h3></div>
+                <div class="btn-row" style="margin-bottom:12px">
+                  <button class="btn btn-primary btn-xs" data-action="run-rescue" data-i18n="btnRescue">إنقاذ HKCU/HKLM/IFEO</button>
+                  <button class="btn btn-outline btn-xs" data-action="run-driver-backup" data-i18n="btnDrvBackup">نسخ التعريفات (pnputil)</button>
+                  <button class="btn btn-outline btn-xs" data-action="export-ps1" data-i18n="btnExportPs1">تصدير سكربت .ps1 شفاف</button>
+                </div>
+                <div id="license-box" class="tweak-row">
+                  <div class="tweak-info">
+                    <div class="tweak-title" id="lic-edition">---</div>
+                    <div class="tweak-desc ltr-iso" id="lic-key">XXXXX-XXXXX-XXXXX-XXXXX-*****</div>
+                  </div>
+                  <button class="btn btn-outline btn-xs" data-action="reveal-license" data-i18n="btnRevealKey">إظهار المفتاح (محمي)</button>
+                </div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-head">
+                <h3 data-i18n="msiTitle">مدير وضع المقاطعات PCIe MSI Mode (محمي ضد كسر إقلاع NVMe/xHCI)</h3>
+                <span class="badge b-warn" data-i18n="lblRebootReq">يتطلب إعادة تشغيل</span>
+              </div>
+              <div class="table-wrap" style="max-height:260px">
+                <table>
+                  <thead><tr><th data-i18n="thName">الجهاز</th><th data-i18n="thKind">الفئة</th><th data-i18n="thRisk">تحذير</th><th>MSI</th></tr></thead>
+                  <tbody id="msi-body"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div id="sec-auto" class="subtab-pane">
+            <div class="grid-2">
+              <div class="card">
+                <div class="card-head">
+                  <h3 data-i18n="gameModeTitle">وضع الألعاب التلقائي (Auto Game Mode Watcher)</h3>
+                  <label class="switch"><input type="checkbox" id="cb-gamemode" data-change="save-gamemode"><span class="slider"></span></label>
+                </div>
+                <p class="muted" data-i18n="gameModeDesc">يراقب تشغيل ألعابك تلقائياً، يصفّر كاش Standby ويرفع أولوية اللعبة ثم يعيد كل شيء عند إغلاقها.</p>
+                <div class="btn-row" style="margin-top:10px">
+                  <input id="rule-proc-name" class="input ltr-iso" placeholder="obs64" style="flex:1" aria-label="Process Name">
+                  <select id="rule-proc-prio" class="select" aria-label="Priority">
+                    <option value="High">High</option><option value="AboveNormal">AboveNormal</option><option value="BelowNormal">BelowNormal</option>
+                  </select>
+                  <button class="btn btn-primary btn-xs" data-action="add-proc-rule" data-i18n="btnAddRule">حفظ قاعدة ثابتة</button>
+                </div>
+                <div id="proc-rules-list" class="tweak-list" style="margin-top:10px"></div>
+              </div>
+              <div class="card">
+                <div class="card-head"><h3 data-i18n="schedTitle">الصيانة الأسبوعية المجدولة (Elevated Highest) والتحديث الأوفلاين</h3></div>
+                <div class="btn-row" style="margin-bottom:12px">
+                  <select id="sched-day" class="select" aria-label="Day"><option>Sunday</option><option>Monday</option><option>Friday</option><option>Saturday</option></select>
+                  <input id="sched-time" class="input ltr-iso" value="03:00" style="width:90px" aria-label="Time">
+                  <button class="btn btn-primary btn-xs" data-action="save-schedule" data-en="1" data-i18n="btnEnableSched">تفعيل الجدولة</button>
+                  <button class="btn btn-ghost btn-xs" data-action="save-schedule" data-en="0" data-i18n="btnDisableSched">إيقاف</button>
+                </div>
+                <div id="usb-update-box" class="muted">---</div>
+              </div>
+            </div>
+          </div>
+
+          <div id="sec-vault" class="subtab-pane">
+            <!-- NEW v7.0 OS Drift Guard & Time-Machine Diff -->
+            <div class="card">
+              <div class="card-head">
+                <h3 data-i18n="driftTitle">حارس انجراف النظام (OS Drift Guard &amp; Time-Machine Diff)</h3>
+                <div class="btn-row">
+                  <button class="btn btn-primary btn-xs" data-action="drift-capture" data-i18n="btnDriftSnap">التقاط لقطة مرجعية</button>
+                  <button class="btn btn-outline btn-xs" data-action="drift-diff" data-i18n="btnDriftDiff">ما الذي تغير في جهازي؟</button>
+                  <button class="btn btn-ok btn-xs" data-action="drift-heal" data-i18n="btnDriftHeal">إصلاح الانجراف بضغطة (Heal Drift)</button>
+                </div>
+              </div>
+              <div id="drift-diff-box" class="tweak-list"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <h3 data-i18n="vaultTitle">خزنة الأمان v2 (النسخ الاحتياطية + التراجع الذري + JSON)</h3>
+                <div class="btn-row">
+                  <button class="btn btn-primary btn-xs" data-action="vault-snap" data-i18n="btnNewSnap">إنشاء لقطة كاملة</button>
+                  <button class="btn btn-outline btn-xs" data-action="vault-rp" data-i18n="btnRestorePt">نقطة استعادة ويندوز</button>
+                  <button class="btn btn-outline btn-xs" data-action="export-json" data-i18n="btnExportJson">تصدير JSON</button>
+                </div>
+              </div>
+              <div id="vault-snaps-list" class="tweak-list" style="margin-bottom:14px"></div>
+              <div class="table-wrap" style="max-height:280px">
+                <table>
+                  <thead><tr><th data-i18n="thTime">الوقت</th><th data-i18n="thKind">النوع</th><th data-i18n="thTarget">الهدف</th><th data-i18n="thAction">الإجراء</th><th data-i18n="thStatus">الحالة</th><th data-i18n="thUndo">تراجع ذري</th></tr></thead>
+                  <tbody id="vault-journal-body"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div id="sec-dfir" class="subtab-pane">
+            <div class="card">
+              <div class="card-head">
+                <h3 data-i18n="dfirTitle">مركز قيادة التحقيق الجنائي الرقمي (DeepClean DFIR v8.0 Enterprise)</h3>
+                <span class="badge b-ok ltr-iso" id="dfir-integrity-badge">--</span>
+              </div>
+              <div class="btn-row" style="margin-bottom:12px">
+                <select id="dfir-profile" class="input" style="max-width:210px" aria-label="DFIR Profile">
+                  <option value="quick">Quick Audit</option>
+                  <option value="standard" selected>Standard Investigation</option>
+                  <option value="deep">Deep Forensics</option>
+                </select>
+                <button class="btn btn-primary btn-xs" data-action="dfir-scan" data-i18n="btnDfirScan">بدء فحص DFIR</button>
+                <button class="btn btn-outline btn-xs" data-action="dfir-refresh" data-i18n="btnDfirRefresh">تحديث</button>
+                <button class="btn btn-outline btn-xs" data-action="dfir-report" data-i18n="btnDfirReport">تقرير HTML</button>
+                <button class="btn btn-outline btn-xs" data-action="dfir-bundle" data-i18n="btnDfirBundle">تصدير حزمة ZIP</button>
+                <button class="btn btn-outline btn-xs" id="dfir-lock-btn" data-action="dfir-lock" data-i18n="btnDfirLock">قفل الأدلة الجنائية</button>
+              </div>
+              <div id="dfir-status-line" class="muted" style="margin-bottom:10px"></div>
+            </div>
+            <div class="card">
+              <div class="card-head">
+                <h3 data-i18n="dfirDiffTitle">مقارنة القضايا عبر الزمن (Multi-Case Diff)</h3>
+                <div class="btn-row">
+                  <select id="dfir-case-base" class="input" style="max-width:170px" aria-label="Base Case"></select>
+                  <select id="dfir-case-target" class="input" style="max-width:170px" aria-label="Target Case"></select>
+                  <button class="btn btn-outline btn-xs" data-action="dfir-diff" data-i18n="btnDfirDiff">مقارنة</button>
+                </div>
+              </div>
+              <div id="dfir-diff-result" class="muted"></div>
+            </div>
+            <div class="card">
+              <div class="card-head"><h3 data-i18n="dfirTreeTitle">شجرة العمليات التفاعلية (Parent → Child)</h3></div>
+              <div class="table-wrap" style="max-height:220px">
+                <table>
+                  <thead><tr><th>Process</th><th>PID</th><th>Parent</th><th>Signature</th><th>Path</th></tr></thead>
+                  <tbody id="dfir-proctree-body"></tbody>
+                </table>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-head">
+                <h3 data-i18n="dfirV8Title">محركات التحليل العميق (v8.0 Enterprise: NTFS · Prefetch · RWX · ETW)</h3>
+                <div class="btn-row">
+                  <button class="btn btn-outline btn-xs" data-action="dfir-usn-ads" data-i18n="btnDfirUsn">USN &amp; ADS</button>
+                  <button class="btn btn-outline btn-xs" data-action="dfir-prefetch-shim" data-i18n="btnDfirPrefetch">Prefetch &amp; Shim</button>
+                  <button class="btn btn-outline btn-xs" data-action="dfir-memory-rwx" data-i18n="btnDfirRwx">Memory RWX</button>
+                  <button class="btn btn-outline btn-xs" data-action="dfir-event-gaps" data-i18n="btnDfirGaps">Event Gaps</button>
+                  <button class="btn btn-outline btn-xs" data-action="dfir-etw-sessions" data-i18n="btnDfirEtw">ETW Traces</button>
+                </div>
+              </div>
+              <div class="btn-row" style="margin-bottom:8px">
+                <input id="dfir-lock-path" class="input" style="max-width:260px" placeholder="C:\path\to\locked-file.dll" data-i18n-placeholder="phLockPath" aria-label="Locked file path">
+                <button class="btn btn-outline btn-xs" data-action="tools-file-locks" data-i18n="btnFileLocks">فحص مقابض القفل</button>
+                <select id="tweak-preset-select" class="input" style="max-width:190px" aria-label="Tweak Preset">
+                  <option value="minimal">Minimal Safe</option>
+                  <option value="standard">Standard Balanced</option>
+                  <option value="privacy_hardened">Privacy Hardened</option>
+                </select>
+                <button class="btn btn-outline btn-xs" data-action="tweak-preset-apply" data-i18n="btnApplyPreset">تطبيق القالب</button>
+              </div>
+              <pre id="dfir-v8-output" class="muted" style="max-height:190px;overflow:auto;white-space:pre-wrap;font-size:12px"></pre>
+            </div>
+            <div class="card">
+              <div class="card-head"><h3 data-i18n="dfirCorrTitle">ترابط الأدلة (SHA-256 · المسار · PID@CreateTime)</h3></div>
+              <div class="table-wrap" style="max-height:220px">
+                <table>
+                  <thead><tr><th>Relation</th><th>Value</th><th>Count</th><th>Confidence</th><th>Engines</th></tr></thead>
+                  <tbody id="dfir-corr-body"></tbody>
+                </table>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-head"><h3 data-i18n="dfirAppTitle">طابور الموافقات وخزينة العزل المشفرة (DPAPI Vault)</h3></div>
+              <div id="dfir-approvals-list" class="tweak-list" style="margin-bottom:12px"></div>
+              <div id="dfir-quarantine-list" class="tweak-list"></div>
+            </div>
+            <div class="card">
+              <div class="card-head">
+                <h3 data-i18n="dfirEventsTitle">سجل أحداث DFIR (أحدث 300 سجل)</h3>
+                <div class="btn-row">
+                  <input id="dfir-filter-input" class="input" placeholder="Filter..." style="max-width:160px" aria-label="DFIR Filter">
+                  <select id="dfir-engine-filter" class="input" style="max-width:150px" aria-label="DFIR Engine">
+                    <option value="">All Engines</option>
+                    <option value="Processes">Processes</option>
+                    <option value="Drivers">Drivers</option>
+                    <option value="Services">Services</option>
+                    <option value="Persistence">Persistence</option>
+                    <option value="Network">Network</option>
+                    <option value="Filesystem">Filesystem</option>
+                    <option value="Windows Security">Windows Security</option>
+                  </select>
+                </div>
+              </div>
+              <div class="table-wrap" style="max-height:300px">
+                <table>
+                  <thead><tr><th>Time</th><th>Engine</th><th>Title</th><th>Severity</th></tr></thead>
+                  <tbody id="dfir-events-body"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+    <!-- LIVE CONSOLE DRAWER (Semantic Button for Keyboard A11y) -->
+    <div id="console-drawer" class="console-drawer">
+      <button class="console-bar" data-action="toggle-console" aria-expanded="false" aria-controls="console-body">
+        <span data-i18n="consoleTitle">سجل الأوامر الحية والعمليات الخلفية</span>
+        <span class="ltr-iso" id="console-count">0 entries</span>
+      </button>
+      <div id="console-body" class="console-body"></div>
+    </div>
+  </div>
+</div>
+
+<!-- RAYCAST / LINEAR CTRL+K COMMAND PALETTE -->
+<div id="cmdk-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="cmdk-input" data-action="backdrop-close">
+  <div class="cmdk-box">
+    <input id="cmdk-input" class="cmdk-input" data-input="cmdk-search" data-i18n-placeholder="phCmdk" placeholder="ابحث عن أي تعديل، خدمة، أداة، مركز، أو إجراء..." autocomplete="off">
+    <div id="cmdk-list" class="cmdk-list" role="listbox"></div>
+    <div class="cmdk-foot">
+      <span class="ltr-iso">↑↓ Navigate · Enter Execute/Jump · Esc Close</span>
+      <span id="cmdk-count" class="ltr-iso">0</span>
+    </div>
+  </div>
+</div>
+
+<!-- CONFIRMATION MODAL & GLASS-BOX CODE INSPECTOR MODAL -->
+<div id="confirm-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title" data-action="backdrop-close">
+  <div class="modal-box">
+    <h3 id="modal-title" style="margin:0 0 8px"></h3>
+    <div id="modal-body" class="muted" style="margin-bottom:14px"></div>
+    <pre id="modal-code" class="code-box hidden" style="margin-bottom:14px"></pre>
+    <div class="btn-row" style="justify-content:flex-end">
+      <button class="btn btn-ghost btn-xs" data-action="close-modal" data-i18n="btnCancel">إلغاء</button>
+      <button class="btn btn-primary btn-xs" id="modal-confirm-btn" data-action="confirm-modal" data-i18n="btnConfirm">تأكيد</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast-stack" class="toast-stack" aria-live="polite"></div>
+
+<script src="/app.js"></script>
+</body>
+</html>

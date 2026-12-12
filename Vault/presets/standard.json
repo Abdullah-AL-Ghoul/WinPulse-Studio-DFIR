@@ -1,0 +1,12 @@
+{
+  "id": "standard",
+  "name": "Standard Performance & Privacy",
+  "description": "Balanced gaming/workstation preset: disables telemetry, Cortana, background apps, and enables Ultimate Performance power plan.",
+  "tweaks": [
+    "DisableTelemetry",
+    "DisableAdvertisingID",
+    "DisableActivityHistory",
+    "DisableBackgroundApps",
+    "DisableGameDVR"
+  ]
+}

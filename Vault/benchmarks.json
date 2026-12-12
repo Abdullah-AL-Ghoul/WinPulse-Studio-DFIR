@@ -1,0 +1,20 @@
+[
+    {
+        "Id":  "360d3be1",
+        "Tag":  "Before",
+        "Timestamp":  "2026-12-11 10:10:50",
+        "DryRun":  false,
+        "HealthScore":  100,
+        "RAMUsedGB":  4,
+        "RAMAvailGB":  11.62,
+        "RAMUsedPct":  25.3,
+        "ProcessCount":  134,
+        "RunningServices":  108,
+        "AutoServices":  55,
+        "LastBootSec":  79.6,
+        "CpuScore":  943,
+        "DiskWriteMBps":  522.8,
+        "DiskReadMBps":  967.9,
+        "PowerPlan":  "My Custom Plan 1"
+    }
+]

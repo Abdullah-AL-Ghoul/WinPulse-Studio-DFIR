@@ -1,0 +1,10 @@
+{
+  "id": "minimal",
+  "name": "Minimal Safe Baseline",
+  "description": "Disables consumer telemetry and background advertising IDs without altering Windows Update or core services.",
+  "tweaks": [
+    "DisableTelemetry",
+    "DisableAdvertisingID",
+    "DisableActivityHistory"
+  ]
+}

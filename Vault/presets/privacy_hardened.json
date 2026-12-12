@@ -1,0 +1,13 @@
+{
+  "id": "privacy_hardened",
+  "name": "Privacy & Security Hardened",
+  "description": "Hardened workstation preset: blocks Copilot/Recall telemetry, enables DNS-over-HTTPS readiness, and restricts remote registry/SMB1.",
+  "tweaks": [
+    "DisableTelemetry",
+    "DisableAdvertisingID",
+    "DisableActivityHistory",
+    "DisableBackgroundApps",
+    "DisableCopilot",
+    "DisableSMB1"
+  ]
+}

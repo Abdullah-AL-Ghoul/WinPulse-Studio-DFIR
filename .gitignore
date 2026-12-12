@@ -1,0 +1,5 @@
+﻿Vault/DFIR/
+Vault/Snapshot_*/
+Vault/undo_journal.json
+*.exe
+*.log
