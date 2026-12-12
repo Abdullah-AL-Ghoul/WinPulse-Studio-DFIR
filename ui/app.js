@@ -119,7 +119,11 @@
       subSecAudit: 'التدقيق الأمني (10 نقاط)', subAiPrivacy: 'محايد AI/Recall والخصوصية والتحديثات',
       subAutoruns: 'صائد التهديدات Autoruns-Lite', subProTools: 'أدوات الخبراء (HOSTS / MSI / License)',
       subAuto: 'الأتمتة والتحديث الأوفلاين', subVault: 'الخزنة v2 وكاشف الانجراف Drift',
-      subDfir: 'مركز التحقيق DFIR العميق', btnDfirCancel: 'إلغاء الفحص',
+      subDfir: 'مركز التحقيق DFIR العميق', btnTheme: 'المظهر',
+    btnPalette: 'Ctrl+K',
+    phPalette: 'ابحث عن أداة أو إجراء أو تبويب...',
+    btnClose: 'إغلاق',
+    btnDfirCancel: 'إلغاء الفحص',
     dfirFindingsTitle: 'النتائج الحرجة التي تحتاج مراجعة (Findings & MITRE ATT&CK)',
     dfirNotesTitle: 'ملاحظات المحقق (Investigator Notes)',
     btnSaveNotes: 'حفظ الملاحظات',
@@ -145,7 +149,7 @@
     phLockPath: 'C:\\path\\to\\locked-file.dll',
     btnFileLocks: 'فحص مقابض القفل',
     btnApplyPreset: 'تطبيق القالب',
-    dfirTitle: 'مركز قيادة التحقيق الجنائي الرقمي (DeepClean DFIR v8.2)', btnDfirScan: 'بدء فحص DFIR', btnDfirRefresh: 'تحديث', btnDfirReport: 'تقرير HTML', dfirCorrTitle: 'ترابط الأدلة (SHA-256 · المسار · PID@CreateTime)', dfirAppTitle: 'طابور الموافقات وخزينة العزل المشفرة (DPAPI Vault)', dfirEventsTitle: 'سجل أحداث DFIR (أحدث 300 سجل)', btnDfirBundle: 'تصدير حزمة ZIP', btnDfirLock: 'قفل الأدلة الجنائية', dfirDiffTitle: 'مقارنة القضايا عبر الزمن (Multi-Case Diff)', btnDfirDiff: 'مقارنة', dfirTreeTitle: 'شجرة العمليات التفاعلية (Parent → Child)',
+    dfirTitle: 'مركز قيادة التحقيق الجنائي الرقمي (DeepClean DFIR v8.3.0)', btnDfirScan: 'بدء فحص DFIR', btnDfirRefresh: 'تحديث', btnDfirReport: 'تقرير HTML', dfirCorrTitle: 'ترابط الأدلة (SHA-256 · المسار · PID@CreateTime)', dfirAppTitle: 'طابور الموافقات وخزينة العزل المشفرة (DPAPI Vault)', dfirEventsTitle: 'سجل أحداث DFIR (أحدث 300 سجل)', btnDfirBundle: 'تصدير حزمة ZIP', btnDfirLock: 'قفل الأدلة الجنائية', dfirDiffTitle: 'مقارنة القضايا عبر الزمن (Multi-Case Diff)', btnDfirDiff: 'مقارنة', dfirTreeTitle: 'شجرة العمليات التفاعلية (Parent → Child)',
       secAuditTitle: 'التدقيق الأمني الشامل لويندوز (تحقق حقيقي للخدمات والسياسات)',
       defExclTitle: 'استثناءات Windows Defender (محمية ضد جذور النظام)', btnAdd: 'إضافة', btnDefCap: 'تحديد سقف CPU 20%',
       aiTitle: 'محايد الذكاء الاصطناعي و Recall لويندوز 11 24H2/25H2 (سياسات قابلة للعكس 100%)',
@@ -266,7 +270,11 @@
       subSecAudit: 'Security Audit (10 Checks)', subAiPrivacy: 'AI/Recall Neutralizer & Privacy',
       subAutoruns: 'Autoruns-Lite Threat Hunter', subProTools: 'Pro Tools (HOSTS / MSI / License)',
       subAuto: 'Automation & USB Update', subVault: 'Safety Vault v2 & OS Drift Guard',
-      subDfir: 'DeepClean DFIR Center', btnDfirCancel: 'Cancel Scan',
+      subDfir: 'DeepClean DFIR Center', btnTheme: 'Theme',
+    btnPalette: 'Ctrl+K',
+    phPalette: 'Search actions, tabs, or DFIR tools...',
+    btnClose: 'Close',
+    btnDfirCancel: 'Cancel Scan',
     dfirFindingsTitle: 'Critical Findings & Review Required (MITRE ATT&CK)',
     dfirNotesTitle: 'Investigator Notes',
     btnSaveNotes: 'Save Notes',
@@ -292,7 +300,7 @@
     phLockPath: 'C:\\path\\to\\locked-file.dll',
     btnFileLocks: 'Check File Locks',
     btnApplyPreset: 'Apply Preset',
-    dfirTitle: 'DeepClean DFIR & Incident Response Command Center (v8.2)', btnDfirScan: 'Start DFIR Scan', btnDfirRefresh: 'Refresh', btnDfirReport: 'HTML Report', dfirCorrTitle: 'Evidence Correlations (SHA-256 · Path · PID@CreateTime)', dfirAppTitle: 'Human Approval Queue & Encrypted Quarantine Vault', dfirEventsTitle: 'DFIR Evidence Ledger (Latest 300)', btnDfirBundle: 'Export Case ZIP', btnDfirLock: 'Forensic Lock', dfirDiffTitle: 'Multi-Case History Diff', btnDfirDiff: 'Compare', dfirTreeTitle: 'Interactive Process Tree (Parent -> Child)',
+    dfirTitle: 'DeepClean DFIR & Incident Response Command Center (v8.3.0)', btnDfirScan: 'Start DFIR Scan', btnDfirRefresh: 'Refresh', btnDfirReport: 'HTML Report', dfirCorrTitle: 'Evidence Correlations (SHA-256 · Path · PID@CreateTime)', dfirAppTitle: 'Human Approval Queue & Encrypted Quarantine Vault', dfirEventsTitle: 'DFIR Evidence Ledger (Latest 300)', btnDfirBundle: 'Export Case ZIP', btnDfirLock: 'Forensic Lock', dfirDiffTitle: 'Multi-Case History Diff', btnDfirDiff: 'Compare', dfirTreeTitle: 'Interactive Process Tree (Parent -> Child)',
       secAuditTitle: 'Comprehensive Windows Security Audit (Live Service & GPO Checks)',
       defExclTitle: 'Windows Defender Exclusions (System-Root Protected)', btnAdd: 'Add', btnDefCap: 'Cap Defender CPU 20%',
       aiTitle: 'Win11 24H2/25H2 AI & Recall Neutralizer (100% Reversible Policies)',
@@ -2390,6 +2398,25 @@
           }
         });
         break;
+      case 'toggle-theme': {
+        const isLight = document.body.classList.toggle('theme-light');
+        document.documentElement.setAttribute('data-theme', isLight ? 'light' : 'dark');
+        break;
+      }
+      case 'open-palette': {
+        const pal = $('cmd-palette');
+        if (pal) {
+          pal.classList.add('open');
+          const inp = $('cmd-palette-input');
+          if (inp) { inp.value = ''; inp.focus(); renderCommandPalette(''); }
+        }
+        break;
+      }
+      case 'close-palette': {
+        const pal = $('cmd-palette');
+        if (pal) pal.classList.remove('open');
+        break;
+      }
       case 'dfir-unlock':
         await withActionLock(actEl, async () => {
           const r = await apiPost('/api/dfir/forensic-lock', { locked: false });
@@ -2780,3 +2807,54 @@
 
   ensureSession().then(init, init);
 })();
+
+
+function renderCommandPalette(q) {
+  const list = $('cmd-palette-list');
+  if (!list) return;
+  const term = (q || '').trim().toLowerCase();
+  const btns = Array.from(document.querySelectorAll('[data-action], [data-hub]')).slice(0, 60);
+  const items = [];
+  btns.forEach((el, idx) => {
+    const label = (el.textContent || '').trim();
+    if (!label || label.length > 60) return;
+    if (!term || label.toLowerCase().includes(term)) {
+      items.push({ label, idx, el });
+    }
+  });
+  list.innerHTML = '';
+  items.slice(0, 12).forEach((it) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'cmd-palette-item';
+    b.textContent = it.label;
+    b.addEventListener('click', () => {
+      const pal = $('cmd-palette');
+      if (pal) pal.classList.remove('open');
+      it.el.click();
+    });
+    list.appendChild(b);
+  });
+}
+
+document.addEventListener('keydown', (e) => {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+    e.preventDefault();
+    const pal = $('cmd-palette');
+    if (pal) {
+      pal.classList.toggle('open');
+      if (pal.classList.contains('open')) {
+        const inp = $('cmd-palette-input');
+        if (inp) { inp.value = ''; inp.focus(); renderCommandPalette(''); }
+      }
+    }
+  } else if (e.key === 'Escape') {
+    const pal = $('cmd-palette');
+    if (pal) pal.classList.remove('open');
+  }
+});
+
+const palInput = $('cmd-palette-input');
+if (palInput) {
+  palInput.addEventListener('input', (e) => renderCommandPalette(e.target.value));
+}

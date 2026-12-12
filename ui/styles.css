@@ -674,3 +674,55 @@ tr:hover td { background: var(--bg-hover); }
   font-weight: 600;
 }
 .forensic-banner.active { display: flex; }
+
+
+/* === v8.3 LIGHT THEME & COMMAND PALETTE === */
+html[data-theme="light"] body,
+body.theme-light {
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --card: #ffffff;
+  --text: #0f172a;
+  --muted: #475569;
+  --border: #cbd5e1;
+  background: #f8fafc;
+  color: #0f172a;
+}
+.cmd-palette-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(15, 23, 42, 0.65);
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 10vh;
+}
+.cmd-palette-backdrop.open { display: flex; }
+.cmd-palette-box {
+  width: min(560px, 92vw);
+  background: var(--surface, #0f172a);
+  border: 1px solid var(--border, #334155);
+  border-radius: 12px;
+  padding: 14px;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.45);
+}
+.cmd-palette-list {
+  max-height: 260px;
+  overflow-y: auto;
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.cmd-palette-item {
+  text-align: start;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border, rgba(255,255,255,0.08));
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font-size: 13px;
+}
+.cmd-palette-item:hover { background: rgba(14,165,233,0.14); }

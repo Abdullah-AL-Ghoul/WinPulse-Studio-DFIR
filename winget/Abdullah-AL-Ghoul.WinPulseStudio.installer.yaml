@@ -1,0 +1,11 @@
+PackageIdentifier: Abdullah-AL-Ghoul.WinPulseStudio
+PackageVersion: 8.3.0
+InstallerType: portable
+Commands:
+  - winpulse
+Installers:
+  - Architecture: x64
+    InstallerUrl: https://github.com/Abdullah-AL-Ghoul/WinPulse-Studio-DFIR/releases/download/v8.3.0/WinPulseStudio.exe
+    InstallerSha256: REPLACE_WITH_RELEASE_SHA256
+ManifestType: installer
+ManifestVersion: 1.6.0

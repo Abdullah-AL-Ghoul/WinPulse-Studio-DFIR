@@ -135,6 +135,8 @@
           <button class="btn btn-outline btn-xs mode-pill" data-action="ux-mode" data-mode="harden" data-i18n="modeHarden">أمان وخصوصية</button>
           <button class="btn btn-outline btn-xs mode-pill" data-action="ux-mode" data-mode="diagnose" data-i18n="modeDiagnose">تشخيص أعطال</button>
           <button class="btn btn-outline btn-xs mode-pill" data-action="ux-mode" data-mode="investigate" data-i18n="modeInvestigate">تحقيق DFIR (قراءة فقط)</button>
+          <button class="btn btn-outline btn-xs" data-action="toggle-theme" data-i18n="btnTheme" style="margin-inline-start:auto">المظهر</button>
+          <button class="btn btn-outline btn-xs" data-action="open-palette" data-i18n="btnPalette">Ctrl+K</button>
         </div>
 
         <!-- ============================================================= -->
@@ -1089,7 +1091,7 @@
           <div id="sec-dfir" class="subtab-pane">
             <div class="card">
               <div class="card-head">
-                <h3 data-i18n="dfirTitle">مركز قيادة التحقيق الجنائي الرقمي (DeepClean DFIR v8.2)</h3>
+                <h3 data-i18n="dfirTitle">مركز قيادة التحقيق الجنائي الرقمي (DeepClean DFIR v8.3.0)</h3>
                 <span class="badge b-ok ltr-iso" id="dfir-integrity-badge">--</span>
               </div>
               <div class="btn-row" style="margin-bottom:12px">
@@ -1253,5 +1255,14 @@
 <div id="toast-stack" class="toast-stack" aria-live="polite"></div>
 
 <script src="/app.js"></script>
+  <div class="cmd-palette-backdrop" id="cmd-palette" role="dialog" aria-modal="true" aria-label="Command Palette">
+    <div class="cmd-palette-box">
+      <div style="display:flex;gap:8px;align-items:center">
+        <input id="cmd-palette-input" class="input" placeholder="Search actions, tabs, or DFIR tools..." data-i18n-placeholder="phPalette" autocomplete="off">
+        <button class="btn btn-outline btn-xs" data-action="close-palette" data-i18n="btnClose">إغلاق</button>
+      </div>
+      <div class="cmd-palette-list" id="cmd-palette-list"></div>
+    </div>
+  </div>
 </body>
 </html>

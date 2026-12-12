@@ -1,0 +1,10 @@
+<Window x:Class="WinPulse.Shell.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:wv2="clr-namespace:Microsoft.Web.WebView2.Wpf;assembly=Microsoft.Web.WebView2.Wpf"
+        Title="WinPulse Studio v9.0 — Optimizer &amp; Endpoint DFIR Triage"
+        Width="1320" Height="840" WindowStartupLocation="CenterScreen" Background="#0B1120">
+    <Grid>
+        <wv2:WebView2 x:Name="WebView" />
+    </Grid>
+</Window>

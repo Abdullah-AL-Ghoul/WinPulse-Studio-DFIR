@@ -1,4 +1,4 @@
-# WinPulse Studio v8.2.0 — Windows Optimization & Endpoint Forensic Triage Platform
+# WinPulse Studio v9.0.0 — Windows Optimization & Endpoint Forensic Triage Platform
 
 WinPulse Studio is a dual-purpose **Windows System Optimization & Endpoint Forensic Triage** platform powered by an embedded `.NET Framework` C# native core (`WinPulseCore.cs`), a `PowerShell 5.1` worker pool, and a hardened local web command center (Zero `.NET 8 SDK` required).
 
@@ -31,3 +31,8 @@ WinPulse Studio is a dual-purpose **Windows System Optimization & Endpoint Foren
 | **Quick** | Yes (Processes + Signatures + Wildcard Ports) | Run Keys + Services | No |
 | **Standard** | Full RFC 3227 Volatile + Hashes | Full Persistence Matrix | On-demand / Bundle Export |
 | **Deep** | Full RFC 3227 + Optional Full Command Lines | Full Persistence + Event Correlation | Full Case Bundle + Per-Artifact & ZIP SHA-256 |
+
+## v9.0 NextGen Architecture (`src-v9/`)
+- **`WinPulse.Shell` (.NET 8 WPF + WebView2)**: Medium-Integrity desktop host mapping `ui/` via `https://winpulse.local/` and communicating over `WebView2 HostObject` (`winpulseBridge`) without exposing HTTP tokens in HTML.
+- **`WinPulse.Engine` (.NET 8 Native Core)**: Elevated worker communicating over ACL-protected `NamedPipeServerStream` (`WinPulseStudio_v9_IPC`), implementing `TweakEngine`, `MeasurementEngine` (Event ID `100` boot duration + RAM), `HardwareProfileEngine`, and `VaultEngine`.
+- **Dual-Build GitHub Actions**: Automatically compiles both the Zero-SDK portable `WinPulseStudio.exe` and the `.NET 8 Self-Contained` WPF + WebView2 package in the cloud.

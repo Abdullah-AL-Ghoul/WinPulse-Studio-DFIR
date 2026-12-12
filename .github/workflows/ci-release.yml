@@ -1,0 +1,82 @@
+name: WinPulse Studio v9.0 CI & Dual Release
+
+on:
+  push:
+    branches: [ main, master ]
+    tags: [ 'v*' ]
+  pull_request:
+    branches: [ main, master ]
+
+permissions:
+  contents: write
+
+jobs:
+  verify-and-build:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Setup .NET 8 SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Frontend Syntax & Zero-XSS Integrity Audit
+        run: |
+          node --check ui/app.js
+          node tests/Audit-Integrity.js
+
+      - name: PowerShell 5.1 AST Syntax Validation
+        shell: powershell
+        run: |
+          $errors = 0
+          Get-ChildItem -Recurse -Filter '*.ps1' | ForEach-Object {
+            $t = $null; $e = $null
+            [void][System.Management.Automation.Language.Parser]::ParseFile($_.FullName, [ref]$t, [ref]$e)
+            if ($e -and $e.Count -gt 0) {
+              Write-Error "Parse error in $($_.FullName): $($e[0].Message)"
+              $errors++
+            }
+          }
+          if ($errors -gt 0) { exit 1 }
+
+      - name: Build Zero-SDK Portable WinPulseStudio.exe
+        shell: powershell
+        run: |
+          .\Build-WinPulseExe.ps1
+
+      - name: Build .NET 8 Self-Contained WPF Shell & Named-Pipe Engine
+        run: |
+          dotnet publish src-v9/WinPulse.Engine/WinPulse.Engine.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -o dist/v9-wpf
+          dotnet publish src-v9/WinPulse.Shell/WinPulse.Shell.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -o dist/v9-wpf
+
+      - name: Stage UI & Generate SHA256SUMS.txt
+        shell: powershell
+        run: |
+          Copy-Item .\ui dist\v9-wpf\ui -Recurse -Force
+          Copy-Item .\WinPulseStudio.exe dist\WinPulseStudio-ZeroSDK.exe -Force
+          Compress-Archive -Path dist\v9-wpf\* -DestinationPath dist\WinPulse-Studio-v9-WPF-SelfContained.zip -Force
+          Get-FileHash dist\WinPulseStudio-ZeroSDK.exe, dist\WinPulse-Studio-v9-WPF-SelfContained.zip -Algorithm SHA256 |
+            ForEach-Object { "$($_.Hash)  $(Split-Path -Leaf $_.Path)" } |
+            Out-File -Encoding ascii dist\SHA256SUMS.txt
+
+      - name: Upload Build Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: WinPulse-Studio-v9-Builds
+          path: dist/
+
+      - name: Publish GitHub Release on Tag
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/WinPulseStudio-ZeroSDK.exe
+            dist/WinPulse-Studio-v9-WPF-SelfContained.zip
+            dist/SHA256SUMS.txt

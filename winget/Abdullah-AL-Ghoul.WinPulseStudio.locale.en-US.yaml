@@ -1,0 +1,10 @@
+PackageIdentifier: Abdullah-AL-Ghoul.WinPulseStudio
+PackageVersion: 8.3.0
+PackageLocale: en-US
+Publisher: Abdullah AL-Ghoul
+PackageName: WinPulse Studio
+PackageUrl: https://github.com/Abdullah-AL-Ghoul/WinPulse-Studio-DFIR
+License: MIT
+ShortDescription: Windows Optimization & Endpoint Forensic Triage Platform
+ManifestType: defaultLocale
+ManifestVersion: 1.6.0
